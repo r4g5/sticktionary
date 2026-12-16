@@ -1,0 +1,56 @@
+{
+  "fork": {
+    "width": 249,
+    "height": 285,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000000e0000001f8000003fe000007fe00000ffe00001ffc00003ffc00007ff80000fff00000fff00000ffe00000ffc00001ff800003ff000007f000000fe000001fc000003f8000007f000000fe000001fc000007fc00000ff800001ff000003ff000007fe000007fc000007f8000007f8000003e00000000000000"
+  },
+  "spoon": {
+    "width": 245,
+    "height": 284,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000001f8000007fc00001ffe00003ffe00007ffe00007ffe0000fffe0000fffe0000fffc0000fffc0000fff80000fff00001ffe00003ff800007f000000fe000001fc000003f8000007f000000fe000001fc000007fc00000ff800001ff000003ff000007fe000007fc000007f8000007f8000003e00000000000000"
+  },
+  "knife": {
+    "width": 269,
+    "height": 284,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000000001e0000003e000000fe000001fe000003fe000007fc00000ffc00001ff800003ff800007ff00000ffe00001ffe00003ffc00007ff80000fff00001ffe00003ffc00007ff80001fff80003fff00007fe00000ffc00001ff800001ff000003fe000007fc000007f8000007f0000007f0000003e00000000000000"
+  },
+  "mug": {
+    "width": 241,
+    "height": 218,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000001ffc0000ffff8003ffffe007fffff007fffff007fffffc07ffffff87ffffffc7ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc3ffffff83ffffff01fffffe01fffffc01fffff001ffffc000ffff8000ffff80007fff00003ffe00000ff800000000000"
+  },
+  "teapot": {
+    "width": 311,
+    "height": 247,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000003c0000003e0000007e000000ff000001ffc00007ffe00387ffff87c7ffffc7e7ffffc7e7ffffe7ffffffe3ffffffe1ffffffe1ffffffe1ffffffe1ffffffe1ffffffe1ffffffc0ffffffc0ffffff80ffffff807fffff003ffffe001ffffc000ffff80007fff00007ffe00003ffe00003ffc00000ff00000000000"
+  },
+  "pan": {
+    "width": 292,
+    "height": 230,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000000003c0000007e000000fe000001fe000001fe000003fe000e07fc00fffff807ffffe00fffffc01fffff803fffff803fffffc07fffffc07fffffc07fffffe07fffffe07fffffe07fffffc07fffffc07fffffc03fffffc03fffff803fffff801fffff000fffff000ffffe0003fffc0001fff000007fc00000000000"
+  },
+  "blender": {
+    "width": 184,
+    "height": 299,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000007fe0000fffff003fffffc07fffffc03ffffff81ffffffc1ffffffe1ffffffe1ffffffe0ffffffe0ffffffe0ffffffc0ffffffc0ffffff807fffff007ffffc007fffe0007fffe000fffff001fffff801fffff801fffffc03fffffc03fffffc03fffffc03fffffc03fffffc03fffffc01fffff800fffff0000000000"
+  },
+  "kettle": {
+    "width": 254,
+    "height": 273,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000003fe00000fff80001fffc0003fffe0007ffff0007ffff800fffff800fffff81cfffffc3efffffc3ffffffc1ffffff83ffffff07ffffff07ffffff87ffffff87ffffffc3ffffffc0ffffffc07fffffc03fffffe07fffffe07fffffe07fffffe07fffffe07fffffe07fffffe03fffffc01fffff8003fffc000000000"
+  },
+  "whisk": {
+    "width": 234,
+    "height": 282,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000000ff000003ff800007ffc0000fffc0000fffe0001fffe0001fffe0001fffe0003fffe0003fffc0003fff80007fff00007ffe0000fff80000ffe00001ff800003fe000007fc00000ff800001ff000003fe000007fc00000ff800001ff800003ff000007fe000007fc000007f8000007f0000003e00000000000000"
+  }
+}

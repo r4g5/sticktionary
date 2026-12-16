@@ -71,7 +71,7 @@ export default function PlayPileScreen() {
   const initRound = useCallback(
     (targetMode: GameMode, w: number, h: number) => {
       if (!pack || w < 100 || h < 100) return;
-      const copies = targetMode === 'blitz' ? 2 : 2;
+      const copies = pack.words.length >= 16 ? 1 : 2;
       const newPile = generateStickerPile(pack.words, w, h, { copiesPerWord: copies });
       const newQueue = shuffleArray(pack.words);
 

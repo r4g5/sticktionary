@@ -40,6 +40,7 @@ export interface VocabPack {
   level: 'A1' | 'A2' | 'B1';
   accentColor: string;
   availableNow: boolean;
+  isMegaPile?: boolean;
   words: VocabWord[];
 }
 

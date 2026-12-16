@@ -35,8 +35,13 @@ def remove_magenta_background(img_rgb: np.ndarray) -> np.ndarray:
     border_labels = set(np.unique(np.concatenate([
         labels[0, :], labels[-1, :], labels[:, 0], labels[:, -1]
     ])))
-    border_labels.discard(0)
-    is_bg_region = np.isin(labels, list(border_labels))
+    # Also include enclosed interior holes containing definite neon #FF00FF magenta
+    # (e.g., donut hole, mug handle) while never touching pink frosting or purple grapes.
+    pure_magenta_holes = (magenta_excess > 150) & (r > 210) & (b > 210) & (g < 60)
+    hole_labels = set(np.unique(labels[pure_magenta_holes]))
+    bg_labels = (border_labels | hole_labels)
+    bg_labels.discard(0)
+    is_bg_region = np.isin(labels, list(bg_labels))
 
     alpha = np.full((h, w), 255.0, dtype=np.float32)
     bg_g = g[is_bg_region]

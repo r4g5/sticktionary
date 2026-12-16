@@ -50,7 +50,11 @@ export default function HomeScreen() {
           borderRadius: 24,
           borderCurve: 'continuous',
           borderWidth: 1.5,
-          borderColor: pack.availableNow ? COLORS.cardBorder : '#EFE8DC',
+          borderColor: pack.isMegaPile
+            ? '#D8B4FE'
+            : pack.availableNow
+              ? COLORS.cardBorder
+              : '#EFE8DC',
           padding: 18,
           gap: 14,
           opacity: pack.availableNow ? 1 : 0.68,
@@ -160,39 +164,41 @@ export default function HomeScreen() {
 
         {pack.availableNow && (
           <View style={{ flexDirection: 'row', gap: 10 }}>
-            <Pressable
-              onPress={() => {
-                hapticTap();
-                router.push(`/preteach/${pack.id}`);
-              }}
-              style={({ pressed }) => ({
-                flex: 1,
-                flexDirection: 'row',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 6,
-                backgroundColor: preTaught ? COLORS.mintSoft : COLORS.coralSoft,
-                borderRadius: 14,
-                borderCurve: 'continuous',
-                paddingVertical: 12,
-                opacity: pressed ? 0.8 : 1,
-              })}
-            >
-              <Ionicons
-                name={preTaught ? 'checkmark-circle' : 'book-outline'}
-                size={18}
-                color={preTaught ? COLORS.mint : COLORS.coralDark}
-              />
-              <Text
-                style={{
-                  fontSize: 14,
-                  fontWeight: '700',
-                  color: preTaught ? COLORS.mint : COLORS.coralDark,
+            {!pack.isMegaPile && (
+              <Pressable
+                onPress={() => {
+                  hapticTap();
+                  router.push(`/preteach/${pack.id}`);
                 }}
+                style={({ pressed }) => ({
+                  flex: 1,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 6,
+                  backgroundColor: preTaught ? COLORS.mintSoft : COLORS.coralSoft,
+                  borderRadius: 14,
+                  borderCurve: 'continuous',
+                  paddingVertical: 12,
+                  opacity: pressed ? 0.8 : 1,
+                })}
               >
-                {preTaught ? 'Review Words' : '1. Learn Words'}
-              </Text>
-            </Pressable>
+                <Ionicons
+                  name={preTaught ? 'checkmark-circle' : 'book-outline'}
+                  size={18}
+                  color={preTaught ? COLORS.mint : COLORS.coralDark}
+                />
+                <Text
+                  style={{
+                    fontSize: 14,
+                    fontWeight: '700',
+                    color: preTaught ? COLORS.mint : COLORS.coralDark,
+                  }}
+                >
+                  {preTaught ? 'Review Words' : '1. Learn Words'}
+                </Text>
+              </Pressable>
+            )}
 
             <Pressable
               onPress={() => {
@@ -205,17 +211,19 @@ export default function HomeScreen() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: 6,
-                backgroundColor: COLORS.coral,
+                backgroundColor: pack.isMegaPile ? '#9333EA' : COLORS.coral,
                 borderRadius: 14,
                 borderCurve: 'continuous',
                 paddingVertical: 12,
                 opacity: pressed ? 0.85 : 1,
-                boxShadow: '0 4px 12px rgba(255, 107, 74, 0.28)',
+                boxShadow: pack.isMegaPile
+                  ? '0 4px 12px rgba(147, 51, 234, 0.30)'
+                  : '0 4px 12px rgba(255, 107, 74, 0.28)',
               })}
             >
-              <Ionicons name="sparkles" size={17} color="#FFFFFF" />
+              <Ionicons name={pack.isMegaPile ? 'flame' : 'sparkles'} size={17} color="#FFFFFF" />
               <Text style={{ fontSize: 14, fontWeight: '800', color: '#FFFFFF' }}>
-                2. Play Pile
+                {pack.isMegaPile ? 'Play 36-Sticker Mega Pile' : '2. Play Pile'}
               </Text>
             </Pressable>
           </View>
