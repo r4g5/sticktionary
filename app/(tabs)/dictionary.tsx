@@ -12,9 +12,10 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { BoardSurface } from '@/components/board-surface';
 import { getBoardTheme } from '@/data/boards';
 import { getAllLiveWords } from '@/data/packs';
-import { playStick } from '@/services/sounds';
+import { playPeel, playStick } from '@/services/sounds';
 import { hapticSuccess, hapticTap, speakWord } from '@/services/speech';
 import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
@@ -37,6 +38,7 @@ export default function SticktionaryScreen() {
   const stickerBookItems = useProgressStore((s) => s.stickerBookItems);
   const addStickerToBook = useProgressStore((s) => s.addStickerToBook);
   const moveStickerInBook = useProgressStore((s) => s.moveStickerInBook);
+  const rotateStickerInBook = useProgressStore((s) => s.rotateStickerInBook);
   const removeStickerFromBook = useProgressStore((s) => s.removeStickerFromBook);
   const clearStickerBook = useProgressStore((s) => s.clearStickerBook);
 
@@ -45,6 +47,8 @@ export default function SticktionaryScreen() {
   const [selectedWord, setSelectedWord] = useState<DictionaryEntry | null>(null);
   const [boardSize, setBoardSize] = useState({ width: 320, height: 420 });
   const [draggingId, setDraggingId] = useState<string | null>(null);
+  const [selectedBookId, setSelectedBookId] = useState<string | null>(null);
+  const [framePreset, setFramePreset] = useState<'notebook' | 'laptop' | 'bottle'>('notebook');
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -72,12 +76,14 @@ export default function SticktionaryScreen() {
       const py = item.y * boardSize.height;
       if (Math.hypot(locationX - px, locationY - py) <= 48) {
         setDraggingId(item.id);
+        setSelectedBookId(item.id);
         const w = wordById.get(item.wordId);
         if (w) speakWord(w.word);
         hapticTap();
         return;
       }
     }
+    setSelectedBookId(null);
   };
 
   const handleBoardTouchMove = (e: GestureResponderEvent) => {
@@ -241,14 +247,49 @@ export default function SticktionaryScreen() {
         ) : (
           /* Interactive Sticker Book Canvas */
           <View style={{ flex: 1, gap: 10, paddingBottom: 14 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Text style={{ fontSize: 12, fontWeight: '700', color: COLORS.inkMuted }}>
-                DRAG STICKERS TO DECORATE • TAP TO HEAR
-              </Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+              <View style={{ flexDirection: 'row', gap: 6 }}>
+                {(
+                  [
+                    { id: 'notebook', label: 'Notebook' },
+                    { id: 'laptop', label: 'Laptop Lid' },
+                    { id: 'bottle', label: 'Bottle' },
+                  ] as const
+                ).map((fp) => {
+                  const active = framePreset === fp.id;
+                  return (
+                    <Pressable
+                      key={fp.id}
+                      onPress={() => {
+                        hapticTap();
+                        setFramePreset(fp.id);
+                      }}
+                      style={{
+                        paddingHorizontal: 10,
+                        paddingVertical: 5,
+                        borderRadius: 999,
+                        backgroundColor: active ? COLORS.ink : COLORS.card,
+                        borderWidth: 1,
+                        borderColor: active ? COLORS.ink : COLORS.cardBorder,
+                      }}
+                    >
+                      <Text style={{ fontSize: 11, fontWeight: '700', color: active ? '#FFFFFF' : COLORS.inkMuted }}>
+                        {fp.label}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+
               {stickerBookItems.length > 0 && (
-                <Pressable onPress={clearStickerBook}>
+                <Pressable
+                  onPress={() => {
+                    setSelectedBookId(null);
+                    clearStickerBook();
+                  }}
+                >
                   <Text style={{ fontSize: 12, fontWeight: '800', color: COLORS.danger }}>
-                    Clear
+                    Clear All
                   </Text>
                 </Pressable>
               )}
@@ -263,14 +304,97 @@ export default function SticktionaryScreen() {
               onResponderRelease={handleBoardTouchEnd}
               style={{
                 flex: 1,
-                backgroundColor: boardTheme.background,
-                borderRadius: 26,
+                backgroundColor:
+                  framePreset === 'laptop'
+                    ? '#CBD5E1'
+                    : framePreset === 'bottle'
+                      ? '#E0F2FE'
+                      : boardTheme.background,
+                borderRadius: framePreset === 'bottle' ? 48 : 26,
                 borderCurve: 'continuous',
-                borderWidth: 1.5,
-                borderColor: boardTheme.border,
+                borderWidth: framePreset === 'laptop' ? 4 : 1.5,
+                borderColor:
+                  framePreset === 'laptop'
+                    ? '#94A3B8'
+                    : framePreset === 'bottle'
+                      ? '#7DD3FC'
+                      : boardTheme.border,
                 overflow: 'hidden',
               }}
             >
+              {framePreset === 'notebook' && (
+                <BoardSurface
+                  theme={boardTheme}
+                  width={boardSize.width}
+                  height={boardSize.height}
+                />
+              )}
+
+              {/* Selected Sticker Action Bar */}
+              {selectedBookId && (() => {
+                const selItem = stickerBookItems.find((i) => i.id === selectedBookId);
+                const selWord = selItem ? wordById.get(selItem.wordId) : null;
+                if (!selItem || !selWord) return null;
+                return (
+                  <View
+                    style={{
+                      position: 'absolute',
+                      top: 10,
+                      alignSelf: 'center',
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      gap: 6,
+                      backgroundColor: 'rgba(30, 36, 48, 0.88)',
+                      paddingHorizontal: 10,
+                      paddingVertical: 6,
+                      borderRadius: 999,
+                      zIndex: 600,
+                    }}
+                  >
+                    <Text style={{ color: '#FFFFFF', fontSize: 12, fontWeight: '800', marginRight: 4 }}>
+                      {selWord.word}
+                    </Text>
+                    <Pressable
+                      onPress={() => {
+                        hapticTap();
+                        rotateStickerInBook(selItem.id, -15);
+                      }}
+                      style={{ padding: 5, backgroundColor: 'rgba(255,255,255,0.14)', borderRadius: 999 }}
+                    >
+                      <Ionicons name="arrow-undo" size={14} color="#FFFFFF" />
+                    </Pressable>
+                    <Pressable
+                      onPress={() => {
+                        hapticTap();
+                        rotateStickerInBook(selItem.id, 15);
+                      }}
+                      style={{ padding: 5, backgroundColor: 'rgba(255,255,255,0.14)', borderRadius: 999 }}
+                    >
+                      <Ionicons name="arrow-redo" size={14} color="#FFFFFF" />
+                    </Pressable>
+                    <Pressable
+                      onPress={() => {
+                        hapticTap();
+                        speakWord(selWord.word);
+                      }}
+                      style={{ padding: 5, backgroundColor: 'rgba(255,255,255,0.14)', borderRadius: 999 }}
+                    >
+                      <Ionicons name="volume-high" size={14} color="#FFFFFF" />
+                    </Pressable>
+                    <Pressable
+                      onPress={() => {
+                        playPeel();
+                        hapticTap();
+                        removeStickerFromBook(selItem.id);
+                        setSelectedBookId(null);
+                      }}
+                      style={{ padding: 5, backgroundColor: COLORS.danger, borderRadius: 999 }}
+                    >
+                      <Ionicons name="trash-outline" size={14} color="#FFFFFF" />
+                    </Pressable>
+                  </View>
+                );
+              })()}
               {stickerBookItems.length === 0 ? (
                 <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 8 }}>
                   <Ionicons
@@ -302,6 +426,7 @@ export default function SticktionaryScreen() {
                 stickerBookItems.map((item) => {
                   const w = wordById.get(item.wordId);
                   if (!w) return null;
+                  const isSelected = selectedBookId === item.id;
                   return (
                     <View
                       key={item.id}
@@ -312,7 +437,11 @@ export default function SticktionaryScreen() {
                         top: item.y * boardSize.height - 48,
                         width: 96,
                         height: 96,
-                        transform: [{ rotate: `${item.rotation}deg` }],
+                        borderRadius: 20,
+                        borderWidth: isSelected ? 2 : 0,
+                        borderStyle: 'dashed',
+                        borderColor: COLORS.coral,
+                        transform: [{ rotate: `${item.rotation}deg` }, { scale: isSelected ? 1.06 : 1 }],
                       }}
                     >
                       <Image

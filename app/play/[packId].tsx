@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { BoardSurface } from '@/components/board-surface';
 import { StickerItem } from '@/components/sticker-item';
 import { TapBurst, type TapBurstEvent } from '@/components/tap-burst';
 import { getBoardTheme } from '@/data/boards';
@@ -63,6 +64,8 @@ export default function PlayPileScreen() {
   const [streak, setStreak] = useState(0);
   const [bestStreak, setBestStreak] = useState(0);
   const [mistakes, setMistakes] = useState(0);
+  const [missesOnWord, setMissesOnWord] = useState(0);
+  const [trickyWordIds, setTrickyWordIds] = useState<string[]>([]);
   const [blitzScore, setBlitzScore] = useState(0);
   const [timeLeftSec, setTimeLeftSec] = useState(BLITZ_DURATION_SEC);
   const [elapsedMs, setElapsedMs] = useState(0);
@@ -109,6 +112,8 @@ export default function PlayPileScreen() {
       setStreak(0);
       setBestStreak(0);
       setMistakes(0);
+      setMissesOnWord(0);
+      setTrickyWordIds([]);
       setBlitzScore(0);
       setTimeLeftSec(BLITZ_DURATION_SEC);
       setElapsedMs(0);
@@ -209,6 +214,7 @@ export default function PlayPileScreen() {
       // Correct hit! Peel off ALL matching copies (or just the tapped copy in Blitz)
       hapticImpact();
       setHintWordId(null);
+      setMissesOnWord(0);
       const nextStreak = streak + 1;
       setStreak(nextStreak);
       setBestStreak((b) => Math.max(b, nextStreak));
@@ -287,6 +293,11 @@ export default function PlayPileScreen() {
       hapticError();
       setStreak(0);
       setMistakes((m) => m + 1);
+      setTrickyWordIds((prev) =>
+        prev.includes(currentTarget.id) ? prev : [...prev, currentTarget.id],
+      );
+      const nextMissesOnWord = missesOnWord + 1;
+      setMissesOnWord(nextMissesOnWord);
       setWrongInstanceId(null);
       requestAnimationFrame(() => setWrongInstanceId(hit.instanceId));
       setFeedbackBanner(`That's ${hit.word.word}!`);
@@ -297,6 +308,12 @@ export default function PlayPileScreen() {
         kind: 'miss',
         label: `That's ${hit.word.word}!`,
       });
+      // Smart auto-hint after 2 consecutive misses on the same word
+      if (nextMissesOnWord >= 2) {
+        setHintWordId(null);
+        requestAnimationFrame(() => setHintWordId(currentTarget.id));
+        speakWord(currentTarget.word, 0.76);
+      }
     }
   };
 
@@ -600,6 +617,11 @@ export default function PlayPileScreen() {
             overflow: 'hidden',
           }}
         >
+          <BoardSurface
+            theme={boardTheme}
+            width={boardSize.width}
+            height={boardSize.height}
+          />
           {mode === 'rummage' && !roundFinished && (
             <View
               pointerEvents="none"
@@ -684,6 +706,32 @@ export default function PlayPileScreen() {
                 </View>
 
                 <View style={{ width: '100%', gap: 10 }}>
+                  {trickyWordIds.length > 0 && !pack.isMegaPile && (
+                    <Pressable
+                      onPress={() => {
+                        hapticTap();
+                        router.replace(
+                          `/preteach/${pack.id}?words=${trickyWordIds.join(',')}`,
+                        );
+                      }}
+                      style={({ pressed }) => ({
+                        backgroundColor: COLORS.goldSoft,
+                        borderWidth: 1.5,
+                        borderColor: '#FCD34D',
+                        borderRadius: 16,
+                        borderCurve: 'continuous',
+                        paddingVertical: 13,
+                        alignItems: 'center',
+                        opacity: pressed ? 0.85 : 1,
+                      })}
+                    >
+                      <Text style={{ fontSize: 15, fontWeight: '800', color: '#B45309' }}>
+                        Review {trickyWordIds.length} Tricky Word
+                        {trickyWordIds.length === 1 ? '' : 's'}
+                      </Text>
+                    </Pressable>
+                  )}
+
                   <Pressable
                     onPress={() => {
                       hapticTap();

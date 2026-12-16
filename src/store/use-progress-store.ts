@@ -48,9 +48,11 @@ interface ProgressState {
 
   // Sticker Book canvas placements
   stickerBookItems: StickerBookItem[];
+  lastPlayedPackId: string | null;
 
   setActiveStyle: (style: ArtStyleId) => void;
   setActiveBoard: (board: BoardThemeId) => void;
+  setLastPlayedPack: (packId: string) => void;
   toggleSound: () => void;
   setSfxLevel: (level: FeedbackLevel) => void;
   setHapticsLevel: (level: FeedbackLevel) => void;
@@ -70,6 +72,7 @@ interface ProgressState {
   recordDailyResult: (dateKey: string, score: number) => void;
   addStickerToBook: (wordId: string) => void;
   moveStickerInBook: (id: string, x: number, y: number) => void;
+  rotateStickerInBook: (id: string, deltaDeg: number) => void;
   removeStickerFromBook: (id: string) => void;
   clearStickerBook: () => void;
   resetAllProgress: () => void;
@@ -95,9 +98,11 @@ export const useProgressStore = create<ProgressState>()(
       lastDailyDate: null,
       bestDailyScore: 0,
       stickerBookItems: [],
+      lastPlayedPackId: null,
 
       setActiveStyle: (style) => set({ activeStyle: style }),
       setActiveBoard: (board) => set({ activeBoard: board }),
+      setLastPlayedPack: (packId) => set({ lastPlayedPackId: packId }),
       toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
       setSfxLevel: (sfxLevel) => set({ sfxLevel }),
       setHapticsLevel: (hapticsLevel) => set({ hapticsLevel }),
@@ -184,6 +189,15 @@ export const useProgressStore = create<ProgressState>()(
                   x: Math.max(0.08, Math.min(0.92, x)),
                   y: Math.max(0.08, Math.min(0.92, y)),
                 }
+              : item,
+          ),
+        })),
+
+      rotateStickerInBook: (id, deltaDeg) =>
+        set((state) => ({
+          stickerBookItems: state.stickerBookItems.map((item) =>
+            item.id === id
+              ? { ...item, rotation: item.rotation + deltaDeg }
               : item,
           ),
         })),

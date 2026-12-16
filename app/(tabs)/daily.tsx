@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { BoardSurface } from '@/components/board-surface';
 import { StickerItem } from '@/components/sticker-item';
 import { TapBurst, type TapBurstEvent } from '@/components/tap-burst';
 import { getBoardTheme } from '@/data/boards';
@@ -299,6 +300,11 @@ export default function DailyPileScreen() {
             overflow: 'hidden',
           }}
         >
+          <BoardSurface
+            theme={boardTheme}
+            width={boardSize.width}
+            height={boardSize.height}
+          />
           {started &&
             stickers.map((s, idx) => (
               <StickerItem

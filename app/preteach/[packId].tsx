@@ -18,16 +18,29 @@ import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
 
 export default function PreTeachScreen() {
-  const { packId } = useLocalSearchParams<{ packId: string }>();
+  const { packId, words: wordsParam } = useLocalSearchParams<{
+    packId: string;
+    words?: string;
+  }>();
   const router = useRouter();
   const markPreTeachDone = useProgressStore((s) => s.markPreTeachDone);
   const pack = getPackById(packId ?? '');
 
+  const activeWords = React.useMemo(() => {
+    if (!pack) return [];
+    if (!wordsParam) return pack.words;
+    const filterSet = new Set(wordsParam.split(',').filter(Boolean));
+    const subset = pack.words.filter((w) => filterSet.has(w.id));
+    return subset.length > 0 ? subset : pack.words;
+  }, [pack, wordsParam]);
+
+  const isTrickyReview = Boolean(wordsParam) && activeWords.length < (pack?.words.length ?? 0);
+
   const [index, setIndex] = useState(0);
   const stickerScale = useSharedValue(1);
 
-  const currentWord = pack?.words[index];
-  const isLast = pack ? index === pack.words.length - 1 : false;
+  const currentWord = activeWords[index];
+  const isLast = activeWords.length > 0 && index === activeWords.length - 1;
 
   useEffect(() => {
     if (!currentWord) return;
@@ -81,7 +94,13 @@ export default function PreTeachScreen() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.paper }} edges={['bottom']}>
-      <Stack.Screen options={{ title: `${pack.title} • Learn` }} />
+      <Stack.Screen
+        options={{
+          title: isTrickyReview
+            ? `${pack.title} • Tricky Words`
+            : `${pack.title} • Learn`,
+        }}
+      />
 
       <View style={{ flex: 1, paddingHorizontal: 22, paddingTop: 10, paddingBottom: 20, justifyContent: 'space-between' }}>
         {/* Progress bar */}
@@ -98,12 +117,12 @@ export default function PreTeachScreen() {
                 fontVariant: ['tabular-nums'],
               }}
             >
-              {index + 1} / {pack.words.length}
+              {index + 1} / {activeWords.length}
             </Text>
           </View>
 
           <View style={{ flexDirection: 'row', gap: 5 }}>
-            {pack.words.map((w, i) => (
+            {activeWords.map((w, i) => (
               <View
                 key={w.id}
                 style={{
