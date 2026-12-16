@@ -1,0 +1,56 @@
+{
+  "accordion": {
+    "width": 292,
+    "height": 222,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000003fc00007fff8003fffff00ffffff83ffffffc7ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc1ffffffc1ffffffc1ffffff81ffffff81ffffff01ffffff00ffffff00fffffe00fffffe00fffffe00fffcfc007c6018000000000"
+  },
+  "harp": {
+    "width": 184,
+    "height": 308,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000003fc000007ffc00003fff00003fffc0003fffe0001fffe0001ffff1f81ffffffe1ffffffe1ffffffe0ffffffc0ffffffc0ffffff80ffffff80ffffff00fffffe00fffffe007ffffc007ffff8007ffff8007ffff0007ffff0007fffe0007fffc0007fffc001ffffe001ffffe001ffffe001ffffc0007ff000000000000"
+  },
+  "banjo": {
+    "width": 159,
+    "height": 308,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000ff000003ffc00007ffe00003ffc00007ffe00003ffc00000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000001ff80001ffff8007ffffe00ffffff01ffffff83ffffffc7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc1ffffff80ffffff003ffffc0007ffe0000000000"
+  },
+  "saxophone": {
+    "width": 194,
+    "height": 297,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000003f800006ffc0003fffc0007fffe0003f0fe000000fe000000fe000000fe000000fe000000ff000000ff000001ff800001ff800001fffc0001ffff0001ffffc001ffffe003ffffe003ffffc003fffe0003fffe0003fffc0003fffc0003fff80003fff80007fff80003fff80003fff00000fff000007fc0000000000"
+  },
+  "xylophone": {
+    "width": 291,
+    "height": 189,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000000c0000003e000001ff00000fff80007fff8003ffffc01fffffe0ffffffe3ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7fffffec7fffffe07ffffff03ffffff03ffffff81ffffff81ffffffc0ffffffc0ffffff807fffff807e7f80003c7f00003c3e00001c3c000000380000001000000000000"
+  },
+  "tambourine": {
+    "width": 266,
+    "height": 190,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000ff000007ffe0000ffff0003ffffc007ffffe00ffffff00ffffff01ffffff81ffffff81ffffff81ffffff83ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc1ffffff81ffffff81ffffff81ffffff80ffffff00ffffff00ffffff007ffffe003ffffc000ffff00003ffc00000ff00000000000"
+  },
+  "bagpipes": {
+    "width": 235,
+    "height": 303,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000003c0000007c0000007c0000007c000000fc000000f8000000f8000001f9000001ffc000c1ffc001c3ffdc01e3fffe01e7fffe00e7fffc00f7fffc00fffffc00ffffdc03ffff9c07fffffe0ffffffe0ffffffc0ffffff00f7fffe00e3fffe01e1fffe01e03ffc01c0000003c0000007c0000007c00000000000000"
+  },
+  "cello": {
+    "width": 132,
+    "height": 308,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000007e000001ff800003ffe00007ffe00007ffe00003ff000000ff000000ff000000ff000001ff80001ffff8007ffffe00ffffff00ffffff00ffffff00ffffff00fffffe001ffff8003ffffe01ffffff81ffffff83ffffffc3ffffffc3ffffffc3ffffffc1ffffff807ffffe0007ffc000007e0000007e00000000000"
+  },
+  "ukulele": {
+    "width": 133,
+    "height": 305,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000001ff800007ffe0000ffff0000ffff0000ffff00007ffe00001ff800001ff800001ff800001ff800001ff800001ff800001ff800001ff800003ffc0001ffff8007ffffe00ffffff00ffffff007ffffe007ffffe007ffffe01ffffff83ffffffc3ffffffc7ffffffe3ffffffc3ffffff80ffffff001ffff8000000000"
+  }
+}

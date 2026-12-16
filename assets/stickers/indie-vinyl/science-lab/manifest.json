@@ -1,0 +1,56 @@
+{
+  "microscope": {
+    "width": 184,
+    "height": 300,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000007f000000ff000000ff8000007f8000007fc000003fe000007ff00000fff00001fff80007fff8000fffff001fffffc01fffffc03fffffe03fe7ffe03fe3ffe03ffffffc3ffffffc3ffffffc1ffffff00fffff000fffff000fffff803ffffff87ffffffe7ffffffe7ffffffe3ffffffc01ffff000007fe0000000000"
+  },
+  "telescope": {
+    "width": 275,
+    "height": 280,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000000f8000003fc000007fc00080ffe003c7ffe00fffffe03fffffe07fffffe07fffffc07fffff03bffffc07ffff8007ffff0007fffe0007fffe0003fffe0001cfff00000fff000007ff800001ff800001ff800003ffc00003ffc00007ffe00007ffe00007bdf0000f3cf0000f3cf8001f1878000e0070000000000"
+  },
+  "magnet": {
+    "width": 246,
+    "height": 279,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000070000004f000000ff000000ff000000ffc00000ffe03800ffc67801ff87f803fe07f807fe07fe07fe07fe0ffe0ffc1ffc1ffc1ff81ff03ff83ff03ff03ff07ff07fe07fe07fe07fc0ffc07fc0ffc07fc1ff807fc3ff807fffff007fffff003ffffe001ffffe000ffffc0007fff80003ffe00000ff800000000000"
+  },
+  "beaker": {
+    "width": 195,
+    "height": 270,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000001ffc00007ffe00007ffe00007ffe00007ffe00003ffc00003ffc00003ffc00003ffc00003ffc00007ffe00007ffe0000ffff0001ffff8001ffff8003ffffc007ffffc007ffffe00ffffff00ffffff01ffffff83ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc0ffffff001ffff8000000000"
+  },
+  "thermometer": {
+    "width": 251,
+    "height": 267,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000000f8000003fc000007fe00000ffe00000ffe00001ffe00003ffe00007ffc0000fff80001fff00003ffe00007ffc0000fff80001fff00003ffe00007ffc0000fff80001fff00003ffe00007ffc00007ff800007ff00000ffe00003ffc00007ff800007ff000007f8000007f8000007f0000003e00000000000000"
+  },
+  "compass": {
+    "width": 249,
+    "height": 282,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000001fc000003ff800007ffc00007ffe00007fff80007fff80003fffc0001fffe0003fffe007ffffe01fffffe07fffffe0ffffffc0ffffff81fffff801fffffc03fffffc03fffffc03fffffc01fffffc01fffffc01fffff801fffff803fffff007ffffe007ffffc007ffff0007fdf80003f8000001f00000000000000"
+  },
+  "prism": {
+    "width": 276,
+    "height": 228,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000380040003800e0007c01e0007c03e000fe07e000fe0fe001ff1fe603ff3fe783ffffe7c7ffffe7f7ffffe3ffffffe0ffffffe07fffffe03fffffc03ffffe003ffff8007ffffc007ffffc00fffffe00fffffe01ffffff01ffffff01ffffff01fffffc007ffff8001fffe00007ff800001fe0000007800000000000"
+  },
+  "fossil": {
+    "width": 260,
+    "height": 239,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000fe000003ffc0001ffff0001ffff8007ffffc00fffffe00ffffff01ffffff01ffffff83ffffff83ffffffc3ffffffc7ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffe3ffffffe3ffffffe1ffffffc0ffffffc07fffffc07fffff801fffff800ff8ff0000003e000000000"
+  },
+  "dna": {
+    "width": 257,
+    "height": 274,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000001e0000001f0000003f0000003f0000007fc000007fec00007ffe00007ffe0003fffe000ffffc001ffff8003ffff0007fff00007ffe00007ffe00007ffe00007ffe0000fffe000ffffc001ffffc003ffff8007fffe0007ffe00007ffe000037fe000001fe000000fc0000007c0000007800000078000000000000"
+  }
+}

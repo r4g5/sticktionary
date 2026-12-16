@@ -1,22 +1,13 @@
 import { ANIMALS_PACKS } from '@/data/categories/animals';
 import { CLOTHES_PACKS } from '@/data/categories/clothes';
 import { FOOD_PACKS } from '@/data/categories/food';
+import { HOBBIES_PACKS } from '@/data/categories/hobbies';
 import { HOME_PACKS } from '@/data/categories/home';
 import { SCHOOL_PACKS } from '@/data/categories/school';
 import { TRAVEL_PACKS } from '@/data/categories/travel';
 import type { VocabCategory, VocabPack } from '@/types/vocab';
 
 const UPCOMING_PACKS: VocabPack[] = [
-  {
-    id: 'sports-and-music',
-    categoryId: 'hobbies',
-    title: 'Sports & Music',
-    subtitle: 'Guitar, violin, skateboard, trophy & headphones',
-    level: 'A2',
-    accentColor: '#8B5CF6',
-    availableNow: false,
-    words: [],
-  },
   {
     id: 'action-verbs',
     categoryId: 'actions',
@@ -36,6 +27,7 @@ export const VOCAB_PACKS: VocabPack[] = [
   ...HOME_PACKS,
   ...SCHOOL_PACKS,
   ...TRAVEL_PACKS,
+  ...HOBBIES_PACKS,
   ...UPCOMING_PACKS,
 ];
 
@@ -43,7 +35,7 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
   {
     id: 'food',
     title: 'Food & Drink',
-    description: '54 stickers • 5 packs + Exotic Fruit Bonus + Mega Pile',
+    description: '63 stickers • 6 packs + Exotic Fruit Bonus + Mega Pile',
     emoji: '🍎',
     accentColor: '#FF6B4A',
     packIds: FOOD_PACKS.map((p) => p.id),
@@ -51,7 +43,7 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
   {
     id: 'animals',
     title: 'Animals & Nature',
-    description: '45 stickers • 5 packs + Exotic Wildlife Bonus + Mega Pile',
+    description: '54 stickers • 5 packs + Exotic Wildlife Bonus + Mega Pile',
     emoji: '🦊',
     accentColor: '#22C55E',
     packIds: ANIMALS_PACKS.map((p) => p.id),
@@ -75,7 +67,7 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
   {
     id: 'school-office',
     title: 'School & Tech',
-    description: '9 stickers live • Desk & Classroom (2 more queued)',
+    description: '27 stickers • 2 packs + Science Lab Bonus + Mega Pile',
     emoji: '💻',
     accentColor: '#3B82F6',
     packIds: SCHOOL_PACKS.map((p) => p.id),
@@ -83,7 +75,7 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
   {
     id: 'travel',
     title: 'City & Travel',
-    description: '9 stickers live • Travel & Adventure Bonus (2 more queued)',
+    description: '27 stickers • 2 packs + Travel & Adventure Bonus + Mega Pile',
     emoji: '✈️',
     accentColor: '#0EA5E9',
     packIds: TRAVEL_PACKS.map((p) => p.id),
@@ -91,10 +83,10 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
   {
     id: 'hobbies',
     title: 'Hobbies, Sports & Music',
-    description: 'Instruments, sports equipment, art & tech',
+    description: '27 stickers • 2 packs + Rare Instruments Bonus + Mega Pile',
     emoji: '🎸',
     accentColor: '#8B5CF6',
-    packIds: ['sports-and-music'],
+    packIds: HOBBIES_PACKS.map((p) => p.id),
   },
   {
     id: 'actions',

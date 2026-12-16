@@ -47,6 +47,7 @@ export default function HomeScreen() {
     home: true,
     'school-office': true,
     travel: true,
+    hobbies: true,
   });
 
   const jumpBackPack = useMemo(() => {

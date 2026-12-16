@@ -3,8 +3,8 @@
     "categories": 10,
     "packs": 34,
     "totalWords": 306,
-    "liveWords": 171,
-    "queuedWords": 135,
+    "liveWords": 252,
+    "queuedWords": 54,
     "ngslMatchedWords": 71
   },
   "categories": [
@@ -202,7 +202,7 @@
           "title": "Fruit & Veg (Part 3)",
           "level": "B1",
           "isBonusAdvanced": false,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {
@@ -1030,7 +1030,7 @@
           "title": "Weather & Sky",
           "level": "B1",
           "isBonusAdvanced": false,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {
@@ -1876,7 +1876,7 @@
           "title": "Gadgets & Tech",
           "level": "B1",
           "isBonusAdvanced": false,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {
@@ -1967,7 +1967,7 @@
           "title": "Science Lab",
           "level": "B2",
           "isBonusAdvanced": true,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {
@@ -2067,7 +2067,7 @@
           "title": "Vehicles",
           "level": "A1",
           "isBonusAdvanced": false,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {
@@ -2158,7 +2158,7 @@
           "title": "Around Town",
           "level": "B1",
           "isBonusAdvanced": false,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {
@@ -2349,7 +2349,7 @@
           "title": "Sports Gear",
           "level": "B1",
           "isBonusAdvanced": false,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {
@@ -2440,7 +2440,7 @@
           "title": "Music & Art",
           "level": "B1",
           "isBonusAdvanced": false,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {
@@ -2531,7 +2531,7 @@
           "title": "Rare Instruments",
           "level": "B1",
           "isBonusAdvanced": true,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {

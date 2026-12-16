@@ -4,6 +4,7 @@ import exoticWildlifeManifestRaw from '../../../assets/stickers/indie-vinyl/exot
 import oceanBugsManifestRaw from '../../../assets/stickers/indie-vinyl/ocean-and-bugs/manifest.json';
 import petsFarmManifestRaw from '../../../assets/stickers/indie-vinyl/pets-and-farm/manifest.json';
 import safariZooManifestRaw from '../../../assets/stickers/indie-vinyl/safari-and-zoo/manifest.json';
+import weatherSkyManifestRaw from '../../../assets/stickers/indie-vinyl/weather-and-sky/manifest.json';
 import wildForestManifestRaw from '../../../assets/stickers/indie-vinyl/wild-and-forest/manifest.json';
 
 const petsFarmManifest = petsFarmManifestRaw as ManifestMap;
@@ -11,6 +12,7 @@ const wildForestManifest = wildForestManifestRaw as ManifestMap;
 const safariZooManifest = safariZooManifestRaw as ManifestMap;
 const oceanBugsManifest = oceanBugsManifestRaw as ManifestMap;
 const exoticWildlifeManifest = exoticWildlifeManifestRaw as ManifestMap;
+const weatherSkyManifest = weatherSkyManifestRaw as ManifestMap;
 
 const PETS_FARM_WORDS: VocabWord[] = [
   buildWord(petsFarmManifest, 'dog', 'Dog', '/dɒɡ/', 'The friendly golden dog wagged its tail.', require('../../../assets/stickers/indie-vinyl/pets-and-farm/dog.png')),
@@ -72,6 +74,18 @@ const EXOTIC_WILDLIFE_WORDS: VocabWord[] = [
   buildWord(exoticWildlifeManifest, 'axolotl', 'Axolotl', '/ˌæk.səˈlɒt.əl/', 'The pink axolotl has feathery gills on its head.', require('../../../assets/stickers/indie-vinyl/exotic-wildlife/axolotl.png')),
 ];
 
+const WEATHER_SKY_WORDS: VocabWord[] = [
+  buildWord(weatherSkyManifest, 'sun', 'Sun', '/sʌn/', 'The bright golden sun warmed up the morning air.', require('../../../assets/stickers/indie-vinyl/weather-and-sky/sun.png')),
+  buildWord(weatherSkyManifest, 'rainbow', 'Rainbow', '/ˈreɪn.bəʊ/', 'A colorful rainbow arched across the sky after the shower.', require('../../../assets/stickers/indie-vinyl/weather-and-sky/rainbow.png')),
+  buildWord(weatherSkyManifest, 'cloud', 'Cloud', '/klaʊd/', 'A dark rain cloud drifted slowly over the valley.', require('../../../assets/stickers/indie-vinyl/weather-and-sky/cloud.png')),
+  buildWord(weatherSkyManifest, 'lightning', 'Lightning', '/ˈlaɪt.nɪŋ/', 'A bright flash of lightning lit up the stormy night.', require('../../../assets/stickers/indie-vinyl/weather-and-sky/lightning.png')),
+  buildWord(weatherSkyManifest, 'snowflake', 'Snowflake', '/ˈsnəʊ.fleɪk/', 'Every icy snowflake has its own delicate crystal pattern.', require('../../../assets/stickers/indie-vinyl/weather-and-sky/snowflake.png')),
+  buildWord(weatherSkyManifest, 'tornado', 'Tornado', '/tɔːˈneɪ.dəʊ/', 'The spinning tornado kicked up dust across the plains.', require('../../../assets/stickers/indie-vinyl/weather-and-sky/tornado.png')),
+  buildWord(weatherSkyManifest, 'moon', 'Moon', '/muːn/', 'A glowing crescent moon rose above the quiet hills.', require('../../../assets/stickers/indie-vinyl/weather-and-sky/moon.png')),
+  buildWord(weatherSkyManifest, 'volcano', 'Volcano', '/vɒlˈkeɪ.nəʊ/', 'Hot orange lava poured down the rocky volcano.', require('../../../assets/stickers/indie-vinyl/weather-and-sky/volcano.png')),
+  buildWord(weatherSkyManifest, 'comet', 'Comet', '/ˈkɒm.ɪt/', 'A blazing comet streaked past the stars at midnight.', require('../../../assets/stickers/indie-vinyl/weather-and-sky/comet.png')),
+];
+
 export const ANIMALS_PACKS: VocabPack[] = [
   {
     id: 'pets-and-farm',
@@ -114,6 +128,16 @@ export const ANIMALS_PACKS: VocabPack[] = [
     words: OCEAN_BUGS_WORDS,
   },
   {
+    id: 'weather-and-sky',
+    categoryId: 'animals',
+    title: 'Weather & Sky',
+    subtitle: '9 sky, storm & natural phenomena stickers',
+    level: 'A2',
+    accentColor: '#38BDF8',
+    availableNow: true,
+    words: WEATHER_SKY_WORDS,
+  },
+  {
     id: 'exotic-wildlife',
     categoryId: 'animals',
     title: 'Exotic Wildlife',
@@ -127,8 +151,8 @@ export const ANIMALS_PACKS: VocabPack[] = [
   {
     id: 'animals-mega-pile',
     categoryId: 'animals',
-    title: 'Animals Mega Pile',
-    subtitle: 'Boss Challenge • All 45 animal stickers at once!',
+    title: 'Animals & Nature Mega Pile',
+    subtitle: 'Boss Challenge • All 54 animal & weather stickers!',
     level: 'B1',
     accentColor: '#9333EA',
     availableNow: true,
@@ -138,17 +162,8 @@ export const ANIMALS_PACKS: VocabPack[] = [
       ...WILD_FOREST_WORDS,
       ...SAFARI_ZOO_WORDS,
       ...OCEAN_BUGS_WORDS,
+      ...WEATHER_SKY_WORDS,
       ...EXOTIC_WILDLIFE_WORDS,
     ],
-  },
-  {
-    id: 'weather-and-sky',
-    categoryId: 'animals',
-    title: 'Weather & Sky',
-    subtitle: 'Sun, rainbow, tornado, volcano & comet',
-    level: 'A2',
-    accentColor: '#38BDF8',
-    availableNow: false,
-    words: [],
   },
 ];

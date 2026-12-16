@@ -1,0 +1,56 @@
+{
+  "laptop": {
+    "width": 337,
+    "height": 282,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000003f00000fff0003ffff8007ffff8007ffff8007ffff8007ffff8007ffff8007ffff8007ffffc007ffffc007ffffc003ffffc003ffffc003ffffc003ffffe003fffff803fffffe03ffffff01ffffffc1ffffffe1ffffffe1ffffffe0ffffffc07fffff001ffffc000fffe00007ff800003fc000001f000000000000"
+  },
+  "smartphone": {
+    "width": 227,
+    "height": 298,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000001ffc00003ffff0007ffffc007ffffe007ffffe00fffffe00fffffe01fffffc01fffffc01fffffc03fffff803fffff807fffff807fffff007fffff00fffffe00fffffe01fffffe01fffffc01fffffc03fffffc03fffff807fffff807fffff007fffff007fffff007ffffe001ffffe0003fffc00000ff80000000000"
+  },
+  "headphones": {
+    "width": 262,
+    "height": 297,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000ffc00003fff8000ffffc001fffff003fffff803fe0ff807f803fc0ff001fc0fe000fe1fc000fe1fc0007e1fc0007e1f80007e1ff0007e1ffc07fe3ffc1ffe3ffe7ffe7ffffffe7ffffffc7ffffffc7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc1ffffff80ffffff003ffffe00001ffc000007f8000000000"
+  },
+  "camera": {
+    "width": 298,
+    "height": 219,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000001b8000001f8000003fc00007ffdf00ffffff81ffffff83ffffffc3ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc1ffffff00001f00000000000"
+  },
+  "keyboard": {
+    "width": 339,
+    "height": 229,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000001c0000007e000000fe000003ff00000fff00003fff0000ffff8003ffff800fffffc03fffffc07fffffc1ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffff87ffffff03fffffc03fffff003ffffc001ffff8001fffe0001fff80000ffe00000ff8000007f0000007c000000300000000000000"
+  },
+  "mouse": {
+    "width": 235,
+    "height": 231,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000ff000003ffc0000ffff0001ffff8003ffffc007ffffe007fffff007fffff807fffffc07fffffc07fffffe03ffffff03ffffff01ffffff80ffffffc0ffffffc07fffffe07fffffe07fffffe07fffffe07fffffe03fffffe03fffffe01fffffe01fffffc00fffffc007ffff8003ffff0001fffe00007ff0000000000"
+  },
+  "battery": {
+    "width": 239,
+    "height": 261,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000003f0000007fc00000fff00001fff80001fff80003fffc0007fffe000ffffe001ffffe003ffffe007ffffc007ffff800fffff801fffff003ffffe007ffffc00fffff801fffff001ffffe003ffffe007ffffc007ffff8007ffff0007fffe0003fffc0003fff80001fff80000fff000003fe000000fc000000000000"
+  },
+  "charger": {
+    "width": 278,
+    "height": 262,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000001c000001fe000003ff800007ffc0000fffc0001fff80003fff00007fff0000ffff0001ffff0001ffff0001fffe0081fffc01e1fff807e1fffe0fe1ffff8fe1ffffdfc3ffffffc3c3ffff8787fbff070fe1fc070fc3f8070f87f0071f1fe0079fffc007cfff8003ffff0001fffe0000fffc00007fe000000000000"
+  },
+  "printer": {
+    "width": 298,
+    "height": 268,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000000fc000000ffe00001fff00003fff00003fff00007fff80077fff801fffff803fffff80ffffff03ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffe3ffffffe3ffffffe3ffffffc7ffffff87fffffe07fffffc00fffff8001ffc300003c800000000000"
+  }
+}

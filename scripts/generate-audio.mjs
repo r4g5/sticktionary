@@ -77,8 +77,13 @@ function getLiveWords() {
       for (const w of pack.words) {
         if (!seen.has(w.id)) {
           seen.add(w.id);
-          // Use clean spoken display word (e.g. "paintroller" -> "Paint roller")
-          const spoken = w.id === 'paintroller' ? 'Paint roller' : w.word;
+          // Use clean spoken display word (e.g. "paintroller" -> "Paint roller", "dna" -> "DNA")
+          const SPOKEN_OVERRIDES = {
+            paintroller: 'Paint roller',
+            dna: 'DNA',
+            ufo: 'UFO',
+          };
+          const spoken = SPOKEN_OVERRIDES[w.id] ?? w.word;
           words.push({ id: w.id, text: spoken });
         }
       }

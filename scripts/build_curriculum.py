@@ -27,6 +27,7 @@ CEFR_ORDER = {"A1": 1, "A2": 2, "B1": 3, "B2": 4, "C1": 5, "C2": 6}
 LIVE_PACKS = {
     "fruit-and-veg",
     "fruit-and-veg-2",
+    "fruit-and-veg-3",
     "cafe-and-bakery",
     "meals-and-street-food",
     "kitchen-gear",
@@ -35,6 +36,7 @@ LIVE_PACKS = {
     "wild-and-forest",
     "safari-and-zoo",
     "ocean-and-bugs",
+    "weather-and-sky",
     "exotic-wildlife",
     "everyday-wear",
     "weather-and-accessories",
@@ -43,7 +45,14 @@ LIVE_PACKS = {
     "bathroom-and-care",
     "tools-and-diy",
     "desk-and-school",
+    "gadgets-and-tech",
+    "science-lab",
+    "vehicles",
+    "around-town",
     "airport-and-adventure",
+    "sports-gear",
+    "music-and-art",
+    "rare-instruments",
 }
 
 # Curated, 100% visually distinct, silhouette-safe ESL categories.

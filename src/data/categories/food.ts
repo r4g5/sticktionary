@@ -4,11 +4,13 @@ import cafeBakeryManifestRaw from '../../../assets/stickers/indie-vinyl/cafe-and
 import exoticFruitManifestRaw from '../../../assets/stickers/indie-vinyl/exotic-fruit/manifest.json';
 import fruitVegManifestRaw from '../../../assets/stickers/indie-vinyl/fruit-and-veg/manifest.json';
 import fruitVeg2ManifestRaw from '../../../assets/stickers/indie-vinyl/fruit-and-veg-2/manifest.json';
+import fruitVeg3ManifestRaw from '../../../assets/stickers/indie-vinyl/fruit-and-veg-3/manifest.json';
 import kitchenGearManifestRaw from '../../../assets/stickers/indie-vinyl/kitchen-gear/manifest.json';
 import mealsManifestRaw from '../../../assets/stickers/indie-vinyl/meals-and-street-food/manifest.json';
 
 const fruitVegManifest = fruitVegManifestRaw as ManifestMap;
 const fruitVeg2Manifest = fruitVeg2ManifestRaw as ManifestMap;
+const fruitVeg3Manifest = fruitVeg3ManifestRaw as ManifestMap;
 const cafeBakeryManifest = cafeBakeryManifestRaw as ManifestMap;
 const mealsManifest = mealsManifestRaw as ManifestMap;
 const kitchenGearManifest = kitchenGearManifestRaw as ManifestMap;
@@ -36,6 +38,18 @@ const FRUIT_VEG_2_WORDS: VocabWord[] = [
   buildWord(fruitVeg2Manifest, 'cucumber', 'Cucumber', '/ˈkjuː.kʌm.bər/', 'Cool cucumber slices make a salad refreshing.', require('../../../assets/stickers/indie-vinyl/fruit-and-veg-2/cucumber.png')),
   buildWord(fruitVeg2Manifest, 'mushroom', 'Mushroom', '/ˈmʌʃ.ruːm/', 'Add sliced mushrooms to the pasta sauce.', require('../../../assets/stickers/indie-vinyl/fruit-and-veg-2/mushroom.png')),
   buildWord(fruitVeg2Manifest, 'pear', 'Pear', '/peər/', 'The ripe green pear was soft and juicy.', require('../../../assets/stickers/indie-vinyl/fruit-and-veg-2/pear.png')),
+];
+
+const FRUIT_VEG_3_WORDS: VocabWord[] = [
+  buildWord(fruitVeg3Manifest, 'cherry', 'Cherry', '/ˈtʃer.i/', 'She picked a sweet red cherry from the bowl.', require('../../../assets/stickers/indie-vinyl/fruit-and-veg-3/cherry.png')),
+  buildWord(fruitVeg3Manifest, 'peach', 'Peach', '/piːtʃ/', 'A fuzzy summer peach tastes wonderful when ripe.', require('../../../assets/stickers/indie-vinyl/fruit-and-veg-3/peach.png')),
+  buildWord(fruitVeg3Manifest, 'pumpkin', 'Pumpkin', '/ˈpʌmp.kɪn/', 'They roasted spiced orange pumpkin for autumn soup.', require('../../../assets/stickers/indie-vinyl/fruit-and-veg-3/pumpkin.png')),
+  buildWord(fruitVeg3Manifest, 'eggplant', 'Eggplant', '/ˈeɡ.plɑːnt/', 'Slice the glossy purple eggplant before grilling it.', require('../../../assets/stickers/indie-vinyl/fruit-and-veg-3/eggplant.png')),
+  buildWord(fruitVeg3Manifest, 'garlic', 'Garlic', '/ˈɡɑː.lɪk/', 'Add two crushed cloves of garlic to the pan.', require('../../../assets/stickers/indie-vinyl/fruit-and-veg-3/garlic.png')),
+  buildWord(fruitVeg3Manifest, 'lettuce', 'Lettuce', '/ˈlet.ɪs/', 'Wash the crisp green lettuce leaves before serving.', require('../../../assets/stickers/indie-vinyl/fruit-and-veg-3/lettuce.png')),
+  buildWord(fruitVeg3Manifest, 'radish', 'Radish', '/ˈræd.ɪʃ/', 'Thin slices of pink radish add crunch to a salad.', require('../../../assets/stickers/indie-vinyl/fruit-and-veg-3/radish.png')),
+  buildWord(fruitVeg3Manifest, 'pea', 'Pea', '/piː/', 'Pop open the green pod to find sweet peas inside.', require('../../../assets/stickers/indie-vinyl/fruit-and-veg-3/pea.png')),
+  buildWord(fruitVeg3Manifest, 'celery', 'Celery', '/ˈsel.ər.i/', 'Chop two stalks of crunchy celery for the stew.', require('../../../assets/stickers/indie-vinyl/fruit-and-veg-3/celery.png')),
 ];
 
 const CAFE_BAKERY_WORDS: VocabWord[] = [
@@ -108,6 +122,16 @@ export const FOOD_PACKS: VocabPack[] = [
     words: FRUIT_VEG_2_WORDS,
   },
   {
+    id: 'fruit-and-veg-3',
+    categoryId: 'food',
+    title: 'Fruit & Veg (Part 3)',
+    subtitle: '9 garden & market harvest favorites',
+    level: 'A2',
+    accentColor: '#16A34A',
+    availableNow: true,
+    words: FRUIT_VEG_3_WORDS,
+  },
+  {
     id: 'cafe-and-bakery',
     categoryId: 'food',
     title: 'Café & Bakery',
@@ -152,7 +176,7 @@ export const FOOD_PACKS: VocabPack[] = [
     id: 'food-mega-pile',
     categoryId: 'food',
     title: 'Food Mega Pile',
-    subtitle: 'Boss Challenge • All 54 food stickers at once!',
+    subtitle: 'Boss Challenge • All 63 food stickers at once!',
     level: 'B1',
     accentColor: '#9333EA',
     availableNow: true,
@@ -160,6 +184,7 @@ export const FOOD_PACKS: VocabPack[] = [
     words: [
       ...FRUIT_VEG_WORDS,
       ...FRUIT_VEG_2_WORDS,
+      ...FRUIT_VEG_3_WORDS,
       ...CAFE_BAKERY_WORDS,
       ...MEALS_WORDS,
       ...KITCHEN_GEAR_WORDS,

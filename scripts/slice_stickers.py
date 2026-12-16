@@ -75,6 +75,7 @@ def main():
     parser.add_argument("--words", required=True, help="Comma-separated word IDs in reading order")
     parser.add_argument("--cols", type=int, default=3, help="Number of columns in the sheet grid")
     parser.add_argument("--pad", type=int, default=6, help="Transparent padding around each sticker")
+    parser.add_argument("--grid", action="store_true", help="Group multi-part stickers by grid cell (keeps detached droplets/stars)")
     args = parser.parse_args()
 
     words = [w.strip().lower() for w in args.words.split(",") if w.strip()]
@@ -85,34 +86,72 @@ def main():
     img_rgb = np.array(Image.open(args.input).convert("RGB"))
     rgba = remove_magenta_background(img_rgb)
     alpha = rgba[:, :, 3]
+    h_img, w_img = alpha.shape
 
     fg_mask = (alpha > 128).astype(np.uint8)
     num_labels, labels, stats, centroids = cv2.connectedComponentsWithStats(fg_mask, connectivity=8)
 
-    components = []
-    for i in range(1, num_labels):
-        area = int(stats[i, cv2.CC_STAT_AREA])
-        if area < 4000:
-            continue
-        components.append({
-            "label": i,
-            "x": int(stats[i, cv2.CC_STAT_LEFT]),
-            "y": int(stats[i, cv2.CC_STAT_TOP]),
-            "w": int(stats[i, cv2.CC_STAT_WIDTH]),
-            "h": int(stats[i, cv2.CC_STAT_HEIGHT]),
-            "cx": float(centroids[i][0]),
-            "cy": float(centroids[i][1]),
-        })
+    if args.grid:
+        num_rows = max(1, (len(words) + args.cols - 1) // args.cols)
+        cell_w = w_img / args.cols
+        cell_h = h_img / num_rows
+        cells: dict[tuple[int, int], list[dict]] = {}
+        for i in range(1, num_labels):
+            area = int(stats[i, cv2.CC_STAT_AREA])
+            if area < 250:
+                continue
+            cx, cy = float(centroids[i][0]), float(centroids[i][1])
+            c_idx = min(args.cols - 1, max(0, int(cx / cell_w)))
+            r_idx = min(num_rows - 1, max(0, int(cy / cell_h)))
+            cells.setdefault((r_idx, c_idx), []).append({
+                "label": i,
+                "x": int(stats[i, cv2.CC_STAT_LEFT]),
+                "y": int(stats[i, cv2.CC_STAT_TOP]),
+                "w": int(stats[i, cv2.CC_STAT_WIDTH]),
+                "h": int(stats[i, cv2.CC_STAT_HEIGHT]),
+            })
+        ordered = []
+        for r_idx in range(num_rows):
+            for c_idx in range(args.cols):
+                group = cells.get((r_idx, c_idx), [])
+                if not group:
+                    continue
+                x0 = min(g["x"] for g in group)
+                y0 = min(g["y"] for g in group)
+                x1 = max(g["x"] + g["w"] for g in group)
+                y1 = max(g["y"] + g["h"] for g in group)
+                ordered.append({
+                    "labels": [g["label"] for g in group],
+                    "x": x0,
+                    "y": y0,
+                    "w": x1 - x0,
+                    "h": y1 - y0,
+                })
+    else:
+        components = []
+        for i in range(1, num_labels):
+            area = int(stats[i, cv2.CC_STAT_AREA])
+            if area < 4000:
+                continue
+            components.append({
+                "labels": [i],
+                "x": int(stats[i, cv2.CC_STAT_LEFT]),
+                "y": int(stats[i, cv2.CC_STAT_TOP]),
+                "w": int(stats[i, cv2.CC_STAT_WIDTH]),
+                "h": int(stats[i, cv2.CC_STAT_HEIGHT]),
+                "cx": float(centroids[i][0]),
+                "cy": float(centroids[i][1]),
+            })
 
-    if len(components) != len(words):
-        print(f"WARNING: Detected {len(components)} stickers but {len(words)} words were provided.")
+        if len(components) != len(words):
+            print(f"WARNING: Detected {len(components)} stickers but {len(words)} words were provided.")
 
-    components.sort(key=lambda c: c["cy"])
-    rows = [components[i:i + args.cols] for i in range(0, len(components), args.cols)]
-    ordered = []
-    for row in rows:
-        row.sort(key=lambda c: c["cx"])
-        ordered.extend(row)
+        components.sort(key=lambda c: c["cy"])
+        rows = [components[i:i + args.cols] for i in range(0, len(components), args.cols)]
+        ordered = []
+        for row in rows:
+            row.sort(key=lambda c: c["cx"])
+            ordered.extend(row)
 
     manifest = {}
     for idx, comp in enumerate(ordered):
@@ -123,7 +162,7 @@ def main():
         y1 = min(rgba.shape[0], comp["y"] + comp["h"] + args.pad)
 
         crop = rgba[y0:y1, x0:x1].copy()
-        comp_mask = (labels[y0:y1, x0:x1] == comp["label"])
+        comp_mask = np.isin(labels[y0:y1, x0:x1], comp["labels"])
         keep_mask = cv2.dilate(comp_mask.astype(np.uint8), np.ones((7, 7), np.uint8), iterations=1).astype(bool)
         crop[~keep_mask] = [0, 0, 0, 0]
 
