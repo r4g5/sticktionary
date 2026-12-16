@@ -4,6 +4,12 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import type { BoardThemeId } from '@/data/boards';
 import type { ArtStyleId, PackProgress } from '@/types/vocab';
 
+/** 0 = Off (Red), 1 = Low (Orange), 2 = Medium (Yellow), 3 = Max (Green) */
+export type FeedbackLevel = 0 | 1 | 2 | 3;
+
+export const DAILY_STICKER_GOALS = [10, 20, 35, 50] as const;
+export type DailyStickerGoal = (typeof DAILY_STICKER_GOALS)[number];
+
 const DEFAULT_PACK_PROGRESS: PackProgress = {
   preTeachCompleted: false,
   stars: 0,
@@ -16,8 +22,8 @@ const DEFAULT_PACK_PROGRESS: PackProgress = {
 export interface StickerBookItem {
   id: string;
   wordId: string;
-  x: number; // 0..1 normalized
-  y: number; // 0..1 normalized
+  x: number;
+  y: number;
   rotation: number;
 }
 
@@ -26,7 +32,14 @@ interface ProgressState {
   unlockedStyles: ArtStyleId[];
   activeBoard: BoardThemeId;
   packProgress: Record<string, PackProgress>;
-  soundEnabled: boolean;
+
+  // Lingevo Vocab Magic–aligned traffic-light preferences
+  soundEnabled: boolean; // Voice pronunciation (TTS)
+  sfxLevel: FeedbackLevel;
+  hapticsLevel: FeedbackLevel;
+  notificationsCadence: FeedbackLevel;
+  notificationsHour: number;
+  dailyStickerGoal: DailyStickerGoal;
 
   // Daily Pile state
   dailyStreak: number;
@@ -39,6 +52,12 @@ interface ProgressState {
   setActiveStyle: (style: ArtStyleId) => void;
   setActiveBoard: (board: BoardThemeId) => void;
   toggleSound: () => void;
+  setSfxLevel: (level: FeedbackLevel) => void;
+  setHapticsLevel: (level: FeedbackLevel) => void;
+  setNotificationsCadence: (level: FeedbackLevel) => void;
+  setNotificationsHour: (hour: number) => void;
+  setDailyStickerGoal: (goal: DailyStickerGoal) => void;
+
   markPreTeachDone: (packId: string) => void;
   recordRoundResult: (params: {
     packId: string;
@@ -53,6 +72,7 @@ interface ProgressState {
   moveStickerInBook: (id: string, x: number, y: number) => void;
   removeStickerFromBook: (id: string) => void;
   clearStickerBook: () => void;
+  resetAllProgress: () => void;
   getTotalStars: () => number;
   getAllMasteredWordIds: () => string[];
   getPackProgress: (packId: string) => PackProgress;
@@ -66,6 +86,11 @@ export const useProgressStore = create<ProgressState>()(
       activeBoard: 'notebook',
       packProgress: {},
       soundEnabled: true,
+      sfxLevel: 3,
+      hapticsLevel: 3,
+      notificationsCadence: 2,
+      notificationsHour: 19,
+      dailyStickerGoal: 20,
       dailyStreak: 0,
       lastDailyDate: null,
       bestDailyScore: 0,
@@ -74,6 +99,11 @@ export const useProgressStore = create<ProgressState>()(
       setActiveStyle: (style) => set({ activeStyle: style }),
       setActiveBoard: (board) => set({ activeBoard: board }),
       toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
+      setSfxLevel: (sfxLevel) => set({ sfxLevel }),
+      setHapticsLevel: (hapticsLevel) => set({ hapticsLevel }),
+      setNotificationsCadence: (notificationsCadence) => set({ notificationsCadence }),
+      setNotificationsHour: (notificationsHour) => set({ notificationsHour }),
+      setDailyStickerGoal: (dailyStickerGoal) => set({ dailyStickerGoal }),
 
       markPreTeachDone: (packId) =>
         set((state) => {
@@ -165,6 +195,15 @@ export const useProgressStore = create<ProgressState>()(
 
       clearStickerBook: () => set({ stickerBookItems: [] }),
 
+      resetAllProgress: () =>
+        set({
+          packProgress: {},
+          dailyStreak: 0,
+          lastDailyDate: null,
+          bestDailyScore: 0,
+          stickerBookItems: [],
+        }),
+
       getTotalStars: () => {
         const all = Object.values(get().packProgress);
         return all.reduce((sum, p) => sum + p.stars, 0);
@@ -179,7 +218,7 @@ export const useProgressStore = create<ProgressState>()(
         get().packProgress[packId] ?? DEFAULT_PACK_PROGRESS,
     }),
     {
-      name: 'sticktionary-progress-v2',
+      name: 'sticktionary-progress-v3',
       storage: createJSONStorage(() => AsyncStorage),
     },
   ),

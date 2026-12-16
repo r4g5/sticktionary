@@ -14,6 +14,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getBoardTheme } from '@/data/boards';
 import { getAllLiveWords } from '@/data/packs';
+import { playStick } from '@/services/sounds';
 import { hapticSuccess, hapticTap, speakWord } from '@/services/speech';
 import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
@@ -340,6 +341,7 @@ export default function SticktionaryScreen() {
                 <Pressable
                   key={w.id}
                   onPress={() => {
+                    playStick();
                     hapticSuccess();
                     addStickerToBook(w.id);
                     speakWord(w.word);

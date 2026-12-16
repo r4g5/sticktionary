@@ -4,6 +4,7 @@ import Animated, {
   Easing,
   useAnimatedStyle,
   useSharedValue,
+  withDelay,
   withSequence,
   withSpring,
   withTiming,
@@ -12,34 +13,46 @@ import type { PlacedSticker } from '@/types/vocab';
 
 interface StickerItemProps {
   sticker: PlacedSticker;
+  dealIndex?: number;
   isWrongFlash: boolean;
   isHintPulse: boolean;
+  isDragging?: boolean;
 }
 
 export const StickerItem = React.memo(function StickerItem({
   sticker,
+  dealIndex = 0,
   isWrongFlash,
   isHintPulse,
+  isDragging = false,
 }: StickerItemProps) {
-  const scale = useSharedValue(0.6);
+  const scale = useSharedValue(0.45);
   const opacity = useSharedValue(0);
   const shakeX = useSharedValue(0);
-  const peelY = useSharedValue(0);
+  const peelY = useSharedValue(-28);
 
-  // Entry pop-in
+  // Staggered tumble-in deal animation
   useEffect(() => {
-    scale.value = withSpring(1, { damping: 14, stiffness: 180 });
-    opacity.value = withTiming(1, { duration: 220 });
+    const delay = Math.min(dealIndex * 18, 340);
+    scale.value = withDelay(delay, withSpring(1, { damping: 13, stiffness: 190 }));
+    peelY.value = withDelay(delay, withSpring(0, { damping: 14, stiffness: 180 }));
+    opacity.value = withDelay(delay, withTiming(1, { duration: 180 }));
   }, []);
+
+  // Rummage Mode pickup lift
+  useEffect(() => {
+    if (sticker.collected) return;
+    scale.value = withSpring(isDragging ? 1.14 : 1, { damping: 14, stiffness: 240 });
+  }, [isDragging, sticker.collected]);
 
   // Peel-off animation when collected
   useEffect(() => {
     if (sticker.collected) {
       scale.value = withSequence(
-        withTiming(1.22, { duration: 110, easing: Easing.out(Easing.quad) }),
-        withTiming(0.2, { duration: 200, easing: Easing.in(Easing.back(1.5)) }),
+        withTiming(1.24, { duration: 105, easing: Easing.out(Easing.quad) }),
+        withTiming(0.2, { duration: 195, easing: Easing.in(Easing.back(1.5)) }),
       );
-      peelY.value = withTiming(-48, { duration: 280 });
+      peelY.value = withTiming(-52, { duration: 280 });
       opacity.value = withTiming(0, { duration: 240 });
     }
   }, [sticker.collected]);
@@ -48,11 +61,11 @@ export const StickerItem = React.memo(function StickerItem({
   useEffect(() => {
     if (!isWrongFlash) return;
     shakeX.value = withSequence(
-      withTiming(-8, { duration: 45 }),
-      withTiming(8, { duration: 45 }),
-      withTiming(-6, { duration: 45 }),
-      withTiming(6, { duration: 45 }),
-      withTiming(0, { duration: 45 }),
+      withTiming(-9, { duration: 42 }),
+      withTiming(9, { duration: 42 }),
+      withTiming(-6, { duration: 42 }),
+      withTiming(6, { duration: 42 }),
+      withTiming(0, { duration: 42 }),
     );
   }, [isWrongFlash]);
 
@@ -60,7 +73,7 @@ export const StickerItem = React.memo(function StickerItem({
   useEffect(() => {
     if (!isHintPulse) return;
     scale.value = withSequence(
-      withTiming(1.18, { duration: 150 }),
+      withTiming(1.2, { duration: 140 }),
       withSpring(1, { damping: 8, stiffness: 200 }),
     );
   }, [isHintPulse]);
@@ -96,8 +109,9 @@ export const StickerItem = React.memo(function StickerItem({
         style={{
           width: '100%',
           height: '100%',
-          // Drop shadow for tactile vinyl depth (supported on web & RN New Arch)
-          filter: 'drop-shadow(0px 5px 5px rgba(20, 18, 25, 0.22))',
+          filter: isDragging
+            ? 'drop-shadow(0px 14px 12px rgba(20, 18, 25, 0.34))'
+            : 'drop-shadow(0px 5px 5px rgba(20, 18, 25, 0.22))',
         }}
       />
     </Animated.View>

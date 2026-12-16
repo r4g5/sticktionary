@@ -49,6 +49,13 @@ export default function RootLayout() {
               headerBackTitle: 'Packs',
             }}
           />
+          <Stack.Screen
+            name="settings"
+            options={{
+              title: 'Settings',
+              headerBackTitle: 'Back',
+            }}
+          />
         </Stack>
       </SafeAreaProvider>
     </GestureHandlerRootView>

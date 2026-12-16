@@ -1,8 +1,10 @@
 import * as Haptics from 'expo-haptics';
 import * as Speech from 'expo-speech';
 import { Platform } from 'react-native';
+import { useProgressStore, type FeedbackLevel } from '@/store/use-progress-store';
 
-export function speakWord(text: string, rate = 0.92): void {
+export function speakWord(text: string, rate = 0.92, force = false): void {
+  if (!force && !useProgressStore.getState().soundEnabled) return;
   try {
     Speech.stop();
     Speech.speak(text, {
@@ -23,17 +25,33 @@ export function stopSpeaking(): void {
   }
 }
 
-export function hapticSuccess(): void {
-  if (Platform.OS === 'web') return;
+function getHapticsLevel(override?: FeedbackLevel): FeedbackLevel {
+  return override ?? useProgressStore.getState().hapticsLevel;
+}
+
+/** Level >= 1: Important success alerts */
+export function hapticSuccess(override?: FeedbackLevel): void {
+  if (Platform.OS === 'web' || getHapticsLevel(override) < 1) return;
   Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
 }
 
-export function hapticError(): void {
-  if (Platform.OS === 'web') return;
+/** Level >= 1: Important error alerts */
+export function hapticError(override?: FeedbackLevel): void {
+  if (Platform.OS === 'web' || getHapticsLevel(override) < 1) return;
   Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
 }
 
-export function hapticTap(): void {
-  if (Platform.OS === 'web') return;
-  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+/** Level >= 2: Tactile peel/stick impacts */
+export function hapticImpact(
+  style: Haptics.ImpactFeedbackStyle = Haptics.ImpactFeedbackStyle.Medium,
+  override?: FeedbackLevel,
+): void {
+  if (Platform.OS === 'web' || getHapticsLevel(override) < 2) return;
+  Haptics.impactAsync(style).catch(() => {});
+}
+
+/** Level >= 3: Fine UI selection ticks */
+export function hapticTap(override?: FeedbackLevel): void {
+  if (Platform.OS === 'web' || getHapticsLevel(override) < 3) return;
+  Haptics.selectionAsync().catch(() => {});
 }

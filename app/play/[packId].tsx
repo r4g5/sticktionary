@@ -10,12 +10,15 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StickerItem } from '@/components/sticker-item';
+import { TapBurst, type TapBurstEvent } from '@/components/tap-burst';
 import { getBoardTheme } from '@/data/boards';
 import { getPackById } from '@/data/packs';
 import { findTopHitSticker } from '@/engine/hitmask';
 import { generateStickerPile } from '@/engine/pile-layout';
+import { playCombo, playMiss, playPeel, playPickup, playWin } from '@/services/sounds';
 import {
   hapticError,
+  hapticImpact,
   hapticSuccess,
   hapticTap,
   speakWord,
@@ -66,8 +69,10 @@ export default function PlayPileScreen() {
   const [roundFinished, setRoundFinished] = useState(false);
 
   const [wrongInstanceId, setWrongInstanceId] = useState<string | null>(null);
+  const [draggingInstanceId, setDraggingInstanceId] = useState<string | null>(null);
   const [hintWordId, setHintWordId] = useState<string | null>(null);
   const [feedbackBanner, setFeedbackBanner] = useState<string | null>(null);
+  const [burst, setBurst] = useState<TapBurstEvent | null>(null);
 
   const startTimeRef = useRef<number>(Date.now());
   const dragStateRef = useRef<{
@@ -150,9 +155,11 @@ export default function PlayPileScreen() {
     return () => clearInterval(interval);
   }, [mode, roundFinished, stickers.length]);
 
-  // Persist results whenever a round finishes
+  // Persist results & play victory fanfare whenever a round finishes
   useEffect(() => {
     if (!roundFinished || !pack) return;
+    playWin();
+    hapticSuccess();
     const finalElapsed = Date.now() - startTimeRef.current;
     setElapsedMs(finalElapsed);
 
@@ -200,12 +207,25 @@ export default function PlayPileScreen() {
 
     if (hit.wordId === currentTarget.id) {
       // Correct hit! Peel off ALL matching copies (or just the tapped copy in Blitz)
-      hapticSuccess();
+      hapticImpact();
       setHintWordId(null);
       const nextStreak = streak + 1;
       setStreak(nextStreak);
       setBestStreak((b) => Math.max(b, nextStreak));
+      if (nextStreak >= 3) {
+        playCombo(nextStreak);
+        hapticSuccess();
+      } else {
+        playPeel();
+      }
       setFeedbackBanner(nextStreak >= 3 ? `Nice! ${nextStreak}x Streak` : 'Nice!');
+      setBurst({
+        id: Date.now(),
+        x: locationX,
+        y: locationY,
+        kind: 'hit',
+        label: nextStreak >= 3 ? `🔥 ${nextStreak}x!` : '+1',
+      });
 
       if (mode === 'blitz') {
         const nextScore = blitzScore + 1;
@@ -263,12 +283,20 @@ export default function PlayPileScreen() {
       }
     } else {
       // Wrong sticker tapped
+      playMiss();
       hapticError();
       setStreak(0);
       setMistakes((m) => m + 1);
       setWrongInstanceId(null);
       requestAnimationFrame(() => setWrongInstanceId(hit.instanceId));
       setFeedbackBanner(`That's ${hit.word.word}!`);
+      setBurst({
+        id: Date.now(),
+        x: locationX,
+        y: locationY,
+        kind: 'miss',
+        label: `That's ${hit.word.word}!`,
+      });
     }
   };
 
@@ -304,6 +332,9 @@ export default function PlayPileScreen() {
     const dy = locationY - drag.startY;
     if (!drag.moved && Math.hypot(dx, dy) > 9) {
       drag.moved = true;
+      setDraggingInstanceId(drag.instanceId);
+      playPickup();
+      hapticTap();
     }
     if (drag.moved) {
       const nextCx = Math.max(40, Math.min(boardSize.width - 40, drag.origCx + dx));
@@ -319,6 +350,7 @@ export default function PlayPileScreen() {
   const handleBoardResponderRelease = (e: GestureResponderEvent) => {
     const drag = dragStateRef.current;
     dragStateRef.current = null;
+    setDraggingInstanceId(null);
     if (!drag || mode !== 'rummage') return;
     if (!drag.moved) {
       const { locationX, locationY } = e.nativeEvent;
@@ -587,14 +619,18 @@ export default function PlayPileScreen() {
               </Text>
             </View>
           )}
-          {stickers.map((sticker) => (
+          {stickers.map((sticker, idx) => (
             <StickerItem
               key={sticker.instanceId}
               sticker={sticker}
+              dealIndex={idx}
               isWrongFlash={wrongInstanceId === sticker.instanceId}
               isHintPulse={hintWordId === sticker.wordId && !sticker.collected}
+              isDragging={draggingInstanceId === sticker.instanceId}
             />
           ))}
+
+          {burst && <TapBurst key={burst.id} event={burst} />}
 
           {/* Round Complete Overlay */}
           {roundFinished && (

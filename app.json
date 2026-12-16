@@ -18,7 +18,8 @@
           "backgroundColor": "#6BC9EB",
           "imageWidth": 200
         }
-      ]
+      ],
+      "expo-audio"
     ],
     "ios": {
       "supportsTablet": true,

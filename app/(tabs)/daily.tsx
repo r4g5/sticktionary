@@ -9,12 +9,15 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StickerItem } from '@/components/sticker-item';
+import { TapBurst, type TapBurstEvent } from '@/components/tap-burst';
 import { getBoardTheme } from '@/data/boards';
 import { getAllLiveWords } from '@/data/packs';
 import { findTopHitSticker } from '@/engine/hitmask';
 import { generateStickerPile } from '@/engine/pile-layout';
+import { playCombo, playMiss, playPeel, playWin } from '@/services/sounds';
 import {
   hapticError,
+  hapticImpact,
   hapticSuccess,
   hapticTap,
   speakWord,
@@ -69,6 +72,7 @@ export default function DailyPileScreen() {
   const [streak, setStreak] = useState(0);
   const [timeLeft, setTimeLeft] = useState(DAILY_DURATION_SEC);
   const [wrongId, setWrongId] = useState<string | null>(null);
+  const [burst, setBurst] = useState<TapBurstEvent | null>(null);
 
   const startTimeRef = useRef<number>(Date.now());
   const playedToday = lastDailyDate === todayKey;
@@ -111,6 +115,8 @@ export default function DailyPileScreen() {
 
   useEffect(() => {
     if (finished) {
+      playWin();
+      hapticSuccess();
       recordDailyResult(todayKey, score);
     }
   }, [finished]);
@@ -129,9 +135,19 @@ export default function DailyPileScreen() {
     if (!hit) return;
 
     if (hit.wordId === target.id) {
-      hapticSuccess();
+      hapticImpact();
+      const nextStreak = streak + 1;
       setScore((s) => s + 1);
-      setStreak((s) => s + 1);
+      setStreak(nextStreak);
+      if (nextStreak >= 3) playCombo(nextStreak);
+      else playPeel();
+      setBurst({
+        id: Date.now(),
+        x: locationX,
+        y: locationY,
+        kind: 'hit',
+        label: nextStreak >= 3 ? `🔥 ${nextStreak}x!` : '+1',
+      });
 
       const remaining = stickers.filter((s) => !s.collected && s.instanceId !== hit.instanceId);
       if (remaining.length <= 4) {
@@ -151,10 +167,18 @@ export default function DailyPileScreen() {
         speakWord(nextSticker.word.word);
       }
     } else {
+      playMiss();
       hapticError();
       setStreak(0);
       setWrongId(null);
       requestAnimationFrame(() => setWrongId(hit.instanceId));
+      setBurst({
+        id: Date.now(),
+        x: locationX,
+        y: locationY,
+        kind: 'miss',
+        label: `That's ${hit.word.word}!`,
+      });
     }
   };
 
@@ -276,14 +300,17 @@ export default function DailyPileScreen() {
           }}
         >
           {started &&
-            stickers.map((s) => (
+            stickers.map((s, idx) => (
               <StickerItem
                 key={s.instanceId}
                 sticker={s}
+                dealIndex={idx}
                 isWrongFlash={wrongId === s.instanceId}
                 isHintPulse={false}
               />
             ))}
+
+          {burst && <TapBurst key={burst.id} event={burst} />}
 
           {(!started || finished) && (
             <View

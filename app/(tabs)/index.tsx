@@ -263,30 +263,53 @@ export default function HomeScreen() {
             </Text>
           </View>
 
-          <View
-            style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              gap: 6,
-              backgroundColor: COLORS.card,
-              borderWidth: 1.5,
-              borderColor: COLORS.cardBorder,
-              paddingHorizontal: 14,
-              paddingVertical: 8,
-              borderRadius: 999,
-            }}
-          >
-            <Ionicons name="star" size={18} color={COLORS.gold} />
-            <Text
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <View
               style={{
-                fontSize: 16,
-                fontWeight: '800',
-                color: COLORS.ink,
-                fontVariant: ['tabular-nums'],
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 6,
+                backgroundColor: COLORS.card,
+                borderWidth: 1.5,
+                borderColor: COLORS.cardBorder,
+                paddingHorizontal: 14,
+                paddingVertical: 8,
+                borderRadius: 999,
               }}
             >
-              {totalStars}
-            </Text>
+              <Ionicons name="star" size={18} color={COLORS.gold} />
+              <Text
+                style={{
+                  fontSize: 16,
+                  fontWeight: '800',
+                  color: COLORS.ink,
+                  fontVariant: ['tabular-nums'],
+                }}
+              >
+                {totalStars}
+              </Text>
+            </View>
+
+            <Pressable
+              onPress={() => {
+                hapticTap();
+                router.push('/settings');
+              }}
+              accessibilityLabel="Settings"
+              style={({ pressed }) => ({
+                width: 40,
+                height: 40,
+                borderRadius: 20,
+                backgroundColor: COLORS.card,
+                borderWidth: 1.5,
+                borderColor: COLORS.cardBorder,
+                alignItems: 'center',
+                justifyContent: 'center',
+                opacity: pressed ? 0.75 : 1,
+              })}
+            >
+              <Ionicons name="settings-outline" size={20} color={COLORS.ink} />
+            </Pressable>
           </View>
         </View>
 

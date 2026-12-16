@@ -12,6 +12,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getPackById } from '@/data/packs';
+import { playPeel, playStick } from '@/services/sounds';
 import { hapticSuccess, hapticTap, speakWord, stopSpeaking } from '@/services/speech';
 import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
@@ -61,11 +62,13 @@ export default function PreTeachScreen() {
 
   const handleNext = () => {
     if (isLast) {
+      playPeel();
       hapticSuccess();
       markPreTeachDone(pack.id);
       router.replace(`/play/${pack.id}`);
       return;
     }
+    playStick();
     hapticTap();
     setIndex((i) => i + 1);
   };

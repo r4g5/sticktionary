@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import React from 'react';
-import { Alert, Pressable, ScrollView, Switch, Text, View } from 'react-native';
+import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BOARD_THEMES } from '@/data/boards';
 import { ART_STYLES } from '@/data/styles';
@@ -10,12 +11,11 @@ import { COLORS } from '@/theme/colors';
 import type { ArtStyleMeta } from '@/types/vocab';
 
 export default function StylesScreen() {
+  const router = useRouter();
   const activeStyle = useProgressStore((s) => s.activeStyle);
   const setActiveStyle = useProgressStore((s) => s.setActiveStyle);
   const activeBoard = useProgressStore((s) => s.activeBoard);
   const setActiveBoard = useProgressStore((s) => s.setActiveBoard);
-  const soundEnabled = useProgressStore((s) => s.soundEnabled);
-  const toggleSound = useProgressStore((s) => s.toggleSound);
   const totalStars = useProgressStore((s) => s.getTotalStars());
 
   const handleSelectStyle = (style: ArtStyleMeta) => {
@@ -195,9 +195,13 @@ export default function StylesScreen() {
           </View>
         </View>
 
-        {/* Audio Settings */}
-        <View
-          style={{
+        {/* Link to Full Traffic-Light Settings */}
+        <Pressable
+          onPress={() => {
+            hapticTap();
+            router.push('/settings');
+          }}
+          style={({ pressed }) => ({
             backgroundColor: COLORS.card,
             borderRadius: 20,
             borderCurve: 'continuous',
@@ -207,25 +211,22 @@ export default function StylesScreen() {
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'space-between',
-          }}
+            opacity: pressed ? 0.8 : 1,
+          })}
         >
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-            <Ionicons name="volume-high" size={22} color={COLORS.coral} />
+            <Ionicons name="options-outline" size={22} color={COLORS.coral} />
             <View>
               <Text style={{ fontSize: 15, fontWeight: '800', color: COLORS.ink }}>
-                Voice Pronunciation
+                Sound, Haptics & Goals
               </Text>
               <Text style={{ fontSize: 12, color: COLORS.inkMuted }}>
-                Auto-speak words during Learn & Pile
+                Traffic-light audio, vibration & daily reminders
               </Text>
             </View>
           </View>
-          <Switch
-            value={soundEnabled}
-            onValueChange={toggleSound}
-            trackColor={{ false: '#D1D5DB', true: COLORS.coral }}
-          />
-        </View>
+          <Ionicons name="chevron-forward" size={20} color={COLORS.inkMuted} />
+        </Pressable>
       </ScrollView>
     </SafeAreaView>
   );
