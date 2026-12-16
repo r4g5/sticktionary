@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StickerItem } from '@/components/sticker-item';
+import { getBoardTheme } from '@/data/boards';
 import { getPackById } from '@/data/packs';
 import { findTopHitSticker } from '@/engine/hitmask';
 import { generateStickerPile } from '@/engine/pile-layout';
@@ -28,8 +29,9 @@ const BLITZ_DURATION_SEC = 45;
 
 const MODE_LABELS: { id: GameMode; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
   { id: 'classic', label: 'Classic', icon: 'layers-outline' },
-  { id: 'blitz', label: 'Blitz 45s', icon: 'timer-outline' },
+  { id: 'blitz', label: 'Blitz', icon: 'timer-outline' },
   { id: 'listen', label: 'Listen', icon: 'ear-outline' },
+  { id: 'rummage', label: 'Rummage', icon: 'hand-left-outline' },
 ];
 
 function shuffleArray<T>(items: T[]): T[] {
@@ -45,6 +47,8 @@ export default function PlayPileScreen() {
   const { packId } = useLocalSearchParams<{ packId: string }>();
   const router = useRouter();
   const recordRoundResult = useProgressStore((s) => s.recordRoundResult);
+  const activeBoard = useProgressStore((s) => s.activeBoard);
+  const boardTheme = getBoardTheme(activeBoard);
   const pack = getPackById(packId ?? '');
 
   const [mode, setMode] = useState<GameMode>('classic');
@@ -66,16 +70,35 @@ export default function PlayPileScreen() {
   const [feedbackBanner, setFeedbackBanner] = useState<string | null>(null);
 
   const startTimeRef = useRef<number>(Date.now());
+  const dragStateRef = useRef<{
+    instanceId: string;
+    startX: number;
+    startY: number;
+    origCx: number;
+    origCy: number;
+    moved: boolean;
+  } | null>(null);
+  const maxZRef = useRef<number>(100);
   const currentTarget = queue[queueIndex] ?? null;
 
   const initRound = useCallback(
     (targetMode: GameMode, w: number, h: number) => {
       if (!pack || w < 100 || h < 100) return;
-      const copies = pack.words.length >= 16 ? 1 : 2;
+      const copies = pack.words.length >= 16 ? 1 : targetMode === 'rummage' ? 3 : 2;
       const newPile = generateStickerPile(pack.words, w, h, { copiesPerWord: copies });
+      // In Rummage mode, compress stickers slightly toward center for a deeper desk pile
+      const arrangedPile =
+        targetMode === 'rummage'
+          ? newPile.map((s) => ({
+              ...s,
+              cx: w / 2 + (s.cx - w / 2) * 0.72,
+              cy: h / 2 + (s.cy - h / 2) * 0.72,
+            }))
+          : newPile;
+      maxZRef.current = arrangedPile.length + 10;
       const newQueue = shuffleArray(pack.words);
 
-      setStickers(newPile);
+      setStickers(arrangedPile);
       setQueue(newQueue);
       setQueueIndex(0);
       setStreak(0);
@@ -170,9 +193,8 @@ export default function PlayPileScreen() {
     }
   };
 
-  const handleBoardPress = (e: GestureResponderEvent) => {
+  const handleBoardPressAt = (locationX: number, locationY: number) => {
     if (roundFinished || !currentTarget || !pack) return;
-    const { locationX, locationY } = e.nativeEvent;
     const hit = findTopHitSticker(stickers, locationX, locationY);
     if (!hit) return;
 
@@ -247,6 +269,60 @@ export default function PlayPileScreen() {
       setWrongInstanceId(null);
       requestAnimationFrame(() => setWrongInstanceId(hit.instanceId));
       setFeedbackBanner(`That's ${hit.word.word}!`);
+    }
+  };
+
+  const handleBoardResponderGrant = (e: GestureResponderEvent) => {
+    if (roundFinished) return;
+    const { locationX, locationY } = e.nativeEvent;
+    if (mode !== 'rummage') {
+      handleBoardPressAt(locationX, locationY);
+      return;
+    }
+    const hit = findTopHitSticker(stickers, locationX, locationY);
+    if (!hit) return;
+    maxZRef.current += 1;
+    const bumpedZ = maxZRef.current;
+    dragStateRef.current = {
+      instanceId: hit.instanceId,
+      startX: locationX,
+      startY: locationY,
+      origCx: hit.cx,
+      origCy: hit.cy,
+      moved: false,
+    };
+    setStickers((prev) =>
+      prev.map((s) => (s.instanceId === hit.instanceId ? { ...s, zIndex: bumpedZ } : s)),
+    );
+  };
+
+  const handleBoardResponderMove = (e: GestureResponderEvent) => {
+    const drag = dragStateRef.current;
+    if (!drag || mode !== 'rummage') return;
+    const { locationX, locationY } = e.nativeEvent;
+    const dx = locationX - drag.startX;
+    const dy = locationY - drag.startY;
+    if (!drag.moved && Math.hypot(dx, dy) > 9) {
+      drag.moved = true;
+    }
+    if (drag.moved) {
+      const nextCx = Math.max(40, Math.min(boardSize.width - 40, drag.origCx + dx));
+      const nextCy = Math.max(40, Math.min(boardSize.height - 40, drag.origCy + dy));
+      setStickers((prev) =>
+        prev.map((s) =>
+          s.instanceId === drag.instanceId ? { ...s, cx: nextCx, cy: nextCy } : s,
+        ),
+      );
+    }
+  };
+
+  const handleBoardResponderRelease = (e: GestureResponderEvent) => {
+    const drag = dragStateRef.current;
+    dragStateRef.current = null;
+    if (!drag || mode !== 'rummage') return;
+    if (!drag.moved) {
+      const { locationX, locationY } = e.nativeEvent;
+      handleBoardPressAt(locationX, locationY);
     }
   };
 
@@ -475,19 +551,42 @@ export default function PlayPileScreen() {
         </View>
 
         {/* Interactive Sticker Pile Canvas */}
-        <Pressable
+        <View
           onLayout={handleBoardLayout}
-          onPress={handleBoardPress}
+          onStartShouldSetResponder={() => true}
+          onMoveShouldSetResponder={() => mode === 'rummage'}
+          onResponderGrant={handleBoardResponderGrant}
+          onResponderMove={handleBoardResponderMove}
+          onResponderRelease={handleBoardResponderRelease}
           style={{
             flex: 1,
-            backgroundColor: '#F6EFE2',
+            backgroundColor: boardTheme.background,
             borderRadius: 28,
             borderCurve: 'continuous',
             borderWidth: 1.5,
-            borderColor: '#E5DAC8',
+            borderColor: boardTheme.border,
             overflow: 'hidden',
           }}
         >
+          {mode === 'rummage' && !roundFinished && (
+            <View
+              pointerEvents="none"
+              style={{
+                position: 'absolute',
+                bottom: 10,
+                alignSelf: 'center',
+                backgroundColor: 'rgba(30, 36, 48, 0.72)',
+                paddingHorizontal: 12,
+                paddingVertical: 5,
+                borderRadius: 999,
+                zIndex: 500,
+              }}
+            >
+              <Text style={{ fontSize: 11, fontWeight: '700', color: '#FFFFFF' }}>
+                Drag top stickers aside • Tap target to peel
+              </Text>
+            </View>
+          )}
           {stickers.map((sticker) => (
             <StickerItem
               key={sticker.instanceId}
@@ -590,7 +689,7 @@ export default function PlayPileScreen() {
               </View>
             </View>
           )}
-        </Pressable>
+        </View>
       </View>
     </SafeAreaView>
   );

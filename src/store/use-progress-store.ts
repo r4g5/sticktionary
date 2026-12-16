@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import type { BoardThemeId } from '@/data/boards';
 import type { ArtStyleId, PackProgress } from '@/types/vocab';
 
 const DEFAULT_PACK_PROGRESS: PackProgress = {
@@ -12,13 +13,31 @@ const DEFAULT_PACK_PROGRESS: PackProgress = {
   masteredWordIds: [],
 };
 
+export interface StickerBookItem {
+  id: string;
+  wordId: string;
+  x: number; // 0..1 normalized
+  y: number; // 0..1 normalized
+  rotation: number;
+}
+
 interface ProgressState {
   activeStyle: ArtStyleId;
   unlockedStyles: ArtStyleId[];
+  activeBoard: BoardThemeId;
   packProgress: Record<string, PackProgress>;
   soundEnabled: boolean;
 
+  // Daily Pile state
+  dailyStreak: number;
+  lastDailyDate: string | null;
+  bestDailyScore: number;
+
+  // Sticker Book canvas placements
+  stickerBookItems: StickerBookItem[];
+
   setActiveStyle: (style: ArtStyleId) => void;
+  setActiveBoard: (board: BoardThemeId) => void;
   toggleSound: () => void;
   markPreTeachDone: (packId: string) => void;
   recordRoundResult: (params: {
@@ -29,7 +48,13 @@ interface ProgressState {
     streak: number;
     masteredWordIds: string[];
   }) => void;
+  recordDailyResult: (dateKey: string, score: number) => void;
+  addStickerToBook: (wordId: string) => void;
+  moveStickerInBook: (id: string, x: number, y: number) => void;
+  removeStickerFromBook: (id: string) => void;
+  clearStickerBook: () => void;
   getTotalStars: () => number;
+  getAllMasteredWordIds: () => string[];
   getPackProgress: (packId: string) => PackProgress;
 }
 
@@ -38,11 +63,16 @@ export const useProgressStore = create<ProgressState>()(
     (set, get) => ({
       activeStyle: 'indie-vinyl',
       unlockedStyles: ['indie-vinyl'],
+      activeBoard: 'notebook',
       packProgress: {},
       soundEnabled: true,
+      dailyStreak: 0,
+      lastDailyDate: null,
+      bestDailyScore: 0,
+      stickerBookItems: [],
 
       setActiveStyle: (style) => set({ activeStyle: style }),
-
+      setActiveBoard: (board) => set({ activeBoard: board }),
       toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
 
       markPreTeachDone: (packId) =>
@@ -91,16 +121,65 @@ export const useProgressStore = create<ProgressState>()(
           };
         }),
 
+      recordDailyResult: (dateKey, score) =>
+        set((state) => {
+          const isNewDay = state.lastDailyDate !== dateKey;
+          return {
+            lastDailyDate: dateKey,
+            dailyStreak: isNewDay ? state.dailyStreak + 1 : state.dailyStreak,
+            bestDailyScore: Math.max(state.bestDailyScore, score),
+          };
+        }),
+
+      addStickerToBook: (wordId) =>
+        set((state) => ({
+          stickerBookItems: [
+            ...state.stickerBookItems,
+            {
+              id: `${wordId}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+              wordId,
+              x: 0.22 + Math.random() * 0.56,
+              y: 0.22 + Math.random() * 0.56,
+              rotation: (Math.random() - 0.5) * 36,
+            },
+          ],
+        })),
+
+      moveStickerInBook: (id, x, y) =>
+        set((state) => ({
+          stickerBookItems: state.stickerBookItems.map((item) =>
+            item.id === id
+              ? {
+                  ...item,
+                  x: Math.max(0.08, Math.min(0.92, x)),
+                  y: Math.max(0.08, Math.min(0.92, y)),
+                }
+              : item,
+          ),
+        })),
+
+      removeStickerFromBook: (id) =>
+        set((state) => ({
+          stickerBookItems: state.stickerBookItems.filter((item) => item.id !== id),
+        })),
+
+      clearStickerBook: () => set({ stickerBookItems: [] }),
+
       getTotalStars: () => {
         const all = Object.values(get().packProgress);
         return all.reduce((sum, p) => sum + p.stars, 0);
+      },
+
+      getAllMasteredWordIds: () => {
+        const all = Object.values(get().packProgress);
+        return Array.from(new Set(all.flatMap((p) => p.masteredWordIds)));
       },
 
       getPackProgress: (packId) =>
         get().packProgress[packId] ?? DEFAULT_PACK_PROGRESS,
     }),
     {
-      name: 'sticktionary-progress-v1',
+      name: 'sticktionary-progress-v2',
       storage: createJSONStorage(() => AsyncStorage),
     },
   ),

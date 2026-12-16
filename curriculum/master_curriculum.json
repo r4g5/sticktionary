@@ -1,0 +1,3196 @@
+{
+  "summary": {
+    "categories": 10,
+    "packs": 34,
+    "totalWords": 306,
+    "liveWords": 72,
+    "queuedWords": 234,
+    "ngslMatchedWords": 71
+  },
+  "categories": [
+    {
+      "id": "food",
+      "title": "Food & Drink",
+      "emoji": "🍎",
+      "accentColor": "#FF6B4A",
+      "wordCount": 63,
+      "packs": [
+        {
+          "id": "fruit-and-veg",
+          "title": "Fruit & Veg (Part 1)",
+          "level": "B1",
+          "isBonusAdvanced": false,
+          "status": "live",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "apple",
+              "word": "Apple",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 17.1,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "banana",
+              "word": "Banana",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 3.55,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "carrot",
+              "word": "Carrot",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 1.61,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "broccoli",
+              "word": "Broccoli",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 8.39,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "strawberry",
+              "word": "Strawberry",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 4.84,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "avocado",
+              "word": "Avocado",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "grapes",
+              "word": "Grapes",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 5.81,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "corn",
+              "word": "Corn",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 18.71,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "watermelon",
+              "word": "Watermelon",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 2.58,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "fruit-and-veg-2",
+          "title": "Fruit & Veg (Part 2)",
+          "level": "A2",
+          "isBonusAdvanced": false,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "orange",
+              "word": "Orange",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 10.64,
+              "ngslDefinition": "a color that is a mixture of red and yellow",
+              "ngslExample": "The sunset was orange."
+            },
+            {
+              "id": "lemon",
+              "word": "Lemon",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 8.71,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "tomato",
+              "word": "Tomato",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 5.16,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "potato",
+              "word": "Potato",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 13.87,
+              "ngslDefinition": "edible vegetable",
+              "ngslExample": null
+            },
+            {
+              "id": "onion",
+              "word": "Onion",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 5.16,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "pepper",
+              "word": "Pepper",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 9.35,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "cucumber",
+              "word": "Cucumber",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "mushroom",
+              "word": "Mushroom",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 1.94,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "pear",
+              "word": "Pear",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 1.94,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "fruit-and-veg-3",
+          "title": "Fruit & Veg (Part 3)",
+          "level": "B1",
+          "isBonusAdvanced": false,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "cherry",
+              "word": "Cherry",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 2.9,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "peach",
+              "word": "Peach",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 5.81,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "pumpkin",
+              "word": "Pumpkin",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 2.58,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "eggplant",
+              "word": "Eggplant",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "garlic",
+              "word": "Garlic",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 11.29,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "lettuce",
+              "word": "Lettuce",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 2.9,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "radish",
+              "word": "Radish",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "pea",
+              "word": "Pea",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 2.26,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "celery",
+              "word": "Celery",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 6.13,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "cafe-and-bakery",
+          "title": "Café & Bakery",
+          "level": "A1",
+          "isBonusAdvanced": false,
+          "status": "live",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "coffee",
+              "word": "Coffee",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 17.1,
+              "ngslDefinition": "a brown drink made from roasted beans and boiled water",
+              "ngslExample": "My dad drinks coffee in the morning."
+            },
+            {
+              "id": "tea",
+              "word": "Tea",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 7.74,
+              "ngslDefinition": "drink made when you put dried leaves in hot water",
+              "ngslExample": "She drinks three cups of tea a day."
+            },
+            {
+              "id": "croissant",
+              "word": "Croissant",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "donut",
+              "word": "Donut",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "cupcake",
+              "word": "Cupcake",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "milk",
+              "word": "Milk",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 37.09,
+              "ngslDefinition": "the white liquid produced by females to feed their babies",
+              "ngslExample": "I have milk with my cereal."
+            },
+            {
+              "id": "juice",
+              "word": "Juice",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 8.39,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "bread",
+              "word": "Bread",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 31.29,
+              "ngslDefinition": "baked food made from flour, used in sandwiches, etc.",
+              "ngslExample": "She bought a loaf of bread."
+            },
+            {
+              "id": "cheese",
+              "word": "Cheese",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 24.51,
+              "ngslDefinition": "a yellow or white food made from milk",
+              "ngslExample": "I love cheese sandwiches."
+            }
+          ]
+        },
+        {
+          "id": "meals-and-street-food",
+          "title": "Meals & Street Food",
+          "level": "A1",
+          "isBonusAdvanced": false,
+          "status": "live",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "pizza",
+              "word": "Pizza",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 21.29,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "burger",
+              "word": "Burger",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 2.9,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "sushi",
+              "word": "Sushi",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "taco",
+              "word": "Taco",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 5.48,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "noodles",
+              "word": "Noodles",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 1.61,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "salad",
+              "word": "Salad",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 29.35,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "sandwich",
+              "word": "Sandwich",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 3.87,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "soup",
+              "word": "Soup",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 12.9,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "fries",
+              "word": "Fries",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 7.42,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "kitchen-gear",
+          "title": "Kitchen Gear",
+          "level": "A2",
+          "isBonusAdvanced": false,
+          "status": "live",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "fork",
+              "word": "Fork",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 1.61,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "spoon",
+              "word": "Spoon",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 1.94,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "knife",
+              "word": "Knife",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 8.06,
+              "ngslDefinition": "long piece of metal you use for cutting things",
+              "ngslExample": null
+            },
+            {
+              "id": "mug",
+              "word": "Mug",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "teapot",
+              "word": "Teapot",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "pan",
+              "word": "Pan",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 12.9,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "blender",
+              "word": "Blender",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "kettle",
+              "word": "Kettle",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "whisk",
+              "word": "Whisk",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "exotic-fruit",
+          "title": "Exotic Fruit",
+          "level": "B1",
+          "isBonusAdvanced": true,
+          "status": "live",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "dragonfruit",
+              "word": "Dragonfruit",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "pomegranate",
+              "word": "Pomegranate",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "papaya",
+              "word": "Papaya",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "kiwi",
+              "word": "Kiwi",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "mango",
+              "word": "Mango",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "pineapple",
+              "word": "Pineapple",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "coconut",
+              "word": "Coconut",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "fig",
+              "word": "Fig",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "lychee",
+              "word": "Lychee",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "animals",
+      "title": "Animals & Nature",
+      "emoji": "🦊",
+      "accentColor": "#22C55E",
+      "wordCount": 54,
+      "packs": [
+        {
+          "id": "pets-and-farm",
+          "title": "Pets & Farm",
+          "level": "A1",
+          "isBonusAdvanced": false,
+          "status": "live",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "dog",
+              "word": "Dog",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 230.94,
+              "ngslDefinition": "small 4-legged animal that barks kept as a pet",
+              "ngslExample": "She takes her dog for a walk every day."
+            },
+            {
+              "id": "cat",
+              "word": "Cat",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 149.02,
+              "ngslDefinition": "a small animal of the lion and tiger family with four legs and a tail that is kept as a pet",
+              "ngslExample": "The cat is sleeping on the sofa."
+            },
+            {
+              "id": "rabbit",
+              "word": "Rabbit",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 21.29,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "goldfish",
+              "word": "Goldfish",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 4.84,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "parrot",
+              "word": "Parrot",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 1.94,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "cow",
+              "word": "Cow",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 8.71,
+              "ngslDefinition": "large farm animal from which we get milk and beef",
+              "ngslExample": "The cows are in the field."
+            },
+            {
+              "id": "pig",
+              "word": "Pig",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 6.77,
+              "ngslDefinition": "farm animal that gives bacon and ham",
+              "ngslExample": "Pigs roll in mud to stay cool."
+            },
+            {
+              "id": "chicken",
+              "word": "Chicken",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 60.32,
+              "ngslDefinition": "a large bird that is raised on farms for its eggs and meat",
+              "ngslExample": "Roast chicken is delicious."
+            },
+            {
+              "id": "horse",
+              "word": "Horse",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 17.1,
+              "ngslDefinition": "large animal with 4 legs used for riding",
+              "ngslExample": "She loves riding horses."
+            }
+          ]
+        },
+        {
+          "id": "wild-and-forest",
+          "title": "Wild & Forest",
+          "level": "B2",
+          "isBonusAdvanced": false,
+          "status": "live",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "fox",
+              "word": "Fox",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 6.45,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "bear",
+              "word": "Bear",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 17.74,
+              "ngslDefinition": "large brown animal with fur that lives in forests",
+              "ngslExample": "There are bears in the forest."
+            },
+            {
+              "id": "owl",
+              "word": "Owl",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 2.26,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "deer",
+              "word": "Deer",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 19.35,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "squirrel",
+              "word": "Squirrel",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 1.94,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "wolf",
+              "word": "Wolf",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 4.84,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "hedgehog",
+              "word": "Hedgehog",
+              "cefr": "C1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "raccoon",
+              "word": "Raccoon",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "frog",
+              "word": "Frog",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 2.58,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "safari-and-zoo",
+          "title": "Safari & Zoo",
+          "level": "B1",
+          "isBonusAdvanced": false,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "lion",
+              "word": "Lion",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 4.52,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "elephant",
+              "word": "Elephant",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 2.58,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "giraffe",
+              "word": "Giraffe",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "zebra",
+              "word": "Zebra",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "monkey",
+              "word": "Monkey",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 6.45,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "tiger",
+              "word": "Tiger",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "penguin",
+              "word": "Penguin",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "kangaroo",
+              "word": "Kangaroo",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "panda",
+              "word": "Panda",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "ocean-and-bugs",
+          "title": "Ocean & Bugs",
+          "level": "B1",
+          "isBonusAdvanced": false,
+          "status": "live",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "whale",
+              "word": "Whale",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "octopus",
+              "word": "Octopus",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "shark",
+              "word": "Shark",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 3.55,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "turtle",
+              "word": "Turtle",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 10.64,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "crab",
+              "word": "Crab",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 9.35,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "butterfly",
+              "word": "Butterfly",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "bee",
+              "word": "Bee",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 1.94,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "ladybug",
+              "word": "Ladybug",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "snail",
+              "word": "Snail",
+              "cefr": "C1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "weather-and-sky",
+          "title": "Weather & Sky",
+          "level": "B1",
+          "isBonusAdvanced": false,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "sun",
+              "word": "Sun",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 38.38,
+              "ngslDefinition": "the hot shining star the earth moves around",
+              "ngslExample": "The sun is shining."
+            },
+            {
+              "id": "rainbow",
+              "word": "Rainbow",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "cloud",
+              "word": "Cloud",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 3.55,
+              "ngslDefinition": "a mass of water vapor in the sky, as when it is going to rain",
+              "ngslExample": "The clouds are white today."
+            },
+            {
+              "id": "lightning",
+              "word": "Lightning",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 7.1,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "snowflake",
+              "word": "Snowflake",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "tornado",
+              "word": "Tornado",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 8.06,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "moon",
+              "word": "Moon",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 12.58,
+              "ngslDefinition": "round object circling the earth at night",
+              "ngslExample": "The moon is full tonight."
+            },
+            {
+              "id": "volcano",
+              "word": "Volcano",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 1.94,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "comet",
+              "word": "Comet",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "exotic-wildlife",
+          "title": "Exotic Wildlife",
+          "level": "B1",
+          "isBonusAdvanced": true,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "flamingo",
+              "word": "Flamingo",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 1.61,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "chameleon",
+              "word": "Chameleon",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "toucan",
+              "word": "Toucan",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "platypus",
+              "word": "Platypus",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "sloth",
+              "word": "Sloth",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "peacock",
+              "word": "Peacock",
+              "cefr": "C1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "jellyfish",
+              "word": "Jellyfish",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "seahorse",
+              "word": "Seahorse",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "axolotl",
+              "word": "Axolotl",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clothes",
+      "title": "Clothes & Style",
+      "emoji": "👟",
+      "accentColor": "#6366F1",
+      "wordCount": 27,
+      "packs": [
+        {
+          "id": "everyday-wear",
+          "title": "Everyday Wear",
+          "level": "A1",
+          "isBonusAdvanced": false,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "shirt",
+              "word": "Shirt",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 17.74,
+              "ngslDefinition": "a light piece of clothing with sleeves for the upper body",
+              "ngslExample": "He wore a white shirt."
+            },
+            {
+              "id": "jeans",
+              "word": "Jeans",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 31.93,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "dress",
+              "word": "Dress",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 96.76,
+              "ngslDefinition": "women's garment with a top part and a skirt",
+              "ngslExample": "She wore a red dress to the party."
+            },
+            {
+              "id": "jacket",
+              "word": "Jacket",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 11.61,
+              "ngslDefinition": "a light, thin coat",
+              "ngslExample": "He put on his leather jacket."
+            },
+            {
+              "id": "sweater",
+              "word": "Sweater",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 8.06,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "shorts",
+              "word": "Shorts",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 23.55,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "skirt",
+              "word": "Skirt",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 10.0,
+              "ngslDefinition": "piece of clothing for the lower body worn by women",
+              "ngslExample": "She chose a blue skirt."
+            },
+            {
+              "id": "socks",
+              "word": "Socks",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 3.55,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "sneakers",
+              "word": "Sneakers",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 2.9,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "weather-and-accessories",
+          "title": "Accessories & Cold Gear",
+          "level": "A2",
+          "isBonusAdvanced": false,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "hat",
+              "word": "Hat",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 13.55,
+              "ngslDefinition": "something people wear to cover their heads for fashion or protection",
+              "ngslExample": "She wore a sun hat at the beach."
+            },
+            {
+              "id": "scarf",
+              "word": "Scarf",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "gloves",
+              "word": "Gloves",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 4.52,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "boots",
+              "word": "Boots",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 5.48,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "sunglasses",
+              "word": "Sunglasses",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "watch",
+              "word": "Watch",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 463.5,
+              "ngslDefinition": "to look at carefully to work out what is happening",
+              "ngslExample": "More people today carry a watch on their wrists than in their pockets."
+            },
+            {
+              "id": "umbrella",
+              "word": "Umbrella",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 2.58,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "belt",
+              "word": "Belt",
+              "cefr": "A2",
+              "inNgsl": true,
+              "spokenPerMillion": 18.06,
+              "ngslDefinition": "band of material worn around a person's waist",
+              "ngslExample": "He wears a brown leather belt."
+            },
+            {
+              "id": "backpack",
+              "word": "Backpack",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 5.16,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "parts-of-clothing",
+          "title": "Parts of Clothing",
+          "level": "B1",
+          "isBonusAdvanced": true,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "zipper",
+              "word": "Zipper",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "button",
+              "word": "Button",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 16.77,
+              "ngslDefinition": "small round piece of material used to fasten clothing",
+              "ngslExample": "April fastened the buttons of her overcoat to keep out the wind."
+            },
+            {
+              "id": "collar",
+              "word": "Collar",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 6.45,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "pocket",
+              "word": "Pocket",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 11.93,
+              "ngslDefinition": "small cloth bag sewn into clothing to hold things",
+              "ngslExample": "I paid for it out of my own pocket."
+            },
+            {
+              "id": "sleeve",
+              "word": "Sleeve",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 5.48,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "shoelace",
+              "word": "Shoelace",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "buckle",
+              "word": "Buckle",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "hood",
+              "word": "Hood",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 21.61,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "heel",
+              "word": "Heel",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 3.23,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "title": "Home & Everyday Objects",
+      "emoji": "🛋️",
+      "accentColor": "#14B8A6",
+      "wordCount": 27,
+      "packs": [
+        {
+          "id": "living-and-bedroom",
+          "title": "Living & Bedroom",
+          "level": "A2",
+          "isBonusAdvanced": false,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "sofa",
+              "word": "Sofa",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 3.23,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "bed",
+              "word": "Bed",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 68.06,
+              "ngslDefinition": "a piece of furniture that people sleep on",
+              "ngslExample": "I go to bed at ten o'clock."
+            },
+            {
+              "id": "lamp",
+              "word": "Lamp",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 3.55,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "chair",
+              "word": "Chair",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 12.58,
+              "ngslDefinition": "a piece of furniture you sit on when sitting at a table or desk",
+              "ngslExample": "Sit on the chair, please."
+            },
+            {
+              "id": "pillow",
+              "word": "Pillow",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 3.87,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "clock",
+              "word": "Clock",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 14.51,
+              "ngslDefinition": "a device that shows the time",
+              "ngslExample": "This car has over 300,000 miles on the clock."
+            },
+            {
+              "id": "rug",
+              "word": "Rug",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 1.94,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "bookshelf",
+              "word": "Bookshelf",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "candle",
+              "word": "Candle",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "bathroom-and-care",
+          "title": "Bathroom & Self-Care",
+          "level": "A2",
+          "isBonusAdvanced": false,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "toothbrush",
+              "word": "Toothbrush",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "soap",
+              "word": "Soap",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 19.68,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "towel",
+              "word": "Towel",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 3.23,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "comb",
+              "word": "Comb",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "mirror",
+              "word": "Mirror",
+              "cefr": "A2",
+              "inNgsl": true,
+              "spokenPerMillion": 6.45,
+              "ngslDefinition": "a thing with a glass surface used to look at yourself",
+              "ngslExample": "She looked in the mirror."
+            },
+            {
+              "id": "bathtub",
+              "word": "Bathtub",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 1.61,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "shampoo",
+              "word": "Shampoo",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "sponge",
+              "word": "Sponge",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 2.26,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "hairdryer",
+              "word": "Hairdryer",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "tools-and-diy",
+          "title": "Tools & DIY",
+          "level": "B1",
+          "isBonusAdvanced": true,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "hammer",
+              "word": "Hammer",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 5.81,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "wrench",
+              "word": "Wrench",
+              "cefr": "C1",
+              "inNgsl": false,
+              "spokenPerMillion": 3.23,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "screwdriver",
+              "word": "Screwdriver",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "saw",
+              "word": "Saw",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 282.23,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "ladder",
+              "word": "Ladder",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 5.81,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "flashlight",
+              "word": "Flashlight",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "padlock",
+              "word": "Padlock",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "drill",
+              "word": "Drill",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 7.1,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "paintroller",
+              "word": "Paintroller",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school-office",
+      "title": "School & Tech",
+      "emoji": "💻",
+      "accentColor": "#3B82F6",
+      "wordCount": 27,
+      "packs": [
+        {
+          "id": "desk-and-school",
+          "title": "Desk & Classroom",
+          "level": "A2",
+          "isBonusAdvanced": false,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "pencil",
+              "word": "Pencil",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 3.23,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "notebook",
+              "word": "Notebook",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 1.61,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "scissors",
+              "word": "Scissors",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 1.94,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "ruler",
+              "word": "Ruler",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 1.61,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "eraser",
+              "word": "Eraser",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "globe",
+              "word": "Globe",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 2.26,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "calculator",
+              "word": "Calculator",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 3.23,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "stapler",
+              "word": "Stapler",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "crayon",
+              "word": "Crayon",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "gadgets-and-tech",
+          "title": "Gadgets & Tech",
+          "level": "B1",
+          "isBonusAdvanced": false,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "laptop",
+              "word": "Laptop",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 3.23,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "smartphone",
+              "word": "Smartphone",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "headphones",
+              "word": "Headphones",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "camera",
+              "word": "Camera",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 13.55,
+              "ngslDefinition": "object that takes pictures digitally, or on film",
+              "ngslExample": "I got a new camera for my birthday."
+            },
+            {
+              "id": "keyboard",
+              "word": "Keyboard",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 4.19,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "mouse",
+              "word": "Mouse",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 5.48,
+              "ngslDefinition": "a small animal that has fur and a long tail",
+              "ngslExample": "Captain Higgins moused the hook with a bit of marline to prevent the block beckets from falling out under slack."
+            },
+            {
+              "id": "battery",
+              "word": "Battery",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 8.39,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "charger",
+              "word": "Charger",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "printer",
+              "word": "Printer",
+              "cefr": "A2",
+              "inNgsl": true,
+              "spokenPerMillion": 10.64,
+              "ngslDefinition": "machine that makes copies of papers and documents",
+              "ngslExample": "The printer is out of paper."
+            }
+          ]
+        },
+        {
+          "id": "science-lab",
+          "title": "Science Lab",
+          "level": "B2",
+          "isBonusAdvanced": true,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "microscope",
+              "word": "Microscope",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "telescope",
+              "word": "Telescope",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "magnet",
+              "word": "Magnet",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 2.26,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "beaker",
+              "word": "Beaker",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "thermometer",
+              "word": "Thermometer",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "compass",
+              "word": "Compass",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "prism",
+              "word": "Prism",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "fossil",
+              "word": "Fossil",
+              "cefr": "C1",
+              "inNgsl": false,
+              "spokenPerMillion": 1.61,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "dna",
+              "word": "DNA",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "travel",
+      "title": "City & Travel",
+      "emoji": "✈️",
+      "accentColor": "#0EA5E9",
+      "wordCount": 27,
+      "packs": [
+        {
+          "id": "vehicles",
+          "title": "Vehicles",
+          "level": "A1",
+          "isBonusAdvanced": false,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "car",
+              "word": "Car",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 688.96,
+              "ngslDefinition": "a vehicle with four wheels and engine that can carry things",
+              "ngslExample": "She drives to work by car."
+            },
+            {
+              "id": "bus",
+              "word": "Bus",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 38.38,
+              "ngslDefinition": "a large road vehicle used for carrying many people",
+              "ngslExample": "I take the bus to school."
+            },
+            {
+              "id": "bicycle",
+              "word": "Bicycle",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 20.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "train",
+              "word": "Train",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 50.32,
+              "ngslDefinition": "vehicle that carries people and runs on rails",
+              "ngslExample": "The train arrives at nine o'clock."
+            },
+            {
+              "id": "airplane",
+              "word": "Airplane",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 8.06,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "boat",
+              "word": "Boat",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 69.67,
+              "ngslDefinition": "small form of transport for traveling on water",
+              "ngslExample": "We took a boat across the lake."
+            },
+            {
+              "id": "taxi",
+              "word": "Taxi",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 2.9,
+              "ngslDefinition": "car that transports people for money",
+              "ngslExample": "Let's get a taxi to the airport."
+            },
+            {
+              "id": "motorcycle",
+              "word": "Motorcycle",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 8.06,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "helicopter",
+              "word": "Helicopter",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "around-town",
+          "title": "Around Town",
+          "level": "B1",
+          "isBonusAdvanced": false,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "bridge",
+              "word": "Bridge",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 14.51,
+              "ngslDefinition": "structure built over river or road so people, vehicles, or animals can cross",
+              "ngslExample": "Cross the bridge and turn left."
+            },
+            {
+              "id": "fountain",
+              "word": "Fountain",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "bench",
+              "word": "Bench",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 10.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "mailbox",
+              "word": "Mailbox",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 5.81,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "lighthouse",
+              "word": "Lighthouse",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "tent",
+              "word": "Tent",
+              "cefr": "B1",
+              "inNgsl": true,
+              "spokenPerMillion": 48.06,
+              "ngslDefinition": "portable cloth shelter used outdoors",
+              "ngslExample": "We were camping in a three-man tent."
+            },
+            {
+              "id": "castle",
+              "word": "Castle",
+              "cefr": "A2",
+              "inNgsl": true,
+              "spokenPerMillion": 4.52,
+              "ngslDefinition": "a strong building used in the past to protect people in times of war",
+              "ngslExample": "We visited a medieval castle."
+            },
+            {
+              "id": "skyscraper",
+              "word": "Skyscraper",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "signpost",
+              "word": "Signpost",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "airport-and-adventure",
+          "title": "Travel & Adventure",
+          "level": "B1",
+          "isBonusAdvanced": true,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "suitcase",
+              "word": "Suitcase",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 1.61,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "passport",
+              "word": "Passport",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "map",
+              "word": "Map",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 8.06,
+              "ngslDefinition": "picture showing the geography of an area",
+              "ngslExample": "Look at the map to find the museum."
+            },
+            {
+              "id": "binoculars",
+              "word": "Binoculars",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "ticket",
+              "word": "Ticket",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 21.93,
+              "ngslDefinition": "piece of paper that lets you enter or use something",
+              "ngslExample": "I bought a return ticket."
+            },
+            {
+              "id": "anchor",
+              "word": "Anchor",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 2.26,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "snorkel",
+              "word": "Snorkel",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "lantern",
+              "word": "Lantern",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "hammock",
+              "word": "Hammock",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hobbies",
+      "title": "Sports, Music & Art",
+      "emoji": "🎸",
+      "accentColor": "#8B5CF6",
+      "wordCount": 27,
+      "packs": [
+        {
+          "id": "sports-gear",
+          "title": "Sports Gear",
+          "level": "B1",
+          "isBonusAdvanced": false,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "basketball",
+              "word": "Basketball",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 64.19,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "football",
+              "word": "Football",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 103.86,
+              "ngslDefinition": "sport where 2 teams try to kick a ball in a goal; soccer",
+              "ngslExample": "He loves playing football."
+            },
+            {
+              "id": "tennis",
+              "word": "Tennis",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 40.64,
+              "ngslDefinition": "game played by hitting a ball over a net",
+              "ngslExample": "She plays tennis well."
+            },
+            {
+              "id": "skateboard",
+              "word": "Skateboard",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "helmet",
+              "word": "Helmet",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "trophy",
+              "word": "Trophy",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "dumbbell",
+              "word": "Dumbbell",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "surfboard",
+              "word": "Surfboard",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "whistle",
+              "word": "Whistle",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 1.61,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "music-and-art",
+          "title": "Music & Art",
+          "level": "B1",
+          "isBonusAdvanced": false,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "guitar",
+              "word": "Guitar",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 10.32,
+              "ngslDefinition": "stringed musical instrument played with the fingers",
+              "ngslExample": null
+            },
+            {
+              "id": "piano",
+              "word": "Piano",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 37.74,
+              "ngslDefinition": "keyboard instrument used for playing music",
+              "ngslExample": "He can play \"Happy Birthday\" on the piano."
+            },
+            {
+              "id": "drum",
+              "word": "Drum",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 5.81,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "violin",
+              "word": "Violin",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 3.23,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "microphone",
+              "word": "Microphone",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "palette",
+              "word": "Palette",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "paintbrush",
+              "word": "Paintbrush",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "easel",
+              "word": "Easel",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "trumpet",
+              "word": "Trumpet",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 10.32,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "rare-instruments",
+          "title": "Rare Instruments",
+          "level": "B1",
+          "isBonusAdvanced": true,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "accordion",
+              "word": "Accordion",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "harp",
+              "word": "Harp",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 1.61,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "banjo",
+              "word": "Banjo",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "saxophone",
+              "word": "Saxophone",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 2.9,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "xylophone",
+              "word": "Xylophone",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "tambourine",
+              "word": "Tambourine",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "bagpipes",
+              "word": "Bagpipes",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "cello",
+              "word": "Cello",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 2.26,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "ukulele",
+              "word": "Ukulele",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "body-health",
+      "title": "Body & Health",
+      "emoji": "🩺",
+      "accentColor": "#EC4899",
+      "wordCount": 18,
+      "packs": [
+        {
+          "id": "body-and-face",
+          "title": "Body & Face",
+          "level": "A1",
+          "isBonusAdvanced": false,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "eye",
+              "word": "Eye",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 36.45,
+              "ngslDefinition": "part of the body that you see with",
+              "ngslExample": "He has blue eyes."
+            },
+            {
+              "id": "ear",
+              "word": "Ear",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 10.0,
+              "ngslDefinition": "the part of the head that you hear with",
+              "ngslExample": "The music was too loud for my ears."
+            },
+            {
+              "id": "nose",
+              "word": "Nose",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 11.61,
+              "ngslDefinition": "part of the face used for breathing and smelling",
+              "ngslExample": "My nose is cold."
+            },
+            {
+              "id": "hand",
+              "word": "Hand",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 168.05,
+              "ngslDefinition": "body part at the end of a person's arm",
+              "ngslExample": "Give me your hand."
+            },
+            {
+              "id": "foot",
+              "word": "Foot",
+              "cefr": "B1",
+              "inNgsl": true,
+              "spokenPerMillion": 57.41,
+              "ngslDefinition": "lowest part of the leg we use to stand on",
+              "ngslExample": "My foot hurts."
+            },
+            {
+              "id": "tooth",
+              "word": "Tooth",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 9.68,
+              "ngslDefinition": "hard white thing in the mouth used for biting and eating",
+              "ngslExample": "Brush your teeth twice a day."
+            },
+            {
+              "id": "heart",
+              "word": "Heart",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 60.96,
+              "ngslDefinition": "part of the body that pumps blood",
+              "ngslExample": "Exercise is good for your heart."
+            },
+            {
+              "id": "brain",
+              "word": "Brain",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 10.97,
+              "ngslDefinition": "part of the head that thinks and controls your body",
+              "ngslExample": "She was a total brain."
+            },
+            {
+              "id": "bone",
+              "word": "Bone",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 4.52,
+              "ngslDefinition": "hard pieces of a body that form the frame of an animal",
+              "ngslExample": "to bone stays"
+            }
+          ]
+        },
+        {
+          "id": "health-and-medical",
+          "title": "Doctor & First Aid",
+          "level": "B1",
+          "isBonusAdvanced": true,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "stethoscope",
+              "word": "Stethoscope",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "bandage",
+              "word": "Bandage",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "syringe",
+              "word": "Syringe",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "thermometer",
+              "word": "Thermometer",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "crutch",
+              "word": "Crutch",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "wheelchair",
+              "word": "Wheelchair",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 4.84,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "capsule",
+              "word": "Capsule",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "ambulance",
+              "word": "Ambulance",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 1.94,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "mask",
+              "word": "Mask",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garden-space",
+      "title": "Garden, Plants & Space",
+      "emoji": "🌻",
+      "accentColor": "#10B981",
+      "wordCount": 18,
+      "packs": [
+        {
+          "id": "garden-and-plants",
+          "title": "Garden & Flowers",
+          "level": "B1",
+          "isBonusAdvanced": false,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "sunflower",
+              "word": "Sunflower",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "rose",
+              "word": "Rose",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 7.42,
+              "ngslDefinition": "a red flower used to show love",
+              "ngslExample": null
+            },
+            {
+              "id": "cactus",
+              "word": "Cactus",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "tulip",
+              "word": "Tulip",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "mushroom",
+              "word": "Mushroom",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 1.94,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "acorn",
+              "word": "Acorn",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "leaf",
+              "word": "Leaf",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 9.03,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "pinecone",
+              "word": "Pinecone",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "clover",
+              "word": "Clover",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "space-and-cosmos",
+          "title": "Space & Cosmos",
+          "level": "B1",
+          "isBonusAdvanced": true,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "rocket",
+              "word": "Rocket",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 1.61,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "astronaut",
+              "word": "Astronaut",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "satellite",
+              "word": "Satellite",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 4.84,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "planet",
+              "word": "Planet",
+              "cefr": "A2",
+              "inNgsl": true,
+              "spokenPerMillion": 5.81,
+              "ngslDefinition": "one of the bodies that orbit the sun",
+              "ngslExample": null
+            },
+            {
+              "id": "asteroid",
+              "word": "Asteroid",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "ufo",
+              "word": "Ufo",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "rover",
+              "word": "Rover",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "nebula",
+              "word": "Nebula",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "eclipse",
+              "word": "Eclipse",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "title": "Visual Action Verbs",
+      "emoji": "🏃",
+      "accentColor": "#EF4444",
+      "wordCount": 18,
+      "packs": [
+        {
+          "id": "everyday-actions",
+          "title": "Everyday Actions",
+          "level": "A1",
+          "isBonusAdvanced": false,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "run",
+              "word": "Run",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 301.26,
+              "ngslDefinition": "to move your legs faster than walking",
+              "ngslExample": "He can run very fast."
+            },
+            {
+              "id": "jump",
+              "word": "Jump",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 29.67,
+              "ngslDefinition": "to push your body into the air with your legs",
+              "ngslExample": "The boy took a skip and a jump down the lane."
+            },
+            {
+              "id": "swim",
+              "word": "Swim",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 20.0,
+              "ngslDefinition": "to move through water by moving parts of the body",
+              "ngslExample": "I swim every Saturday."
+            },
+            {
+              "id": "cook",
+              "word": "Cook",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 105.8,
+              "ngslDefinition": "to heat food until it is ready to eat",
+              "ngslExample": "I cook dinner every evening."
+            },
+            {
+              "id": "read",
+              "word": "Read",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 573.81,
+              "ngslDefinition": "to look at and comprehend the meaning some writing",
+              "ngslExample": "I like to read books."
+            },
+            {
+              "id": "sleep",
+              "word": "Sleep",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 51.93,
+              "ngslDefinition": "to rest your body in bed, as at night time",
+              "ngslExample": "I sleep for eight hours."
+            },
+            {
+              "id": "paint",
+              "word": "Paint",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 84.83,
+              "ngslDefinition": "to apply something; coat",
+              "ngslExample": "She loves to paint landscapes."
+            },
+            {
+              "id": "sing",
+              "word": "Sing",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 26.13,
+              "ngslDefinition": "to make musical sounds with your voice",
+              "ngslExample": "\"I really want to sing in the school choir,\" said Vera."
+            },
+            {
+              "id": "dance",
+              "word": "Dance",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 24.19,
+              "ngslDefinition": "to move your body rhythmically to music",
+              "ngslExample": "She loves to dance."
+            }
+          ]
+        },
+        {
+          "id": "outdoor-actions",
+          "title": "Active Verbs",
+          "level": "B1",
+          "isBonusAdvanced": true,
+          "status": "queued",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "climb",
+              "word": "Climb",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 10.97,
+              "ngslDefinition": "to rise gradually and steadily to a higher point",
+              "ngslExample": "Prices climbed steeply."
+            },
+            {
+              "id": "ski",
+              "word": "Ski",
+              "cefr": "A2",
+              "inNgsl": true,
+              "spokenPerMillion": 33.87,
+              "ngslDefinition": "one of a pair of long flat boards attached to boots for moving smoothly over snow",
+              "ngslExample": null
+            },
+            {
+              "id": "surf",
+              "word": "Surf",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 2.26,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "juggle",
+              "word": "Juggle",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 1.61,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "kayak",
+              "word": "Kayak",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "hike",
+              "word": "Hike",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 6.77,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "skate",
+              "word": "Skate",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 1.61,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "knit",
+              "word": "Knit",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 9.03,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "garden",
+              "word": "Garden",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 71.61,
+              "ngslDefinition": "yard; ground outside your house to grow plants",
+              "ngslExample": "The children play in the garden."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

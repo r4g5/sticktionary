@@ -149,3 +149,18 @@ export function getPackById(packId: string): VocabPack | undefined {
 export function getPacksForCategory(categoryId: string): VocabPack[] {
   return VOCAB_PACKS.filter((p) => p.categoryId === categoryId);
 }
+
+export function getAllLiveWords() {
+  const seen = new Set<string>();
+  const words = [];
+  for (const pack of VOCAB_PACKS) {
+    if (!pack.availableNow || pack.isMegaPile) continue;
+    for (const w of pack.words) {
+      if (!seen.has(w.id)) {
+        seen.add(w.id);
+        words.push({ ...w, packTitle: pack.title, categoryId: pack.categoryId });
+      }
+    }
+  }
+  return words;
+}

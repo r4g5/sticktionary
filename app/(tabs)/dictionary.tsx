@@ -1,0 +1,483 @@
+import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
+import React, { useMemo, useState } from 'react';
+import {
+  GestureResponderEvent,
+  LayoutChangeEvent,
+  Modal,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { getBoardTheme } from '@/data/boards';
+import { getAllLiveWords } from '@/data/packs';
+import { hapticSuccess, hapticTap, speakWord } from '@/services/speech';
+import { useProgressStore } from '@/store/use-progress-store';
+import { COLORS } from '@/theme/colors';
+import type { VocabWord } from '@/types/vocab';
+
+type DictionaryEntry = VocabWord & { packTitle: string; categoryId: string };
+
+export default function SticktionaryScreen() {
+  const allWords = useMemo(() => getAllLiveWords() as DictionaryEntry[], []);
+  const wordById = useMemo(
+    () => new Map(allWords.map((w) => [w.id, w])),
+    [allWords],
+  );
+
+  const activeBoard = useProgressStore((s) => s.activeBoard);
+  const boardTheme = getBoardTheme(activeBoard);
+  const masteredIds = useProgressStore((s) => s.getAllMasteredWordIds());
+  const masteredSet = useMemo(() => new Set(masteredIds), [masteredIds]);
+
+  const stickerBookItems = useProgressStore((s) => s.stickerBookItems);
+  const addStickerToBook = useProgressStore((s) => s.addStickerToBook);
+  const moveStickerInBook = useProgressStore((s) => s.moveStickerInBook);
+  const removeStickerFromBook = useProgressStore((s) => s.removeStickerFromBook);
+  const clearStickerBook = useProgressStore((s) => s.clearStickerBook);
+
+  const [tab, setTab] = useState<'dictionary' | 'board'>('dictionary');
+  const [query, setQuery] = useState('');
+  const [selectedWord, setSelectedWord] = useState<DictionaryEntry | null>(null);
+  const [boardSize, setBoardSize] = useState({ width: 320, height: 420 });
+  const [draggingId, setDraggingId] = useState<string | null>(null);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = q
+      ? allWords.filter(
+          (w) =>
+            w.word.toLowerCase().includes(q) ||
+            w.packTitle.toLowerCase().includes(q),
+        )
+      : allWords;
+    return [...list].sort((a, b) => a.word.localeCompare(b.word));
+  }, [allWords, query]);
+
+  const handleBoardLayout = (e: LayoutChangeEvent) => {
+    const { width, height } = e.nativeEvent.layout;
+    if (width > 0 && height > 0) setBoardSize({ width, height });
+  };
+
+  const handleBoardTouchStart = (e: GestureResponderEvent) => {
+    const { locationX, locationY } = e.nativeEvent;
+    // Find topmost placed sticker near touch
+    for (let i = stickerBookItems.length - 1; i >= 0; i--) {
+      const item = stickerBookItems[i];
+      const px = item.x * boardSize.width;
+      const py = item.y * boardSize.height;
+      if (Math.hypot(locationX - px, locationY - py) <= 48) {
+        setDraggingId(item.id);
+        const w = wordById.get(item.wordId);
+        if (w) speakWord(w.word);
+        hapticTap();
+        return;
+      }
+    }
+  };
+
+  const handleBoardTouchMove = (e: GestureResponderEvent) => {
+    if (!draggingId) return;
+    const { locationX, locationY } = e.nativeEvent;
+    moveStickerInBook(
+      draggingId,
+      locationX / Math.max(1, boardSize.width),
+      locationY / Math.max(1, boardSize.height),
+    );
+  };
+
+  const handleBoardTouchEnd = () => {
+    setDraggingId(null);
+  };
+
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.paper }} edges={['top']}>
+      <View style={{ flex: 1, paddingHorizontal: 18, paddingTop: 12, gap: 12 }}>
+        {/* Header */}
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+          <View>
+            <Text style={{ fontSize: 28, fontWeight: '900', color: COLORS.ink, letterSpacing: -0.5 }}>
+              Sticktionary
+            </Text>
+            <Text style={{ fontSize: 13, color: COLORS.inkMuted, fontWeight: '600' }}>
+              {masteredSet.size} / {allWords.length} stickers mastered
+            </Text>
+          </View>
+        </View>
+
+        {/* Segmented Control */}
+        <View
+          style={{
+            flexDirection: 'row',
+            backgroundColor: '#EFE7D8',
+            borderRadius: 16,
+            borderCurve: 'continuous',
+            padding: 4,
+            gap: 4,
+          }}
+        >
+          {(
+            [
+              { id: 'dictionary', label: 'Visual Dictionary', icon: 'book-outline' },
+              { id: 'board', label: `My Board (${stickerBookItems.length})`, icon: 'easel-outline' },
+            ] as const
+          ).map((item) => {
+            const active = tab === item.id;
+            return (
+              <Pressable
+                key={item.id}
+                onPress={() => {
+                  hapticTap();
+                  setTab(item.id);
+                }}
+                style={{
+                  flex: 1,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 6,
+                  paddingVertical: 9,
+                  borderRadius: 12,
+                  borderCurve: 'continuous',
+                  backgroundColor: active ? COLORS.card : 'transparent',
+                }}
+              >
+                <Ionicons name={item.icon} size={16} color={active ? COLORS.coral : COLORS.inkMuted} />
+                <Text style={{ fontSize: 13, fontWeight: active ? '800' : '600', color: active ? COLORS.ink : COLORS.inkMuted }}>
+                  {item.label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+
+        {tab === 'dictionary' ? (
+          <>
+            {/* Search Input */}
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 8,
+                backgroundColor: COLORS.card,
+                borderRadius: 16,
+                borderCurve: 'continuous',
+                borderWidth: 1.5,
+                borderColor: COLORS.cardBorder,
+                paddingHorizontal: 14,
+                paddingVertical: 10,
+              }}
+            >
+              <Ionicons name="search" size={18} color={COLORS.inkMuted} />
+              <TextInput
+                value={query}
+                onChangeText={setQuery}
+                placeholder="Search 72 stickers or packs..."
+                placeholderTextColor={COLORS.inkMuted}
+                style={{ flex: 1, fontSize: 15, color: COLORS.ink }}
+              />
+              {query.length > 0 && (
+                <Pressable onPress={() => setQuery('')}>
+                  <Ionicons name="close-circle" size={18} color={COLORS.inkMuted} />
+                </Pressable>
+              )}
+            </View>
+
+            {/* 3-Column Sticker Grid */}
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={{ paddingBottom: 32 }}
+            >
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+                {filtered.map((w) => {
+                  const isMastered = masteredSet.has(w.id);
+                  return (
+                    <Pressable
+                      key={w.id}
+                      onPress={() => {
+                        hapticTap();
+                        speakWord(w.word);
+                        setSelectedWord(w);
+                      }}
+                      style={({ pressed }) => ({
+                        width: '31.2%',
+                        backgroundColor: COLORS.card,
+                        borderRadius: 18,
+                        borderCurve: 'continuous',
+                        borderWidth: 1.5,
+                        borderColor: isMastered ? '#A7F3D0' : COLORS.cardBorder,
+                        padding: 10,
+                        alignItems: 'center',
+                        gap: 6,
+                        opacity: pressed ? 0.8 : 1,
+                      })}
+                    >
+                      {isMastered && (
+                        <View style={{ position: 'absolute', top: 7, right: 7 }}>
+                          <Ionicons name="checkmark-circle" size={15} color={COLORS.mint} />
+                        </View>
+                      )}
+                      <Image
+                        source={w.image}
+                        contentFit="contain"
+                        style={{ width: 64, height: 64 }}
+                      />
+                      <Text
+                        numberOfLines={1}
+                        style={{ fontSize: 13, fontWeight: '800', color: COLORS.ink }}
+                      >
+                        {w.word}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </ScrollView>
+          </>
+        ) : (
+          /* Interactive Sticker Book Canvas */
+          <View style={{ flex: 1, gap: 10, paddingBottom: 14 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+              <Text style={{ fontSize: 12, fontWeight: '700', color: COLORS.inkMuted }}>
+                DRAG STICKERS TO DECORATE • TAP TO HEAR
+              </Text>
+              {stickerBookItems.length > 0 && (
+                <Pressable onPress={clearStickerBook}>
+                  <Text style={{ fontSize: 12, fontWeight: '800', color: COLORS.danger }}>
+                    Clear
+                  </Text>
+                </Pressable>
+              )}
+            </View>
+
+            <View
+              onLayout={handleBoardLayout}
+              onStartShouldSetResponder={() => true}
+              onMoveShouldSetResponder={() => true}
+              onResponderGrant={handleBoardTouchStart}
+              onResponderMove={handleBoardTouchMove}
+              onResponderRelease={handleBoardTouchEnd}
+              style={{
+                flex: 1,
+                backgroundColor: boardTheme.background,
+                borderRadius: 26,
+                borderCurve: 'continuous',
+                borderWidth: 1.5,
+                borderColor: boardTheme.border,
+                overflow: 'hidden',
+              }}
+            >
+              {stickerBookItems.length === 0 ? (
+                <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 8 }}>
+                  <Ionicons
+                    name="sparkles-outline"
+                    size={34}
+                    color={boardTheme.isDark ? '#9CA3AF' : COLORS.inkMuted}
+                  />
+                  <Text
+                    style={{
+                      fontSize: 15,
+                      fontWeight: '700',
+                      color: boardTheme.isDark ? '#E5E7EB' : COLORS.ink,
+                      textAlign: 'center',
+                    }}
+                  >
+                    Your Sticker Board is empty!
+                  </Text>
+                  <Text
+                    style={{
+                      fontSize: 13,
+                      color: boardTheme.isDark ? '#9CA3AF' : COLORS.inkMuted,
+                      textAlign: 'center',
+                    }}
+                  >
+                    Tap any sticker in the tray below to stick it onto your board.
+                  </Text>
+                </View>
+              ) : (
+                stickerBookItems.map((item) => {
+                  const w = wordById.get(item.wordId);
+                  if (!w) return null;
+                  return (
+                    <View
+                      key={item.id}
+                      pointerEvents="none"
+                      style={{
+                        position: 'absolute',
+                        left: item.x * boardSize.width - 48,
+                        top: item.y * boardSize.height - 48,
+                        width: 96,
+                        height: 96,
+                        transform: [{ rotate: `${item.rotation}deg` }],
+                      }}
+                    >
+                      <Image
+                        source={w.image}
+                        contentFit="contain"
+                        style={{
+                          width: 96,
+                          height: 96,
+                          filter: 'drop-shadow(0px 5px 5px rgba(0,0,0,0.22))',
+                        }}
+                      />
+                    </View>
+                  );
+                })
+              )}
+            </View>
+
+            {/* Quick Sticker Tray */}
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              style={{ flexGrow: 0 }}
+              contentContainerStyle={{ gap: 8, paddingVertical: 4 }}
+            >
+              {allWords.map((w) => (
+                <Pressable
+                  key={w.id}
+                  onPress={() => {
+                    hapticSuccess();
+                    addStickerToBook(w.id);
+                    speakWord(w.word);
+                  }}
+                  style={({ pressed }) => ({
+                    width: 62,
+                    height: 62,
+                    backgroundColor: COLORS.card,
+                    borderRadius: 16,
+                    borderCurve: 'continuous',
+                    borderWidth: 1.5,
+                    borderColor: COLORS.cardBorder,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    opacity: pressed ? 0.75 : 1,
+                  })}
+                >
+                  <Image source={w.image} contentFit="contain" style={{ width: 46, height: 46 }} />
+                </Pressable>
+              ))}
+            </ScrollView>
+          </View>
+        )}
+      </View>
+
+      {/* Word Detail Modal */}
+      <Modal
+        visible={selectedWord != null}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setSelectedWord(null)}
+      >
+        <Pressable
+          onPress={() => setSelectedWord(null)}
+          style={{
+            flex: 1,
+            backgroundColor: 'rgba(30, 36, 48, 0.5)',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 24,
+          }}
+        >
+          {selectedWord && (
+            <Pressable
+              onPress={(e) => e.stopPropagation()}
+              style={{
+                width: '100%',
+                maxWidth: 340,
+                backgroundColor: COLORS.card,
+                borderRadius: 28,
+                borderCurve: 'continuous',
+                padding: 24,
+                alignItems: 'center',
+                gap: 14,
+              }}
+            >
+              <Pressable
+                onPress={() => {
+                  hapticTap();
+                  speakWord(selectedWord.word);
+                }}
+              >
+                <Image
+                  source={selectedWord.image}
+                  contentFit="contain"
+                  style={{ width: 150, height: 150 }}
+                />
+              </Pressable>
+
+              <View style={{ alignItems: 'center', gap: 2 }}>
+                <Text selectable style={{ fontSize: 28, fontWeight: '900', color: COLORS.ink }}>
+                  {selectedWord.word}
+                </Text>
+                <Text style={{ fontSize: 14, color: COLORS.inkMuted, fontWeight: '600' }}>
+                  {selectedWord.phonetic} • {selectedWord.packTitle}
+                </Text>
+              </View>
+
+              <Pressable
+                onPress={() => speakWord(selectedWord.example, 0.95)}
+                style={{
+                  backgroundColor: COLORS.paper,
+                  borderRadius: 14,
+                  borderCurve: 'continuous',
+                  padding: 12,
+                  width: '100%',
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 8,
+                }}
+              >
+                <Ionicons name="volume-high" size={18} color={COLORS.coral} />
+                <Text style={{ flex: 1, fontSize: 14, color: COLORS.ink, lineHeight: 20 }}>
+                  {selectedWord.example}
+                </Text>
+              </Pressable>
+
+              <View style={{ flexDirection: 'row', gap: 10, width: '100%' }}>
+                <Pressable
+                  onPress={() => {
+                    hapticSuccess();
+                    addStickerToBook(selectedWord.id);
+                    setSelectedWord(null);
+                    setTab('board');
+                  }}
+                  style={{
+                    flex: 1,
+                    backgroundColor: COLORS.coral,
+                    borderRadius: 14,
+                    borderCurve: 'continuous',
+                    paddingVertical: 13,
+                    alignItems: 'center',
+                  }}
+                >
+                  <Text style={{ fontSize: 14, fontWeight: '800', color: '#FFFFFF' }}>
+                    Stick to My Board
+                  </Text>
+                </Pressable>
+                <Pressable
+                  onPress={() => setSelectedWord(null)}
+                  style={{
+                    backgroundColor: COLORS.paper,
+                    borderRadius: 14,
+                    borderCurve: 'continuous',
+                    paddingHorizontal: 18,
+                    paddingVertical: 13,
+                    alignItems: 'center',
+                  }}
+                >
+                  <Text style={{ fontSize: 14, fontWeight: '700', color: COLORS.ink }}>
+                    Close
+                  </Text>
+                </Pressable>
+              </View>
+            </Pressable>
+          )}
+        </Pressable>
+      </Modal>
+    </SafeAreaView>
+  );
+}
