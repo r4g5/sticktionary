@@ -2,19 +2,10 @@ import { ANIMALS_PACKS } from '@/data/categories/animals';
 import { CLOTHES_PACKS } from '@/data/categories/clothes';
 import { FOOD_PACKS } from '@/data/categories/food';
 import { HOME_PACKS } from '@/data/categories/home';
+import { TRAVEL_PACKS } from '@/data/categories/travel';
 import type { VocabCategory, VocabPack } from '@/types/vocab';
 
 const UPCOMING_PACKS: VocabPack[] = [
-  {
-    id: 'vehicles-and-travel',
-    categoryId: 'travel',
-    title: 'Vehicles & Airport',
-    subtitle: 'Train, airplane, sailboat, passport & compass',
-    level: 'A1',
-    accentColor: '#0EA5E9',
-    availableNow: false,
-    words: [],
-  },
   {
     id: 'sports-and-music',
     categoryId: 'hobbies',
@@ -42,6 +33,7 @@ export const VOCAB_PACKS: VocabPack[] = [
   ...ANIMALS_PACKS,
   ...CLOTHES_PACKS,
   ...HOME_PACKS,
+  ...TRAVEL_PACKS,
   ...UPCOMING_PACKS,
 ];
 
@@ -81,10 +73,10 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
   {
     id: 'travel',
     title: 'City & Travel',
-    description: 'Vehicles, landmarks, camping & airport gear',
+    description: '9 stickers live • Travel & Adventure Bonus (2 more queued)',
     emoji: '✈️',
     accentColor: '#0EA5E9',
-    packIds: ['vehicles-and-travel'],
+    packIds: TRAVEL_PACKS.map((p) => p.id),
   },
   {
     id: 'hobbies',

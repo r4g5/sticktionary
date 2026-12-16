@@ -3,8 +3,8 @@
     "categories": 10,
     "packs": 34,
     "totalWords": 306,
-    "liveWords": 153,
-    "queuedWords": 153,
+    "liveWords": 162,
+    "queuedWords": 144,
     "ngslMatchedWords": 71
   },
   "categories": [
@@ -2249,7 +2249,7 @@
           "title": "Travel & Adventure",
           "level": "B1",
           "isBonusAdvanced": true,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {

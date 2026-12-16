@@ -42,6 +42,7 @@ LIVE_PACKS = {
     "living-and-bedroom",
     "bathroom-and-care",
     "tools-and-diy",
+    "airport-and-adventure",
 }
 
 # Curated, 100% visually distinct, silhouette-safe ESL categories.

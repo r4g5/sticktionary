@@ -2,7 +2,7 @@
 
 Data-enriched visual vocabulary syllabus grounded in **NGSL**, **CEFR-J v1.5**, **Octanove C1-C2**, and **OANC Spoken Frequency**.
 
-**Totals:** 10 Categories • 34 Packs (3×3 sheets) • **306 visual words** (153 live, 153 queued • 71 in NGSL)
+**Totals:** 10 Categories • 34 Packs (3×3 sheets) • **306 visual words** (162 live, 144 queued • 71 in NGSL)
 
 ## 🍎 Food & Drink (63 words)
 
@@ -57,7 +57,7 @@ Data-enriched visual vocabulary syllabus grounded in **NGSL**, **CEFR-J v1.5**, 
 | :--- | :--- | :--- | :--- |
 | Vehicles | ⏳ Queued | A1 | Car (A1), Bus (A1), Bicycle (A1), Train (A1), Airplane (A1), Boat (A1), Taxi (A1), Motorcycle (B1), Helicopter (B2) |
 | Around Town | ⏳ Queued | B1 | Bridge (A1), Fountain (B1), Bench (A2), Mailbox (B1), Lighthouse (B1), Tent (B1), Castle (A2), Skyscraper (B1), Signpost (B1) |
-| **Travel & Adventure** *(Bonus)* | ⏳ Queued | B1 | Suitcase (A2), Passport (B1), Map (A1), Binoculars (B1), Ticket (A1), Anchor (B2), Snorkel (B1), Lantern (B1), Hammock (B1) |
+| **Travel & Adventure** *(Bonus)* | ✅ LIVE | B1 | Suitcase (A2), Passport (B1), Map (A1), Binoculars (B1), Ticket (A1), Anchor (B2), Snorkel (B1), Lantern (B1), Hammock (B1) |
 
 ## 🎸 Sports, Music & Art (27 words)
 

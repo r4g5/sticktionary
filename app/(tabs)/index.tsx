@@ -39,6 +39,7 @@ export default function HomeScreen() {
     animals: true,
     clothes: true,
     home: true,
+    travel: true,
   });
 
   const jumpBackPack = useMemo(() => {
