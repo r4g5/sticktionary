@@ -69,6 +69,7 @@ export default function PlayPileScreen() {
   const [missesOnWord, setMissesOnWord] = useState(0);
   const [trickyWordIds, setTrickyWordIds] = useState<string[]>([]);
   const [blitzScore, setBlitzScore] = useState(0);
+  const [revealedWord, setRevealedWord] = useState<string | null>(null);
   const [timeLeftSec, setTimeLeftSec] = useState(BLITZ_DURATION_SEC);
   const [elapsedMs, setElapsedMs] = useState(0);
   const [roundFinished, setRoundFinished] = useState(false);
@@ -94,17 +95,35 @@ export default function PlayPileScreen() {
   const initRound = useCallback(
     (targetMode: GameMode, w: number, h: number) => {
       if (!pack || w < 100 || h < 100) return;
-      const copies = pack.words.length >= 16 ? 1 : targetMode === 'rummage' ? 3 : 2;
+
+      // Distinct pile density & layout per mode:
+      // - classic: 1 exact sticker per word in a cohesive central mound that shrinks to 0
+      // - listen: 1 exact sticker per word spread cleanly for audio-only recall
+      // - blitz: dense 2x pile that continuously refills on a 45s timer
+      // - rummage: deep 3x buried stack compressed tightly in the center
+      const copies =
+        pack.words.length >= 16
+          ? 1
+          : targetMode === 'rummage'
+            ? 3
+            : targetMode === 'blitz'
+              ? 2
+              : 1;
+
       const newPile = generateStickerPile(pack.words, w, h, { copiesPerWord: copies });
-      // In Rummage mode, compress stickers slightly toward center for a deeper desk pile
+
+      const compressFactor =
+        targetMode === 'rummage' ? 0.56 : targetMode === 'classic' ? 0.78 : 1.0;
+
       const arrangedPile =
-        targetMode === 'rummage'
+        compressFactor < 1
           ? newPile.map((s) => ({
               ...s,
-              cx: w / 2 + (s.cx - w / 2) * 0.72,
-              cy: h / 2 + (s.cy - h / 2) * 0.72,
+              cx: w / 2 + (s.cx - w / 2) * compressFactor,
+              cy: h / 2 + (s.cy - h / 2) * compressFactor,
             }))
           : newPile;
+
       maxZRef.current = arrangedPile.length + 10;
       const newQueue = shuffleArray(pack.words);
 
@@ -117,6 +136,7 @@ export default function PlayPileScreen() {
       setMissesOnWord(0);
       setTrickyWordIds([]);
       setBlitzScore(0);
+      setRevealedWord(null);
       setTimeLeftSec(BLITZ_DURATION_SEC);
       setElapsedMs(0);
       setRoundFinished(false);
@@ -237,20 +257,28 @@ export default function PlayPileScreen() {
       });
 
       if (mode === 'blitz') {
-        const nextScore = blitzScore + 1;
+        const pointsEarned = nextStreak >= 5 ? 30 : nextStreak >= 3 ? 20 : 10;
+        const nextScore = blitzScore + pointsEarned;
         setBlitzScore(nextScore);
+        setBurst({
+          id: Date.now(),
+          x: locationX,
+          y: locationY,
+          kind: 'hit',
+          label: `+${pointsEarned}`,
+        });
 
         // Peel just the tapped sticker; refill pile if running low
         const remainingActive = stickers.filter(
           (s) => !s.collected && s.instanceId !== hit.instanceId,
         );
 
-        if (remainingActive.length <= 3) {
+        if (remainingActive.length <= 5) {
           const freshPile = generateStickerPile(
             pack.words,
             boardSize.width,
             boardSize.height,
-            { copiesPerWord: 2 },
+            { copiesPerWord: pack.words.length >= 16 ? 1 : 2 },
           );
           setStickers(freshPile);
           const nextWord = pack.words[Math.floor(Math.random() * pack.words.length)];
@@ -263,7 +291,6 @@ export default function PlayPileScreen() {
               s.instanceId === hit.instanceId ? { ...s, collected: true } : s,
             ),
           );
-          // Pick next target from words still remaining on the board
           const remainingWordIds = Array.from(new Set(remainingActive.map((s) => s.wordId)));
           const pickId =
             remainingWordIds[Math.floor(Math.random() * remainingWordIds.length)];
@@ -273,7 +300,10 @@ export default function PlayPileScreen() {
           speakWord(nextWord.word);
         }
       } else {
-        // Classic & Listen: peel all copies of the found word so the pile cleanly shrinks
+        // Classic, Listen & Rummage: peel the found word so the mound shrinks to 0
+        if (mode === 'listen') {
+          setRevealedWord(currentTarget.word);
+        }
         setStickers((prev) =>
           prev.map((s) =>
             s.wordId === currentTarget.id ? { ...s, collected: true } : s,
@@ -286,8 +316,9 @@ export default function PlayPileScreen() {
         } else {
           setQueueIndex(nextIdx);
           setTimeout(() => {
+            setRevealedWord(null);
             speakWord(queue[nextIdx].word);
-          }, 220);
+          }, mode === 'listen' ? 520 : 220);
         }
       }
     } else {
@@ -500,8 +531,8 @@ export default function PlayPileScreen() {
                 }}
               >
                 {mode === 'blitz'
-                  ? `Found: ${blitzScore}`
-                  : `${Math.min(queueIndex, queue.length)} / ${queue.length}`}
+                  ? `Score: ${blitzScore}`
+                  : `${Math.max(0, queue.length - queueIndex)} left`}
               </Text>
             </View>
 
@@ -576,9 +607,29 @@ export default function PlayPileScreen() {
             </View>
 
             {mode === 'listen' ? (
-              <Text style={{ fontSize: 22, fontWeight: '800', color: COLORS.ink }}>
-                Tap to hear word
-              </Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                <Text style={{ fontSize: 22, fontWeight: '900', color: revealedWord ? COLORS.mint : COLORS.ink }}>
+                  {revealedWord ? revealedWord.toUpperCase() : 'Listen & Spot'}
+                </Text>
+                <Pressable
+                  onPress={(e) => {
+                    e.stopPropagation();
+                    if (!currentTarget) return;
+                    hapticTap();
+                    speakWord(currentTarget.word, 0.72, true);
+                  }}
+                  style={{
+                    backgroundColor: COLORS.paper,
+                    paddingHorizontal: 10,
+                    paddingVertical: 5,
+                    borderRadius: 999,
+                  }}
+                >
+                  <Text style={{ fontSize: 12, fontWeight: '800', color: COLORS.ink }}>
+                    0.75× Slow
+                  </Text>
+                </Pressable>
+              </View>
             ) : (
               <Text
                 style={{
