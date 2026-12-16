@@ -34,6 +34,8 @@ export default function SticktionaryScreen() {
   const boardTheme = getBoardTheme(activeBoard);
   const masteredIds = useProgressStore((s) => s.getAllMasteredWordIds());
   const masteredSet = useMemo(() => new Set(masteredIds), [masteredIds]);
+  const foilStickers = useProgressStore((s) => s.foilStickers ?? {});
+  const foilCount = useMemo(() => Object.keys(foilStickers).length, [foilStickers]);
 
   const stickerBookItems = useProgressStore((s) => s.stickerBookItems);
   const addStickerToBook = useProgressStore((s) => s.addStickerToBook);
@@ -44,6 +46,7 @@ export default function SticktionaryScreen() {
 
   const [tab, setTab] = useState<'dictionary' | 'board'>('dictionary');
   const [query, setQuery] = useState('');
+  const [foilOnly, setFoilOnly] = useState(false);
   const [selectedWord, setSelectedWord] = useState<DictionaryEntry | null>(null);
   const [boardSize, setBoardSize] = useState({ width: 320, height: 420 });
   const [draggingId, setDraggingId] = useState<string | null>(null);
@@ -52,15 +55,18 @@ export default function SticktionaryScreen() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = q
+    let list = q
       ? allWords.filter(
           (w) =>
             w.word.toLowerCase().includes(q) ||
             w.packTitle.toLowerCase().includes(q),
         )
       : allWords;
+    if (foilOnly) {
+      list = list.filter((w) => Boolean(foilStickers[w.id]));
+    }
     return [...list].sort((a, b) => a.word.localeCompare(b.word));
-  }, [allWords, query]);
+  }, [allWords, query, foilOnly, foilStickers]);
 
   const handleBoardLayout = (e: LayoutChangeEvent) => {
     const { width, height } = e.nativeEvent.layout;
@@ -110,7 +116,7 @@ export default function SticktionaryScreen() {
               Sticktionary
             </Text>
             <Text style={{ fontSize: 13, color: COLORS.inkMuted, fontWeight: '600' }}>
-              {masteredSet.size} / {allWords.length} stickers mastered
+              {masteredSet.size} / {allWords.length} mastered • ✨ {foilCount} Foil
             </Text>
           </View>
         </View>
@@ -163,34 +169,62 @@ export default function SticktionaryScreen() {
 
         {tab === 'dictionary' ? (
           <>
-            {/* Search Input */}
-            <View
-              style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-                gap: 8,
-                backgroundColor: COLORS.card,
-                borderRadius: 16,
-                borderCurve: 'continuous',
-                borderWidth: 1.5,
-                borderColor: COLORS.cardBorder,
-                paddingHorizontal: 14,
-                paddingVertical: 10,
-              }}
-            >
-              <Ionicons name="search" size={18} color={COLORS.inkMuted} />
-              <TextInput
-                value={query}
-                onChangeText={setQuery}
-                placeholder={`Search ${allWords.length} stickers or packs...`}
-                placeholderTextColor={COLORS.inkMuted}
-                style={{ flex: 1, fontSize: 15, color: COLORS.ink }}
-              />
-              {query.length > 0 && (
-                <Pressable onPress={() => setQuery('')}>
-                  <Ionicons name="close-circle" size={18} color={COLORS.inkMuted} />
-                </Pressable>
-              )}
+            {/* Search Input + Foil Filter */}
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <View
+                style={{
+                  flex: 1,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 8,
+                  backgroundColor: COLORS.card,
+                  borderRadius: 16,
+                  borderCurve: 'continuous',
+                  borderWidth: 1.5,
+                  borderColor: COLORS.cardBorder,
+                  paddingHorizontal: 14,
+                  paddingVertical: 10,
+                }}
+              >
+                <Ionicons name="search" size={18} color={COLORS.inkMuted} />
+                <TextInput
+                  value={query}
+                  onChangeText={setQuery}
+                  placeholder={`Search ${allWords.length} stickers...`}
+                  placeholderTextColor={COLORS.inkMuted}
+                  style={{ flex: 1, fontSize: 15, color: COLORS.ink }}
+                />
+                {query.length > 0 && (
+                  <Pressable onPress={() => setQuery('')}>
+                    <Ionicons name="close-circle" size={18} color={COLORS.inkMuted} />
+                  </Pressable>
+                )}
+              </View>
+              <Pressable
+                onPress={() => {
+                  hapticTap();
+                  setFoilOnly((v) => !v);
+                }}
+                style={{
+                  paddingHorizontal: 12,
+                  paddingVertical: 11,
+                  borderRadius: 16,
+                  borderCurve: 'continuous',
+                  borderWidth: 1.5,
+                  borderColor: foilOnly ? '#7E22CE' : COLORS.cardBorder,
+                  backgroundColor: foilOnly ? '#F3E8FF' : COLORS.card,
+                }}
+              >
+                <Text
+                  style={{
+                    fontSize: 12,
+                    fontWeight: '800',
+                    color: foilOnly ? '#7E22CE' : COLORS.inkMuted,
+                  }}
+                >
+                  ✨ Foil
+                </Text>
+              </Pressable>
             </View>
 
             {/* 3-Column Sticker Grid */}
@@ -198,9 +232,25 @@ export default function SticktionaryScreen() {
               showsVerticalScrollIndicator={false}
               contentContainerStyle={{ paddingBottom: 32 }}
             >
+              {filtered.length === 0 ? (
+                <View style={{ alignItems: 'center', paddingVertical: 40, gap: 6 }}>
+                  <Text style={{ fontSize: 28 }}>✨</Text>
+                  <Text style={{ fontSize: 15, fontWeight: '800', color: COLORS.ink }}>
+                    {foilOnly ? 'No Foil stickers unlocked yet!' : 'No matching stickers'}
+                  </Text>
+                  <Text style={{ fontSize: 13, color: COLORS.inkMuted, textAlign: 'center' }}>
+                    {foilOnly
+                      ? 'Finish your Daily Quests or Daily Pile to rip open Mystery Foil Packs.'
+                      : 'Try a different word or pack name.'}
+                  </Text>
+                </View>
+              ) : (
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
                 {filtered.map((w) => {
                   const isMastered = masteredSet.has(w.id);
+                  const foil = foilStickers[w.id];
+                  const isGoldFoil = foil === 'gold';
+                  const isHoloFoil = foil === 'holo';
                   return (
                     <Pressable
                       key={w.id}
@@ -211,17 +261,32 @@ export default function SticktionaryScreen() {
                       }}
                       style={({ pressed }) => ({
                         width: '31.2%',
-                        backgroundColor: COLORS.card,
+                        backgroundColor: isGoldFoil
+                          ? '#FFFBEB'
+                          : isHoloFoil
+                            ? '#EEF2FF'
+                            : COLORS.card,
                         borderRadius: 18,
                         borderCurve: 'continuous',
-                        borderWidth: 1.5,
-                        borderColor: isMastered ? '#A7F3D0' : COLORS.cardBorder,
+                        borderWidth: foil ? 2 : 1.5,
+                        borderColor: isGoldFoil
+                          ? '#F59E0B'
+                          : isHoloFoil
+                            ? '#818CF8'
+                            : isMastered
+                              ? '#A7F3D0'
+                              : COLORS.cardBorder,
                         padding: 10,
                         alignItems: 'center',
                         gap: 6,
                         opacity: pressed ? 0.8 : 1,
                       })}
                     >
+                      {foil && (
+                        <View style={{ position: 'absolute', top: 6, left: 7 }}>
+                          <Text style={{ fontSize: 12 }}>{isGoldFoil ? '👑' : '✨'}</Text>
+                        </View>
+                      )}
                       {isMastered && (
                         <View style={{ position: 'absolute', top: 7, right: 7 }}>
                           <Ionicons name="checkmark-circle" size={15} color={COLORS.mint} />
@@ -242,6 +307,7 @@ export default function SticktionaryScreen() {
                   );
                 })}
               </View>
+              )}
             </ScrollView>
           </>
         ) : (
@@ -427,6 +493,7 @@ export default function SticktionaryScreen() {
                   const w = wordById.get(item.wordId);
                   if (!w) return null;
                   const isSelected = selectedBookId === item.id;
+                  const foil = foilStickers[item.wordId];
                   return (
                     <View
                       key={item.id}
@@ -450,9 +517,19 @@ export default function SticktionaryScreen() {
                         style={{
                           width: 96,
                           height: 96,
-                          filter: 'drop-shadow(0px 5px 5px rgba(0,0,0,0.22))',
+                          filter:
+                            foil === 'gold'
+                              ? 'drop-shadow(0px 0px 8px rgba(245,158,11,0.75))'
+                              : foil === 'holo'
+                                ? 'drop-shadow(0px 0px 8px rgba(129,140,248,0.75))'
+                                : 'drop-shadow(0px 5px 5px rgba(0,0,0,0.22))',
                         }}
                       />
+                      {foil && (
+                        <View style={{ position: 'absolute', top: 2, right: 2 }}>
+                          <Text style={{ fontSize: 15 }}>{foil === 'gold' ? '👑' : '✨'}</Text>
+                        </View>
+                      )}
                     </View>
                   );
                 })

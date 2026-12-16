@@ -4,12 +4,14 @@ import { useRouter } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { FoilPackModal } from '@/components/foil-pack-modal';
 import { OnboardingModal } from '@/components/onboarding-modal';
 import { getAllLiveWords, getPackById, getPacksForCategory, VOCAB_CATEGORIES } from '@/data/packs';
 import { ART_STYLES } from '@/data/styles';
+import { getDailyQuests } from '@/engine/daily-quests';
 import { MEDAL_META } from '@/engine/medals';
 import { hapticTap } from '@/services/speech';
-import { getDueWordIds } from '@/services/srs';
+import { getDueWordIds, todayDateKey } from '@/services/srs';
 import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
 import type { ArtStyleMeta, VocabPack } from '@/types/vocab';
@@ -31,7 +33,18 @@ export default function HomeScreen() {
   const setOnboardingCompleted = useProgressStore((s) => s.setOnboardingCompleted);
   const dailyStickerGoal = useProgressStore((s) => s.dailyStickerGoal);
   const dailyStickersToday = useProgressStore((s) => s.getDailyStickersToday());
+  const dailyStreak = useProgressStore((s) => s.dailyStreak);
+  const streakFreezes = useProgressStore((s) => s.streakFreezes ?? 1);
+  const dailyQuestsRaw = useProgressStore((s) => s.dailyQuests);
+  const unopenedFoilPacks = useProgressStore((s) => s.unopenedFoilPacks ?? 0);
   const totalStars = useProgressStore((s) => s.getTotalStars());
+
+  const [foilModalOpen, setFoilModalOpen] = useState(false);
+  const todayKey = todayDateKey();
+  const dailyQuests = useMemo(
+    () => getDailyQuests(dailyQuestsRaw, todayKey),
+    [dailyQuestsRaw, todayKey],
+  );
 
   const allLiveWordIds = useMemo(() => getAllLiveWords().map((w) => w.id), []);
   const dueWordIds = useMemo(
@@ -368,16 +381,40 @@ export default function HomeScreen() {
                     {goalMet ? 'Daily Sticker Goal Reached!' : 'Daily Sticker Goal'}
                   </Text>
                 </View>
-                <Text
-                  style={{
-                    fontSize: 13,
-                    fontWeight: '900',
-                    color: goalMet ? COLORS.mint : COLORS.coral,
-                    fontVariant: ['tabular-nums'],
-                  }}
-                >
-                  {dailyStickersToday} / {dailyStickerGoal}
-                </Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                  <Pressable
+                    onPress={() => {
+                      hapticTap();
+                      Alert.alert(
+                        '🧊 Streak Freeze',
+                        `You have ${streakFreezes} Streak Freeze${streakFreezes === 1 ? '' : 's'} banked (max 2). If you miss a day, a Freeze automatically protects your Daily Streak. Earn +1 Freeze every 5-day streak!`,
+                      );
+                    }}
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      gap: 3,
+                      backgroundColor: '#E0F2FE',
+                      paddingHorizontal: 8,
+                      paddingVertical: 3,
+                      borderRadius: 999,
+                    }}
+                  >
+                    <Text style={{ fontSize: 11, fontWeight: '800', color: '#0369A1' }}>
+                      🧊 {streakFreezes}
+                    </Text>
+                  </Pressable>
+                  <Text
+                    style={{
+                      fontSize: 13,
+                      fontWeight: '900',
+                      color: goalMet ? COLORS.mint : COLORS.coral,
+                      fontVariant: ['tabular-nums'],
+                    }}
+                  >
+                    {dailyStickersToday} / {dailyStickerGoal}
+                  </Text>
+                </View>
               </View>
               <View
                 style={{
@@ -396,6 +433,84 @@ export default function HomeScreen() {
                   }}
                 />
               </View>
+
+              {/* Daily 3-Quest Micro-Checklist */}
+              <View style={{ flexDirection: 'row', gap: 6, marginTop: 2 }}>
+                {dailyQuests.map((q) => (
+                  <View
+                    key={q.id}
+                    style={{
+                      flex: 1,
+                      backgroundColor: q.done ? '#DCFCE7' : COLORS.paper,
+                      borderRadius: 12,
+                      borderCurve: 'continuous',
+                      borderWidth: 1,
+                      borderColor: q.done ? '#86EFAC' : COLORS.cardBorder,
+                      paddingHorizontal: 8,
+                      paddingVertical: 7,
+                      gap: 3,
+                    }}
+                  >
+                    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <Ionicons
+                        name={q.done ? 'checkmark-circle' : q.icon}
+                        size={13}
+                        color={q.done ? '#16A34A' : COLORS.coral}
+                      />
+                      <Text
+                        style={{
+                          fontSize: 10,
+                          fontWeight: '800',
+                          color: q.done ? '#15803D' : COLORS.inkMuted,
+                          fontVariant: ['tabular-nums'],
+                        }}
+                      >
+                        {q.progress}/{q.target}
+                      </Text>
+                    </View>
+                    <Text
+                      numberOfLines={2}
+                      style={{
+                        fontSize: 10.5,
+                        fontWeight: '700',
+                        color: q.done ? '#166534' : COLORS.ink,
+                        lineHeight: 13,
+                      }}
+                    >
+                      {q.title}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+
+              {unopenedFoilPacks > 0 && (
+                <Pressable
+                  onPress={() => {
+                    hapticTap();
+                    setFoilModalOpen(true);
+                  }}
+                  style={({ pressed }) => ({
+                    marginTop: 2,
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 8,
+                    backgroundColor: '#7E22CE',
+                    borderRadius: 14,
+                    borderCurve: 'continuous',
+                    borderWidth: 1.5,
+                    borderColor: '#FDE68A',
+                    paddingVertical: 10,
+                    paddingHorizontal: 14,
+                    opacity: pressed ? 0.85 : 1,
+                  })}
+                >
+                  <Text style={{ fontSize: 14 }}>✨</Text>
+                  <Text style={{ fontSize: 13, fontWeight: '900', color: '#FEF3C7' }}>
+                    Rip Open Foil Pack ({unopenedFoilPacks} ready!)
+                  </Text>
+                </Pressable>
+              )}
             </View>
           );
         })()}
@@ -705,6 +820,11 @@ export default function HomeScreen() {
       <OnboardingModal
         visible={!hasCompletedOnboarding}
         onComplete={() => setOnboardingCompleted(true)}
+      />
+
+      <FoilPackModal
+        visible={foilModalOpen}
+        onClose={() => setFoilModalOpen(false)}
       />
     </SafeAreaView>
   );

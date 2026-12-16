@@ -4,16 +4,19 @@ import {
   GestureResponderEvent,
   LayoutChangeEvent,
   Pressable,
+  Share,
   Text,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BoardSurface } from '@/components/board-surface';
 import { CountdownBar } from '@/components/countdown-bar';
+import { FoilPackModal } from '@/components/foil-pack-modal';
 import { StickerItem } from '@/components/sticker-item';
 import { TapBurst, type TapBurstEvent } from '@/components/tap-burst';
 import { getBoardTheme } from '@/data/boards';
 import { getAllLiveWords } from '@/data/packs';
+import { buildDailyShareText } from '@/engine/daily-quests';
 import { findTopHitSticker } from '@/engine/hitmask';
 import { generateStickerPile } from '@/engine/pile-layout';
 import { playCombo, playMiss, playPeel, playWin } from '@/services/sounds';
@@ -64,7 +67,9 @@ export default function DailyPileScreen() {
   const dailyStreak = useProgressStore((s) => s.dailyStreak);
   const lastDailyDate = useProgressStore((s) => s.lastDailyDate);
   const bestDailyScore = useProgressStore((s) => s.bestDailyScore);
+  const unopenedFoilPacks = useProgressStore((s) => s.unopenedFoilPacks ?? 0);
   const recordDailyResult = useProgressStore((s) => s.recordDailyResult);
+  const recordStreakProgress = useProgressStore((s) => s.recordStreakProgress);
   const reviewWordSRS = useProgressStore((s) => s.reviewWordSRS);
   const incrementDailyStickers = useProgressStore((s) => s.incrementDailyStickers);
 
@@ -75,6 +80,10 @@ export default function DailyPileScreen() {
   const [target, setTarget] = useState<VocabWord | null>(null);
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
+  const [bestStreak, setBestStreak] = useState(0);
+  const [outcomes, setOutcomes] = useState<('hit' | 'miss')[]>([]);
+  const [usedFreezeNotice, setUsedFreezeNotice] = useState(false);
+  const [foilModalOpen, setFoilModalOpen] = useState(false);
   const [timeLeft, setTimeLeft] = useState(DAILY_DURATION_SEC);
   const [wrongId, setWrongId] = useState<string | null>(null);
   const [burst, setBurst] = useState<TapBurstEvent | null>(null);
@@ -91,6 +100,9 @@ export default function DailyPileScreen() {
       setTarget(first);
       setScore(0);
       setStreak(0);
+      setBestStreak(0);
+      setOutcomes([]);
+      setUsedFreezeNotice(false);
       setTimeLeft(DAILY_DURATION_SEC);
       setFinished(false);
       setStarted(true);
@@ -123,7 +135,8 @@ export default function DailyPileScreen() {
       playWin();
       setTimeout(() => playPraise(), 420);
       hapticSuccess();
-      recordDailyResult(todayKey, score);
+      const res = recordDailyResult(todayKey, score, bestStreak);
+      if (res.usedFreeze) setUsedFreezeNotice(true);
     }
   }, [finished]);
 
@@ -147,6 +160,9 @@ export default function DailyPileScreen() {
       const nextStreak = streak + 1;
       setScore((s) => s + 1);
       setStreak(nextStreak);
+      setBestStreak((b) => Math.max(b, nextStreak));
+      recordStreakProgress(nextStreak);
+      setOutcomes((prev) => [...prev, 'hit']);
       if (nextStreak >= 3) playCombo(nextStreak);
       else playPeel();
       setBurst({
@@ -179,6 +195,7 @@ export default function DailyPileScreen() {
       playMiss();
       hapticError();
       setStreak(0);
+      setOutcomes((prev) => [...prev, 'miss']);
       setWrongId(null);
       requestAnimationFrame(() => setWrongId(hit.instanceId));
       setBurst({
@@ -381,8 +398,115 @@ export default function DailyPileScreen() {
                 <Text style={{ fontSize: 14, color: COLORS.inkMuted, textAlign: 'center', lineHeight: 20 }}>
                   {finished
                     ? `Awesome focus! Your daily streak is now ${dailyStreak} day${dailyStreak === 1 ? '' : 's'}.`
-                    : '60 seconds to spot as many Food & Animal stickers as you can from today’s shuffled 24-sticker mix.'}
+                    : '60 seconds to spot as many stickers as you can from today’s shuffled 24-sticker mix.'}
                 </Text>
+
+                {finished && usedFreezeNotice && (
+                  <View
+                    style={{
+                      backgroundColor: '#E0F2FE',
+                      paddingHorizontal: 12,
+                      paddingVertical: 6,
+                      borderRadius: 999,
+                    }}
+                  >
+                    <Text style={{ fontSize: 12, fontWeight: '800', color: '#0369A1' }}>
+                      🧊 Streak Freeze saved your streak!
+                    </Text>
+                  </View>
+                )}
+
+                {finished && outcomes.length > 0 && (
+                  <View
+                    style={{
+                      width: '100%',
+                      backgroundColor: COLORS.paper,
+                      borderRadius: 16,
+                      borderCurve: 'continuous',
+                      paddingVertical: 10,
+                      paddingHorizontal: 12,
+                      alignItems: 'center',
+                      gap: 4,
+                    }}
+                  >
+                    <Text
+                      style={{
+                        fontSize: 14,
+                        letterSpacing: 1.5,
+                        textAlign: 'center',
+                        lineHeight: 20,
+                      }}
+                    >
+                      {outcomes
+                        .slice(0, 20)
+                        .map((o) => (o === 'hit' ? '🟩' : '🟨'))
+                        .join('')}
+                    </Text>
+                    <Text style={{ fontSize: 11, fontWeight: '700', color: COLORS.inkMuted }}>
+                      Best streak: {bestStreak}× • {outcomes.filter((o) => o === 'hit').length}/{outcomes.length} accurate
+                    </Text>
+                  </View>
+                )}
+
+                {finished && unopenedFoilPacks > 0 && (
+                  <Pressable
+                    onPress={() => {
+                      hapticTap();
+                      setFoilModalOpen(true);
+                    }}
+                    style={({ pressed }) => ({
+                      width: '100%',
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: 8,
+                      backgroundColor: '#7E22CE',
+                      borderRadius: 16,
+                      borderCurve: 'continuous',
+                      borderWidth: 1.5,
+                      borderColor: '#FDE68A',
+                      paddingVertical: 13,
+                      opacity: pressed ? 0.85 : 1,
+                    })}
+                  >
+                    <Text style={{ fontSize: 15 }}>✨</Text>
+                    <Text style={{ fontSize: 15, fontWeight: '900', color: '#FEF3C7' }}>
+                      Rip Open Foil Pack ({unopenedFoilPacks})
+                    </Text>
+                  </Pressable>
+                )}
+
+                {finished && (
+                  <Pressable
+                    onPress={() => {
+                      hapticTap();
+                      const message = buildDailyShareText({
+                        dateKey: todayKey,
+                        score,
+                        bestStreak,
+                        outcomes,
+                      });
+                      Share.share({ message }).catch(() => {});
+                    }}
+                    style={({ pressed }) => ({
+                      width: '100%',
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: 8,
+                      backgroundColor: COLORS.indigo,
+                      borderRadius: 16,
+                      borderCurve: 'continuous',
+                      paddingVertical: 13,
+                      opacity: pressed ? 0.85 : 1,
+                    })}
+                  >
+                    <Ionicons name="share-social" size={18} color="#FFFFFF" />
+                    <Text style={{ fontSize: 15, fontWeight: '800', color: '#FFFFFF' }}>
+                      Share Daily Result
+                    </Text>
+                  </Pressable>
+                )}
 
                 <Pressable
                   onPress={() => {
@@ -408,6 +532,8 @@ export default function DailyPileScreen() {
           )}
         </Pressable>
       </View>
+
+      <FoilPackModal visible={foilModalOpen} onClose={() => setFoilModalOpen(false)} />
     </SafeAreaView>
   );
 }

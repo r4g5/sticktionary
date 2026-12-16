@@ -16,7 +16,7 @@ import { TapBurst, type TapBurstEvent } from '@/components/tap-burst';
 import { getBoardTheme } from '@/data/boards';
 import { getPackById } from '@/data/packs';
 import { findTopHitSticker } from '@/engine/hitmask';
-import { computeRoundMedal, MEDAL_META } from '@/engine/medals';
+import { computeRoundMedal, getMedalTargets, MEDAL_META } from '@/engine/medals';
 import { generateStickerPile } from '@/engine/pile-layout';
 import { maskWordInSentence } from '@/engine/sentence-cloze';
 import { playCombo, playMiss, playPeel, playPickup, playWin } from '@/services/sounds';
@@ -56,6 +56,7 @@ export default function PlayPileScreen() {
   const { packId } = useLocalSearchParams<{ packId: string }>();
   const router = useRouter();
   const recordRoundResult = useProgressStore((s) => s.recordRoundResult);
+  const recordStreakProgress = useProgressStore((s) => s.recordStreakProgress);
   const reviewWordSRS = useProgressStore((s) => s.reviewWordSRS);
   const incrementDailyStickers = useProgressStore((s) => s.incrementDailyStickers);
   const activeBoard = useProgressStore((s) => s.activeBoard);
@@ -260,6 +261,7 @@ export default function PlayPileScreen() {
       const nextStreak = streak + 1;
       setStreak(nextStreak);
       setBestStreak((b) => Math.max(b, nextStreak));
+      recordStreakProgress(nextStreak);
       if (nextStreak >= 3) {
         playCombo(nextStreak);
         hapticSuccess();
@@ -594,8 +596,105 @@ export default function PlayPileScreen() {
             </View>
           </View>
 
-          {mode === 'blitz' && (
-            <CountdownBar remainingSec={timeLeftSec} totalSec={BLITZ_DURATION_SEC} />
+          {mode === 'blitz' ? (
+            <View style={{ gap: 6 }}>
+              <CountdownBar remainingSec={timeLeftSec} totalSec={BLITZ_DURATION_SEC} />
+              {(() => {
+                const { blitzSilver, blitzGold } = getMedalTargets(pack.words.length);
+                const pct = Math.min(100, Math.round((blitzScore / blitzGold) * 100));
+                const paceLabel =
+                  blitzScore >= blitzGold
+                    ? '🥇 Gold Unlocked!'
+                    : blitzScore >= blitzSilver
+                      ? `🥈 Silver • ${blitzGold - blitzScore} pts to 🥇`
+                      : `🥉 Bronze • ${blitzSilver - blitzScore} pts to 🥈`;
+                const barColor =
+                  blitzScore >= blitzGold ? '#F59E0B' : blitzScore >= blitzSilver ? '#64748B' : '#EA580C';
+                return (
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <View
+                      style={{
+                        flex: 1,
+                        height: 5,
+                        borderRadius: 999,
+                        backgroundColor: COLORS.paper,
+                        overflow: 'hidden',
+                      }}
+                    >
+                      <View
+                        style={{
+                          width: `${pct}%`,
+                          height: '100%',
+                          borderRadius: 999,
+                          backgroundColor: barColor,
+                        }}
+                      />
+                    </View>
+                    <Text
+                      style={{
+                        fontSize: 10.5,
+                        fontWeight: '800',
+                        color: COLORS.inkMuted,
+                        fontVariant: ['tabular-nums'],
+                      }}
+                    >
+                      {paceLabel}
+                    </Text>
+                  </View>
+                );
+              })()}
+            </View>
+          ) : (
+            (() => {
+              const { goldSec, silverSec } = getMedalTargets(Math.max(1, queue.length || pack.words.length));
+              const elapsedSec = elapsedMs / 1000;
+              const onGold = mistakes === 0 && elapsedSec <= goldSec;
+              const onSilver = !onGold && mistakes <= 1 && elapsedSec <= silverSec;
+              const targetSec = onGold ? goldSec : silverSec;
+              const remPct = onGold
+                ? Math.max(0, Math.min(100, ((goldSec - elapsedSec) / goldSec) * 100))
+                : onSilver
+                  ? Math.max(0, Math.min(100, ((silverSec - elapsedSec) / silverSec) * 100))
+                  : 0;
+              const barColor = onGold ? '#F59E0B' : onSilver ? '#64748B' : '#EA580C';
+              const paceLabel = onGold
+                ? `🥇 Gold pace (${Math.max(0, Math.ceil(targetSec - elapsedSec))}s)`
+                : onSilver
+                  ? `🥈 Silver pace (${Math.max(0, Math.ceil(targetSec - elapsedSec))}s)`
+                  : '🥉 Bronze pace';
+              return (
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                  <View
+                    style={{
+                      flex: 1,
+                      height: 5,
+                      borderRadius: 999,
+                      backgroundColor: COLORS.paper,
+                      overflow: 'hidden',
+                    }}
+                  >
+                    <View
+                      style={{
+                        width: `${Math.round(remPct)}%`,
+                        height: '100%',
+                        borderRadius: 999,
+                        backgroundColor: barColor,
+                      }}
+                    />
+                  </View>
+                  <Text
+                    style={{
+                      fontSize: 10.5,
+                      fontWeight: '800',
+                      color: onGold ? '#B45309' : COLORS.inkMuted,
+                      fontVariant: ['tabular-nums'],
+                    }}
+                  >
+                    {paceLabel}
+                  </Text>
+                </View>
+              );
+            })()
           )}
 
           {/* Target Word / Audio Prompt */}

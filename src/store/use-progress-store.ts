@@ -2,6 +2,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { BoardThemeId } from '@/data/boards';
+import {
+  areAllDailyQuestsDone,
+  createFreshDailyQuests,
+  diffDateKeys,
+  type DailyQuestState,
+  type FoilTier,
+} from '@/engine/daily-quests';
 import { bestMedalOf } from '@/engine/medals';
 import {
   computeNextSRSState,
@@ -59,6 +66,13 @@ interface ProgressState {
   dailyGoalDate: string | null;
   dailyStickersToday: number;
 
+  // Retention loop: Streak Freeze, Daily 3-Quests & Foil Blind-Bag collection
+  streakFreezes: number;
+  lastFreezeUsedDate: string | null;
+  dailyQuests: DailyQuestState;
+  unopenedFoilPacks: number;
+  foilStickers: Record<string, FoilTier>;
+
   // Sticker Book canvas placements
   stickerBookItems: StickerBookItem[];
   lastPlayedPackId: string | null;
@@ -89,8 +103,10 @@ interface ProgressState {
     streak: number;
     masteredWordIds: string[];
   }) => void;
-  recordDailyResult: (dateKey: string, score: number) => void;
+  recordDailyResult: (dateKey: string, score: number, bestStreak?: number) => { earnedFoilPack: boolean; usedFreeze: boolean };
   incrementDailyStickers: (delta?: number) => boolean;
+  recordStreakProgress: (streak: number) => void;
+  openFoilPack: (candidateWordIds: string[]) => { wordId: string; tier: FoilTier } | null;
   getDailyStickersToday: () => number;
   addStickerToBook: (wordId: string) => void;
   moveStickerInBook: (id: string, x: number, y: number) => void;
@@ -123,6 +139,11 @@ export const useProgressStore = create<ProgressState>()(
       bestDailyScore: 0,
       dailyGoalDate: null,
       dailyStickersToday: 0,
+      streakFreezes: 1,
+      lastFreezeUsedDate: null,
+      dailyQuests: createFreshDailyQuests(todayDateKey()),
+      unopenedFoilPacks: 0,
+      foilStickers: {},
       stickerBookItems: [],
       lastPlayedPackId: null,
       hasCompletedOnboarding: false,
@@ -172,7 +193,22 @@ export const useProgressStore = create<ProgressState>()(
                 : Math.min(prev.bestTimeMs, timeMs)
               : prev.bestTimeMs;
 
+          const today = todayDateKey();
+          const prevQ =
+            state.dailyQuests && state.dailyQuests.dateKey === today
+              ? state.dailyQuests
+              : createFreshDailyQuests(today);
+          const nextQ: DailyQuestState = {
+            ...prevQ,
+            roundsCompleted: prevQ.roundsCompleted + 1,
+            bestStreak: Math.max(prevQ.bestStreak, streak),
+          };
+          const awardQuestPack = !nextQ.questsRewarded && areAllDailyQuestsDone(nextQ, today);
+          if (awardQuestPack) nextQ.questsRewarded = true;
+
           return {
+            dailyQuests: nextQ,
+            unopenedFoilPacks: (state.unopenedFoilPacks ?? 0) + (awardQuestPack ? 1 : 0),
             packProgress: {
               ...state.packProgress,
               [packId]: {
@@ -188,15 +224,66 @@ export const useProgressStore = create<ProgressState>()(
           };
         }),
 
-      recordDailyResult: (dateKey, score) =>
-        set((state) => {
-          const isNewDay = state.lastDailyDate !== dateKey;
-          return {
-            lastDailyDate: dateKey,
-            dailyStreak: isNewDay ? state.dailyStreak + 1 : state.dailyStreak,
-            bestDailyScore: Math.max(state.bestDailyScore, score),
-          };
-        }),
+      recordDailyResult: (dateKey, score, bestStreak = 0) => {
+        const state = get();
+        let nextStreak = state.dailyStreak;
+        let nextFreezes = state.streakFreezes ?? 1;
+        let usedFreeze = false;
+        let nextLastFreezeUsed = state.lastFreezeUsedDate ?? null;
+
+        if (!state.lastDailyDate) {
+          nextStreak = 1;
+        } else {
+          const diff = diffDateKeys(state.lastDailyDate, dateKey);
+          if (diff === 0) {
+            nextStreak = Math.max(1, state.dailyStreak);
+          } else if (diff === 1) {
+            nextStreak = state.dailyStreak + 1;
+            if (nextStreak % 5 === 0 && nextFreezes < 2) {
+              nextFreezes += 1;
+            }
+          } else if (diff === 2 && nextFreezes > 0) {
+            nextFreezes -= 1;
+            usedFreeze = true;
+            nextLastFreezeUsed = dateKey;
+            nextStreak = state.dailyStreak + 1;
+          } else {
+            nextStreak = 1;
+          }
+        }
+
+        const prevQ =
+          state.dailyQuests && state.dailyQuests.dateKey === dateKey
+            ? state.dailyQuests
+            : createFreshDailyQuests(dateKey);
+        const nextQ: DailyQuestState = {
+          ...prevQ,
+          dailyDone: true,
+          bestStreak: Math.max(prevQ.bestStreak, bestStreak),
+        };
+
+        let packsEarned = 0;
+        if (!nextQ.dailyRewarded) {
+          nextQ.dailyRewarded = true;
+          packsEarned += 1;
+        }
+        if (!nextQ.questsRewarded && areAllDailyQuestsDone(nextQ, dateKey)) {
+          nextQ.questsRewarded = true;
+          packsEarned += 1;
+        }
+
+        set({
+          lastDailyDate: dateKey,
+          dailyStreak: nextStreak,
+          streakFreezes: nextFreezes,
+          lastFreezeUsedDate: nextLastFreezeUsed,
+          bestDailyScore: Math.max(state.bestDailyScore, score),
+          dailyQuests: nextQ,
+          unopenedFoilPacks: (state.unopenedFoilPacks ?? 0) + packsEarned,
+        });
+
+        return { earnedFoilPack: packsEarned > 0, usedFreeze };
+      },
 
       incrementDailyStickers: (delta = 1) => {
         const today = todayDateKey();
@@ -205,11 +292,71 @@ export const useProgressStore = create<ProgressState>()(
         const nextCount = prevCount + delta;
         const justHitGoal =
           prevCount < state.dailyStickerGoal && nextCount >= state.dailyStickerGoal;
+
+        const prevQ =
+          state.dailyQuests && state.dailyQuests.dateKey === today
+            ? state.dailyQuests
+            : createFreshDailyQuests(today);
+        const nextQ: DailyQuestState = {
+          ...prevQ,
+          peeled: prevQ.peeled + delta,
+        };
+        const awardQuestPack = !nextQ.questsRewarded && areAllDailyQuestsDone(nextQ, today);
+        if (awardQuestPack) nextQ.questsRewarded = true;
+
         set({
           dailyGoalDate: today,
           dailyStickersToday: nextCount,
+          dailyQuests: nextQ,
+          unopenedFoilPacks: (state.unopenedFoilPacks ?? 0) + (awardQuestPack ? 1 : 0),
         });
         return justHitGoal;
+      },
+
+      recordStreakProgress: (streak) => {
+        const today = todayDateKey();
+        const state = get();
+        const prevQ =
+          state.dailyQuests && state.dailyQuests.dateKey === today
+            ? state.dailyQuests
+            : createFreshDailyQuests(today);
+        if (streak <= prevQ.bestStreak) return;
+        const nextQ: DailyQuestState = {
+          ...prevQ,
+          bestStreak: streak,
+        };
+        const awardQuestPack = !nextQ.questsRewarded && areAllDailyQuestsDone(nextQ, today);
+        if (awardQuestPack) nextQ.questsRewarded = true;
+        set({
+          dailyQuests: nextQ,
+          unopenedFoilPacks: (state.unopenedFoilPacks ?? 0) + (awardQuestPack ? 1 : 0),
+        });
+      },
+
+      openFoilPack: (candidateWordIds) => {
+        const state = get();
+        const availablePacks = state.unopenedFoilPacks ?? 0;
+        if (availablePacks <= 0 || candidateWordIds.length === 0) return null;
+
+        const existing = state.foilStickers ?? {};
+        const mastered = state.getAllMasteredWordIds();
+        const poolBase = mastered.length >= 3 ? mastered : candidateWordIds;
+        const nonGold = poolBase.filter((id) => existing[id] !== 'gold');
+        const pool = nonGold.length > 0 ? nonGold : candidateWordIds;
+        const pickedId = pool[Math.floor(Math.random() * pool.length)];
+
+        const prevTier = existing[pickedId];
+        const tier: FoilTier =
+          prevTier === 'holo' ? 'gold' : Math.random() < 0.25 ? 'gold' : 'holo';
+
+        set({
+          unopenedFoilPacks: availablePacks - 1,
+          foilStickers: {
+            ...existing,
+            [pickedId]: tier,
+          },
+        });
+        return { wordId: pickedId, tier };
       },
 
       getDailyStickersToday: () => {
@@ -274,6 +421,11 @@ export const useProgressStore = create<ProgressState>()(
           dailyStreak: 0,
           lastDailyDate: null,
           bestDailyScore: 0,
+          streakFreezes: 1,
+          lastFreezeUsedDate: null,
+          dailyQuests: createFreshDailyQuests(todayDateKey()),
+          unopenedFoilPacks: 0,
+          foilStickers: {},
           stickerBookItems: [],
           srsCards: {},
         }),

@@ -13,6 +13,15 @@ export function bestMedalOf(a: MedalTier | undefined, b: MedalTier | undefined):
   return MEDAL_RANK[ma] >= MEDAL_RANK[mb] ? ma : mb;
 }
 
+export function getMedalTargets(wordCount: number) {
+  return {
+    goldSec: Math.max(12, Math.round(wordCount * 3.2)),
+    silverSec: Math.max(20, Math.round(wordCount * 5.2)),
+    blitzSilver: 100,
+    blitzGold: 180,
+  };
+}
+
 export function computeRoundMedal(params: {
   mode: 'classic' | 'blitz' | 'listen' | 'rummage' | 'context' | 'pick' | 'spell';
   wordCount: number;
@@ -21,19 +30,19 @@ export function computeRoundMedal(params: {
   blitzScore?: number;
 }): { medal: MedalTier; nextTip: string | null } {
   const { mode, wordCount, mistakes, elapsedMs = 0, blitzScore = 0 } = params;
+  const { goldSec: goldTargetSec, silverSec: silverTargetSec, blitzSilver, blitzGold } =
+    getMedalTargets(wordCount);
 
   if (mode === 'blitz') {
-    if (blitzScore >= 180) {
+    if (blitzScore >= blitzGold) {
       return { medal: 'gold', nextTip: 'Top Gold Blitz mastery!' };
     }
-    if (blitzScore >= 100) {
-      return { medal: 'silver', nextTip: 'Score 180+ pts in Blitz for 🥇 Gold!' };
+    if (blitzScore >= blitzSilver) {
+      return { medal: 'silver', nextTip: `Score ${blitzGold}+ pts in Blitz for 🥇 Gold!` };
     }
-    return { medal: 'bronze', nextTip: 'Score 100+ pts in Blitz for 🥈 Silver!' };
+    return { medal: 'bronze', nextTip: `Score ${blitzSilver}+ pts in Blitz for 🥈 Silver!` };
   }
 
-  const goldTargetSec = Math.max(12, Math.round(wordCount * 3.2));
-  const silverTargetSec = Math.max(20, Math.round(wordCount * 5.2));
   const elapsedSec = elapsedMs > 0 ? elapsedMs / 1000 : 0;
 
   if (mistakes === 0 && (elapsedSec === 0 || elapsedSec <= goldTargetSec)) {
