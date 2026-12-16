@@ -1,14 +1,125 @@
+import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import * as Haptics from 'expo-haptics';
 import * as Speech from 'expo-speech';
 import { Platform } from 'react-native';
-import { useProgressStore, type FeedbackLevel } from '@/store/use-progress-store';
+import {
+  PRAISE_AUDIO,
+  WELCOME_AUDIO,
+  WORD_AUDIO_FEMALE,
+  WORD_AUDIO_MALE,
+} from '@/data/audio-registry';
+import {
+  useProgressStore,
+  type FeedbackLevel,
+  type VoiceChoice,
+} from '@/store/use-progress-store';
 
-export function speakWord(text: string, rate = 0.92, force = false): void {
+let activeVoicePlayer: AudioPlayer | null = null;
+let audioModePromise: Promise<void> | null = null;
+let mixToggle = false;
+
+function ensureVoiceAudioMode(): Promise<void> {
+  if (Platform.OS === 'web') return Promise.resolve();
+  if (!audioModePromise) {
+    audioModePromise = setAudioModeAsync({
+      playsInSilentMode: true,
+      allowsRecording: false,
+      shouldPlayInBackground: false,
+    }).catch(() => {});
+  }
+  return audioModePromise;
+}
+
+function pickGender(override?: VoiceChoice): 'female' | 'male' {
+  const choice = override ?? useProgressStore.getState().voiceChoice;
+  if (choice === 'female') return 'female';
+  if (choice === 'male') return 'male';
+  mixToggle = !mixToggle;
+  return mixToggle ? 'female' : 'male';
+}
+
+function stopActiveVoicePlayer(): void {
+  if (!activeVoicePlayer) return;
+  const old = activeVoicePlayer;
+  activeVoicePlayer = null;
+  try {
+    old.pause();
+    old.remove();
+  } catch {
+    // ignore
+  }
+}
+
+async function playBundledAudio(asset: number, playbackRate = 1.0): Promise<void> {
+  stopActiveVoicePlayer();
+  try {
+    await ensureVoiceAudioMode();
+    const player = createAudioPlayer(asset);
+    activeVoicePlayer = player;
+    if (playbackRate !== 1.0 && typeof player.setPlaybackRate === 'function') {
+      try {
+        player.setPlaybackRate(playbackRate);
+      } catch {
+        // ignore unsupported rate
+      }
+    }
+    const sub = player.addListener('playbackStatusUpdate', (status) => {
+      if (status.didJustFinish) {
+        sub.remove();
+        if (activeVoicePlayer === player) {
+          activeVoicePlayer = null;
+        }
+        try {
+          player.remove();
+        } catch {
+          // ignore
+        }
+      }
+    });
+    player.play();
+  } catch {
+    // ignore playback failures
+  }
+}
+
+function normalizeWordKey(text: string): string {
+  return text.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+/**
+ * Speaks a vocabulary word using bundled ElevenLabs studio audio (Sarah US / George UK),
+ * falling back to on-device expo-speech for full example sentences or future words.
+ */
+export function speakWord(
+  text: string,
+  rate = 0.92,
+  force = false,
+  voiceOverride?: VoiceChoice,
+): void {
   if (!force && !useProgressStore.getState().soundEnabled) return;
+
+  const key = normalizeWordKey(text);
+  const gender = pickGender(voiceOverride);
+  const studioAsset =
+    gender === 'female' ? WORD_AUDIO_FEMALE[key] : WORD_AUDIO_MALE[key];
+
+  if (studioAsset) {
+    try {
+      Speech.stop();
+    } catch {
+      // ignore
+    }
+    const clipRate = rate < 0.85 ? 0.78 : 1.0;
+    void playBundledAudio(studioAsset, clipRate);
+    return;
+  }
+
+  // Fallback to on-device TTS for full example sentences
+  stopActiveVoicePlayer();
   try {
     Speech.stop();
     Speech.speak(text, {
-      language: 'en-US',
+      language: gender === 'male' ? 'en-GB' : 'en-US',
       rate,
       pitch: 1.0,
     });
@@ -17,7 +128,24 @@ export function speakWord(text: string, rate = 0.92, force = false): void {
   }
 }
 
+export function playWelcome(voiceOverride?: VoiceChoice): void {
+  if (!useProgressStore.getState().soundEnabled) return;
+  const gender = pickGender(voiceOverride);
+  void playBundledAudio(WELCOME_AUDIO[gender], 1.0);
+}
+
+export function playPraise(voiceOverride?: VoiceChoice): void {
+  if (!useProgressStore.getState().soundEnabled) return;
+  const gender = pickGender(voiceOverride);
+  const list = PRAISE_AUDIO[gender];
+  const clip = list[Math.floor(Math.random() * list.length)];
+  if (clip) {
+    void playBundledAudio(clip, 1.0);
+  }
+}
+
 export function stopSpeaking(): void {
+  stopActiveVoicePlayer();
   try {
     Speech.stop();
   } catch {

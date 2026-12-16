@@ -22,6 +22,7 @@ import {
   hapticImpact,
   hapticSuccess,
   hapticTap,
+  playPraise,
   speakWord,
   stopSpeaking,
 } from '@/services/speech';
@@ -119,6 +120,7 @@ export default function DailyPileScreen() {
   useEffect(() => {
     if (finished) {
       playWin();
+      setTimeout(() => playPraise(), 420);
       hapticSuccess();
       recordDailyResult(todayKey, score);
     }

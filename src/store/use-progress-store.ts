@@ -15,6 +15,8 @@ export type FeedbackLevel = 0 | 1 | 2 | 3;
 export const DAILY_STICKER_GOALS = [10, 20, 35, 50] as const;
 export type DailyStickerGoal = (typeof DAILY_STICKER_GOALS)[number];
 
+export type VoiceChoice = 'mix' | 'female' | 'male';
+
 const DEFAULT_PACK_PROGRESS: PackProgress = {
   preTeachCompleted: false,
   stars: 0,
@@ -39,7 +41,8 @@ interface ProgressState {
   packProgress: Record<string, PackProgress>;
 
   // Lingevo Vocab Magic–aligned traffic-light preferences
-  soundEnabled: boolean; // Voice pronunciation (TTS)
+  soundEnabled: boolean; // Voice pronunciation (studio audio + TTS fallback)
+  voiceChoice: VoiceChoice;
   sfxLevel: FeedbackLevel;
   hapticsLevel: FeedbackLevel;
   notificationsCadence: FeedbackLevel;
@@ -64,6 +67,7 @@ interface ProgressState {
   setLastPlayedPack: (packId: string) => void;
   setOnboardingCompleted: (done: boolean) => void;
   toggleSound: () => void;
+  setVoiceChoice: (choice: VoiceChoice) => void;
   setSfxLevel: (level: FeedbackLevel) => void;
   setHapticsLevel: (level: FeedbackLevel) => void;
   setNotificationsCadence: (level: FeedbackLevel) => void;
@@ -100,6 +104,7 @@ export const useProgressStore = create<ProgressState>()(
       activeBoard: 'notebook',
       packProgress: {},
       soundEnabled: true,
+      voiceChoice: 'mix',
       sfxLevel: 3,
       hapticsLevel: 3,
       notificationsCadence: 2,
@@ -118,6 +123,7 @@ export const useProgressStore = create<ProgressState>()(
       setLastPlayedPack: (packId) => set({ lastPlayedPackId: packId }),
       setOnboardingCompleted: (hasCompletedOnboarding) => set({ hasCompletedOnboarding }),
       toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
+      setVoiceChoice: (voiceChoice) => set({ voiceChoice }),
       setSfxLevel: (sfxLevel) => set({ sfxLevel }),
       setHapticsLevel: (hapticsLevel) => set({ hapticsLevel }),
       setNotificationsCadence: (notificationsCadence) => set({ notificationsCadence }),

@@ -23,6 +23,7 @@ import {
   hapticImpact,
   hapticSuccess,
   hapticTap,
+  playPraise,
   speakWord,
   stopSpeaking,
 } from '@/services/speech';
@@ -182,10 +183,11 @@ export default function PlayPileScreen() {
     return () => clearInterval(interval);
   }, [mode, roundFinished, stickers.length]);
 
-  // Persist results & play victory fanfare whenever a round finishes
+  // Persist results & play victory fanfare + studio praise whenever a round finishes
   useEffect(() => {
     if (!roundFinished || !pack) return;
     playWin();
+    setTimeout(() => playPraise(), 420);
     hapticSuccess();
     const finalElapsed = Date.now() - startTimeRef.current;
     setElapsedMs(finalElapsed);

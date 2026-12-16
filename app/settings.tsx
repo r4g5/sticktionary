@@ -15,7 +15,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { TrafficLightRow } from '@/components/traffic-light-row';
 import { playPeel } from '@/services/sounds';
-import { hapticImpact, hapticSuccess, hapticTap } from '@/services/speech';
+import { hapticImpact, hapticSuccess, hapticTap, playPraise } from '@/services/speech';
 import {
   DAILY_STICKER_GOALS,
   useProgressStore,
@@ -61,6 +61,8 @@ export default function SettingsScreen() {
   const setHapticsLevel = useProgressStore((s) => s.setHapticsLevel);
   const soundEnabled = useProgressStore((s) => s.soundEnabled);
   const toggleSound = useProgressStore((s) => s.toggleSound);
+  const voiceChoice = useProgressStore((s) => s.voiceChoice);
+  const setVoiceChoice = useProgressStore((s) => s.setVoiceChoice);
   const notificationsCadence = useProgressStore((s) => s.notificationsCadence);
   const setNotificationsCadence = useProgressStore((s) => s.setNotificationsCadence);
   const notificationsHour = useProgressStore((s) => s.notificationsHour);
@@ -161,6 +163,53 @@ export default function SettingsScreen() {
               trackColor={{ false: '#D1D5DB', true: COLORS.coral }}
             />
           </View>
+
+          {soundEnabled && (
+            <View style={{ gap: 8 }}>
+              <Text style={{ fontSize: 12, fontWeight: '700', color: COLORS.inkMuted }}>
+                Studio Voice Accent
+              </Text>
+              <View style={{ flexDirection: 'row', gap: 8 }}>
+                {(
+                  [
+                    { id: 'mix', label: 'Mix (US + UK)' },
+                    { id: 'female', label: 'Sarah (US)' },
+                    { id: 'male', label: 'George (UK)' },
+                  ] as const
+                ).map((opt) => {
+                  const active = voiceChoice === opt.id;
+                  return (
+                    <Pressable
+                      key={opt.id}
+                      onPress={() => {
+                        hapticTap();
+                        setVoiceChoice(opt.id);
+                        playPraise(opt.id);
+                      }}
+                      style={{
+                        flex: 1,
+                        paddingVertical: 9,
+                        borderRadius: 12,
+                        borderCurve: 'continuous',
+                        backgroundColor: active ? COLORS.ink : COLORS.paper,
+                        alignItems: 'center',
+                      }}
+                    >
+                      <Text
+                        style={{
+                          fontSize: 12,
+                          fontWeight: '800',
+                          color: active ? '#FFFFFF' : COLORS.ink,
+                        }}
+                      >
+                        {opt.label}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </View>
+          )}
         </View>
 
         {/* Goals & Reminders Card */}

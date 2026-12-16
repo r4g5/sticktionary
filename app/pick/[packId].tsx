@@ -12,6 +12,7 @@ import {
   hapticImpact,
   hapticSuccess,
   hapticTap,
+  playPraise,
   speakWord,
   stopSpeaking,
 } from '@/services/speech';
@@ -108,6 +109,7 @@ export default function QuickPickScreen() {
   useEffect(() => {
     if (!finished) return;
     playWin();
+    setTimeout(() => playPraise(), 420);
     hapticSuccess();
     if (pack) {
       const stars = mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1;

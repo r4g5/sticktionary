@@ -1,10 +1,18 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Modal, Pressable, Text, View } from 'react-native';
 import { TapBurst, type TapBurstEvent } from '@/components/tap-burst';
 import { playMiss, playPeel, playWin } from '@/services/sounds';
-import { hapticError, hapticSuccess, hapticTap, speakWord } from '@/services/speech';
+import {
+  hapticError,
+  hapticSuccess,
+  hapticTap,
+  playPraise,
+  playWelcome,
+  speakWord,
+  stopSpeaking,
+} from '@/services/speech';
 import { COLORS } from '@/theme/colors';
 
 const DEMO_STICKERS = [
@@ -51,14 +59,25 @@ export function OnboardingModal({ visible, onComplete }: OnboardingModalProps) {
   const [peeledApple, setPeeledApple] = useState(false);
   const [burst, setBurst] = useState<TapBurstEvent | null>(null);
 
+  useEffect(() => {
+    if (visible) {
+      setPeeledApple(false);
+      const t = setTimeout(() => playWelcome(), 300);
+      return () => {
+        clearTimeout(t);
+        stopSpeaking();
+      };
+    }
+  }, [visible]);
+
   const handleTap = (id: string, label: string, x: number, y: number) => {
     if (peeledApple) return;
     if (id === 'apple') {
       setPeeledApple(true);
       playPeel();
       setTimeout(() => playWin(), 180);
+      setTimeout(() => playPraise(), 320);
       hapticSuccess();
-      speakWord('Apple');
       setBurst({ id: Date.now(), x, y, kind: 'hit', label: 'Peeled!' });
     } else {
       playMiss();
