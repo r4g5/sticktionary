@@ -2,7 +2,7 @@
 
 Data-enriched visual vocabulary syllabus grounded in **NGSL**, **CEFR-J v1.5**, **Octanove C1-C2**, and **OANC Spoken Frequency**.
 
-**Totals:** 10 Categories • 34 Packs (3×3 sheets) • **306 visual words** (117 live, 189 queued • 71 in NGSL)
+**Totals:** 10 Categories • 34 Packs (3×3 sheets) • **306 visual words** (153 live, 153 queued • 71 in NGSL)
 
 ## 🍎 Food & Drink (63 words)
 
@@ -22,7 +22,7 @@ Data-enriched visual vocabulary syllabus grounded in **NGSL**, **CEFR-J v1.5**, 
 | :--- | :--- | :--- | :--- |
 | Pets & Farm | ✅ LIVE | A1 | Dog (A1), Cat (A1), Rabbit (A1), Goldfish (B1), Parrot (B1), Cow (A1), Pig (A1), Chicken (A1), Horse (A1) |
 | Wild & Forest | ✅ LIVE | B2 | Fox (B2), Bear (A1), Owl (B2), Deer (B2), Squirrel (B1), Wolf (B2), Hedgehog (C1), Raccoon (B1), Frog (A1) |
-| Safari & Zoo | ⏳ Queued | B1 | Lion (A1), Elephant (A2), Giraffe (B1), Zebra (B2), Monkey (A1), Tiger (A1), Penguin (B2), Kangaroo (B2), Panda (B1) |
+| Safari & Zoo | ✅ LIVE | B1 | Lion (A1), Elephant (A2), Giraffe (B1), Zebra (B2), Monkey (A1), Tiger (A1), Penguin (B2), Kangaroo (B2), Panda (B1) |
 | Ocean & Bugs | ✅ LIVE | B1 | Whale (B1), Octopus (B1), Shark (B1), Turtle (B1), Crab (B2), Butterfly (A1), Bee (A1), Ladybug (B1), Snail (C1) |
 | Weather & Sky | ⏳ Queued | B1 | Sun (A1), Rainbow (B2), Cloud (A1), Lightning (B1), Snowflake (B1), Tornado (B1), Moon (A1), Volcano (B1), Comet (B1) |
 | **Exotic Wildlife** *(Bonus)* | ✅ LIVE | B1 | Flamingo (B1), Chameleon (B1), Toucan (B1), Platypus (B1), Sloth (B1), Peacock (C1), Jellyfish (B1), Seahorse (B1), Axolotl (B1) |
@@ -39,9 +39,9 @@ Data-enriched visual vocabulary syllabus grounded in **NGSL**, **CEFR-J v1.5**, 
 
 | Pack | Status | Level | Words (CEFR) |
 | :--- | :--- | :--- | :--- |
-| Living & Bedroom | ⏳ Queued | A2 | Sofa (A1), Bed (A1), Lamp (A2), Chair (A1), Pillow (B1), Clock (A1), Rug (B2), Bookshelf (A2), Candle (B1) |
-| Bathroom & Self-Care | ⏳ Queued | A2 | Toothbrush (A2), Soap (A2), Towel (A1), Comb (A2), Mirror (A2), Bathtub (B1), Shampoo (A2), Sponge (B1), Hairdryer (B1) |
-| **Tools & DIY** *(Bonus)* | ⏳ Queued | B1 | Hammer (B1), Wrench (C1), Screwdriver (B1), Saw (A1), Ladder (B1), Flashlight (B1), Padlock (B1), Drill (A2), Paintroller (B1) |
+| Living & Bedroom | ✅ LIVE | A2 | Sofa (A1), Bed (A1), Lamp (A2), Chair (A1), Pillow (B1), Clock (A1), Rug (B2), Bookshelf (A2), Candle (B1) |
+| Bathroom & Self-Care | ✅ LIVE | A2 | Toothbrush (A2), Soap (A2), Towel (A1), Comb (A2), Mirror (A2), Bathtub (B1), Shampoo (A2), Sponge (B1), Hairdryer (B1) |
+| **Tools & DIY** *(Bonus)* | ✅ LIVE | B1 | Hammer (B1), Wrench (C1), Screwdriver (B1), Saw (A1), Ladder (B1), Flashlight (B1), Padlock (B1), Drill (A2), Paintroller (B1) |
 
 ## 💻 School & Tech (27 words)
 

@@ -1,30 +1,10 @@
 import { ANIMALS_PACKS } from '@/data/categories/animals';
 import { CLOTHES_PACKS } from '@/data/categories/clothes';
 import { FOOD_PACKS } from '@/data/categories/food';
+import { HOME_PACKS } from '@/data/categories/home';
 import type { VocabCategory, VocabPack } from '@/types/vocab';
 
 const UPCOMING_PACKS: VocabPack[] = [
-  {
-    id: 'home-objects',
-    categoryId: 'home',
-    title: 'Living & Bedroom',
-    subtitle: 'Sofa, lamp, pillow, clock, rug & candle',
-    level: 'A1',
-    accentColor: '#14B8A6',
-    availableNow: false,
-    words: [],
-  },
-  {
-    id: 'tools-and-diy',
-    categoryId: 'home',
-    title: 'Tools & DIY',
-    subtitle: 'Hammer, wrench, saw, drill, padlock & level',
-    level: 'B1',
-    accentColor: '#F59E0B',
-    availableNow: false,
-    isBonusAdvanced: true,
-    words: [],
-  },
   {
     id: 'vehicles-and-travel',
     categoryId: 'travel',
@@ -61,6 +41,7 @@ export const VOCAB_PACKS: VocabPack[] = [
   ...FOOD_PACKS,
   ...ANIMALS_PACKS,
   ...CLOTHES_PACKS,
+  ...HOME_PACKS,
   ...UPCOMING_PACKS,
 ];
 
@@ -76,7 +57,7 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
   {
     id: 'animals',
     title: 'Animals & Nature',
-    description: '36 stickers • 4 packs + Exotic Wildlife Bonus + Mega Pile',
+    description: '45 stickers • 5 packs + Exotic Wildlife Bonus + Mega Pile',
     emoji: '🦊',
     accentColor: '#22C55E',
     packIds: ANIMALS_PACKS.map((p) => p.id),
@@ -92,10 +73,10 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
   {
     id: 'home',
     title: 'Home & Objects',
-    description: 'Rooms, self-care, school desk & Tools DIY Bonus',
+    description: '27 stickers • 2 packs + Tools & DIY Bonus + Mega Pile',
     emoji: '🛋️',
     accentColor: '#14B8A6',
-    packIds: ['home-objects', 'tools-and-diy'],
+    packIds: HOME_PACKS.map((p) => p.id),
   },
   {
     id: 'travel',

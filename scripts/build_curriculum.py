@@ -33,11 +33,15 @@ LIVE_PACKS = {
     "exotic-fruit",
     "pets-and-farm",
     "wild-and-forest",
+    "safari-and-zoo",
     "ocean-and-bugs",
     "exotic-wildlife",
     "everyday-wear",
     "weather-and-accessories",
     "parts-of-clothing",
+    "living-and-bedroom",
+    "bathroom-and-care",
+    "tools-and-diy",
 }
 
 # Curated, 100% visually distinct, silhouette-safe ESL categories.
