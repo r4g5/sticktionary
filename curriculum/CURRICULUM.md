@@ -2,7 +2,7 @@
 
 Data-enriched visual vocabulary syllabus grounded in **NGSL**, **CEFR-J v1.5**, **Octanove C1-C2**, and **OANC Spoken Frequency**.
 
-**Totals:** 10 Categories • 34 Packs (3×3 sheets) • **306 visual words** (162 live, 144 queued • 71 in NGSL)
+**Totals:** 10 Categories • 34 Packs (3×3 sheets) • **306 visual words** (171 live, 135 queued • 71 in NGSL)
 
 ## 🍎 Food & Drink (63 words)
 
@@ -47,7 +47,7 @@ Data-enriched visual vocabulary syllabus grounded in **NGSL**, **CEFR-J v1.5**, 
 
 | Pack | Status | Level | Words (CEFR) |
 | :--- | :--- | :--- | :--- |
-| Desk & Classroom | ⏳ Queued | A2 | Pencil (A1), Notebook (A1), Scissors (A2), Ruler (A1), Eraser (B1), Globe (A2), Calculator (B1), Stapler (B1), Crayon (B1) |
+| Desk & Classroom | ✅ LIVE | A2 | Pencil (A1), Notebook (A1), Scissors (A2), Ruler (A1), Eraser (B1), Globe (A2), Calculator (B1), Stapler (B1), Crayon (B1) |
 | Gadgets & Tech | ⏳ Queued | B1 | Laptop (B2), Smartphone (B1), Headphones (B1), Camera (A1), Keyboard (B1), Mouse (A1), Battery (A2), Charger (B1), Printer (A2) |
 | **Science Lab** *(Bonus)* | ⏳ Queued | B2 | Microscope (B2), Telescope (B2), Magnet (B1), Beaker (B1), Thermometer (B2), Compass (B1), Prism (B1), Fossil (C1), DNA (B2) |
 

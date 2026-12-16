@@ -2,6 +2,7 @@ import { ANIMALS_PACKS } from '@/data/categories/animals';
 import { CLOTHES_PACKS } from '@/data/categories/clothes';
 import { FOOD_PACKS } from '@/data/categories/food';
 import { HOME_PACKS } from '@/data/categories/home';
+import { SCHOOL_PACKS } from '@/data/categories/school';
 import { TRAVEL_PACKS } from '@/data/categories/travel';
 import type { VocabCategory, VocabPack } from '@/types/vocab';
 
@@ -33,6 +34,7 @@ export const VOCAB_PACKS: VocabPack[] = [
   ...ANIMALS_PACKS,
   ...CLOTHES_PACKS,
   ...HOME_PACKS,
+  ...SCHOOL_PACKS,
   ...TRAVEL_PACKS,
   ...UPCOMING_PACKS,
 ];
@@ -69,6 +71,14 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
     emoji: '🛋️',
     accentColor: '#14B8A6',
     packIds: HOME_PACKS.map((p) => p.id),
+  },
+  {
+    id: 'school-office',
+    title: 'School & Tech',
+    description: '9 stickers live • Desk & Classroom (2 more queued)',
+    emoji: '💻',
+    accentColor: '#3B82F6',
+    packIds: SCHOOL_PACKS.map((p) => p.id),
   },
   {
     id: 'travel',

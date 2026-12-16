@@ -42,6 +42,7 @@ LIVE_PACKS = {
     "living-and-bedroom",
     "bathroom-and-care",
     "tools-and-diy",
+    "desk-and-school",
     "airport-and-adventure",
 }
 

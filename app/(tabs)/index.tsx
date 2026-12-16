@@ -42,6 +42,7 @@ export default function HomeScreen() {
     animals: true,
     clothes: true,
     home: true,
+    'school-office': true,
     travel: true,
   });
 

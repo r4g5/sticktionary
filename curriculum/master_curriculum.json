@@ -3,8 +3,8 @@
     "categories": 10,
     "packs": 34,
     "totalWords": 306,
-    "liveWords": 162,
-    "queuedWords": 144,
+    "liveWords": 171,
+    "queuedWords": 135,
     "ngslMatchedWords": 71
   },
   "categories": [
@@ -1785,7 +1785,7 @@
           "title": "Desk & Classroom",
           "level": "A2",
           "isBonusAdvanced": false,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {
