@@ -1,29 +1,9 @@
 import { ANIMALS_PACKS } from '@/data/categories/animals';
+import { CLOTHES_PACKS } from '@/data/categories/clothes';
 import { FOOD_PACKS } from '@/data/categories/food';
 import type { VocabCategory, VocabPack } from '@/types/vocab';
 
 const UPCOMING_PACKS: VocabPack[] = [
-  {
-    id: 'everyday-wear',
-    categoryId: 'clothes',
-    title: 'Everyday Wear',
-    subtitle: 'T-shirt, jeans, hoodie, sneakers & jacket',
-    level: 'A1',
-    accentColor: '#6366F1',
-    availableNow: false,
-    words: [],
-  },
-  {
-    id: 'parts-of-clothing',
-    categoryId: 'clothes',
-    title: 'Parts of Clothing',
-    subtitle: 'Zipper, button, collar, pocket, lace & cuff',
-    level: 'B1',
-    accentColor: '#EC4899',
-    availableNow: false,
-    isBonusAdvanced: true,
-    words: [],
-  },
   {
     id: 'home-objects',
     categoryId: 'home',
@@ -80,6 +60,7 @@ const UPCOMING_PACKS: VocabPack[] = [
 export const VOCAB_PACKS: VocabPack[] = [
   ...FOOD_PACKS,
   ...ANIMALS_PACKS,
+  ...CLOTHES_PACKS,
   ...UPCOMING_PACKS,
 ];
 
@@ -87,7 +68,7 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
   {
     id: 'food',
     title: 'Food & Drink',
-    description: '45 stickers • 4 packs + Exotic Fruit Bonus + Mega Pile',
+    description: '54 stickers • 5 packs + Exotic Fruit Bonus + Mega Pile',
     emoji: '🍎',
     accentColor: '#FF6B4A',
     packIds: FOOD_PACKS.map((p) => p.id),
@@ -95,7 +76,7 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
   {
     id: 'animals',
     title: 'Animals & Nature',
-    description: '27 stickers live • 3 packs + Mega Pile (2 more queued)',
+    description: '36 stickers • 4 packs + Exotic Wildlife Bonus + Mega Pile',
     emoji: '🦊',
     accentColor: '#22C55E',
     packIds: ANIMALS_PACKS.map((p) => p.id),
@@ -103,10 +84,10 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
   {
     id: 'clothes',
     title: 'Clothes & Style',
-    description: 'Everyday outfits, accessories & Parts of Clothing Bonus',
+    description: '27 stickers • 2 packs + Parts of Clothing Bonus + Mega Pile',
     emoji: '👟',
     accentColor: '#6366F1',
-    packIds: ['everyday-wear', 'parts-of-clothing'],
+    packIds: CLOTHES_PACKS.map((p) => p.id),
   },
   {
     id: 'home',

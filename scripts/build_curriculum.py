@@ -26,6 +26,7 @@ CEFR_ORDER = {"A1": 1, "A2": 2, "B1": 3, "B2": 4, "C1": 5, "C2": 6}
 # Already live in assets/stickers/indie-vinyl/
 LIVE_PACKS = {
     "fruit-and-veg",
+    "fruit-and-veg-2",
     "cafe-and-bakery",
     "meals-and-street-food",
     "kitchen-gear",
@@ -33,6 +34,10 @@ LIVE_PACKS = {
     "pets-and-farm",
     "wild-and-forest",
     "ocean-and-bugs",
+    "exotic-wildlife",
+    "everyday-wear",
+    "weather-and-accessories",
+    "parts-of-clothing",
 }
 
 # Curated, 100% visually distinct, silhouette-safe ESL categories.

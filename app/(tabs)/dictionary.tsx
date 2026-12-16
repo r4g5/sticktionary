@@ -182,7 +182,7 @@ export default function SticktionaryScreen() {
               <TextInput
                 value={query}
                 onChangeText={setQuery}
-                placeholder="Search 72 stickers or packs..."
+                placeholder={`Search ${allWords.length} stickers or packs...`}
                 placeholderTextColor={COLORS.inkMuted}
                 style={{ flex: 1, fontSize: 15, color: COLORS.ink }}
               />

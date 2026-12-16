@@ -2,14 +2,14 @@
 
 Data-enriched visual vocabulary syllabus grounded in **NGSL**, **CEFR-J v1.5**, **Octanove C1-C2**, and **OANC Spoken Frequency**.
 
-**Totals:** 10 Categories • 34 Packs (3×3 sheets) • **306 visual words** (72 live, 234 queued • 71 in NGSL)
+**Totals:** 10 Categories • 34 Packs (3×3 sheets) • **306 visual words** (117 live, 189 queued • 71 in NGSL)
 
 ## 🍎 Food & Drink (63 words)
 
 | Pack | Status | Level | Words (CEFR) |
 | :--- | :--- | :--- | :--- |
 | Fruit & Veg (Part 1) | ✅ LIVE | B1 | Apple (A1), Banana (A1), Carrot (A2), Broccoli (B1), Strawberry (B1), Avocado (B1), Grapes (B1), Corn (A1), Watermelon (B1) |
-| Fruit & Veg (Part 2) | ⏳ Queued | A2 | Orange (A1), Lemon (A2), Tomato (A1), Potato (A1), Onion (A2), Pepper (A2), Cucumber (B1), Mushroom (A2), Pear (A2) |
+| Fruit & Veg (Part 2) | ✅ LIVE | A2 | Orange (A1), Lemon (A2), Tomato (A1), Potato (A1), Onion (A2), Pepper (A2), Cucumber (B1), Mushroom (A2), Pear (A2) |
 | Fruit & Veg (Part 3) | ⏳ Queued | B1 | Cherry (B2), Peach (B2), Pumpkin (B2), Eggplant (B1), Garlic (A2), Lettuce (B1), Radish (B1), Pea (A2), Celery (B1) |
 | Café & Bakery | ✅ LIVE | A1 | Coffee (A1), Tea (A1), Croissant (B1), Donut (B1), Cupcake (B1), Milk (A1), Juice (A1), Bread (A1), Cheese (A1) |
 | Meals & Street Food | ✅ LIVE | A1 | Pizza (A1), Burger (A1), Sushi (B1), Taco (B1), Noodles (B1), Salad (A1), Sandwich (A1), Soup (A1), Fries (B1) |
@@ -25,15 +25,15 @@ Data-enriched visual vocabulary syllabus grounded in **NGSL**, **CEFR-J v1.5**, 
 | Safari & Zoo | ⏳ Queued | B1 | Lion (A1), Elephant (A2), Giraffe (B1), Zebra (B2), Monkey (A1), Tiger (A1), Penguin (B2), Kangaroo (B2), Panda (B1) |
 | Ocean & Bugs | ✅ LIVE | B1 | Whale (B1), Octopus (B1), Shark (B1), Turtle (B1), Crab (B2), Butterfly (A1), Bee (A1), Ladybug (B1), Snail (C1) |
 | Weather & Sky | ⏳ Queued | B1 | Sun (A1), Rainbow (B2), Cloud (A1), Lightning (B1), Snowflake (B1), Tornado (B1), Moon (A1), Volcano (B1), Comet (B1) |
-| **Exotic Wildlife** *(Bonus)* | ⏳ Queued | B1 | Flamingo (B1), Chameleon (B1), Toucan (B1), Platypus (B1), Sloth (B1), Peacock (C1), Jellyfish (B1), Seahorse (B1), Axolotl (B1) |
+| **Exotic Wildlife** *(Bonus)* | ✅ LIVE | B1 | Flamingo (B1), Chameleon (B1), Toucan (B1), Platypus (B1), Sloth (B1), Peacock (C1), Jellyfish (B1), Seahorse (B1), Axolotl (B1) |
 
 ## 👟 Clothes & Style (27 words)
 
 | Pack | Status | Level | Words (CEFR) |
 | :--- | :--- | :--- | :--- |
-| Everyday Wear | ⏳ Queued | A1 | Shirt (A1), Jeans (A1), Dress (A1), Jacket (A1), Sweater (A2), Shorts (A2), Skirt (A1), Socks (B1), Sneakers (B1) |
-| Accessories & Cold Gear | ⏳ Queued | A2 | Hat (A1), Scarf (A2), Gloves (B1), Boots (B1), Sunglasses (A2), Watch (A1), Umbrella (A1), Belt (A2), Backpack (B1) |
-| **Parts of Clothing** *(Bonus)* | ⏳ Queued | B1 | Zipper (B1), Button (A1), Collar (B1), Pocket (A1), Sleeve (B1), Shoelace (B1), Buckle (B1), Hood (B2), Heel (B1) |
+| Everyday Wear | ✅ LIVE | A1 | Shirt (A1), Jeans (A1), Dress (A1), Jacket (A1), Sweater (A2), Shorts (A2), Skirt (A1), Socks (B1), Sneakers (B1) |
+| Accessories & Cold Gear | ✅ LIVE | A2 | Hat (A1), Scarf (A2), Gloves (B1), Boots (B1), Sunglasses (A2), Watch (A1), Umbrella (A1), Belt (A2), Backpack (B1) |
+| **Parts of Clothing** *(Bonus)* | ✅ LIVE | B1 | Zipper (B1), Button (A1), Collar (B1), Pocket (A1), Sleeve (B1), Shoelace (B1), Buckle (B1), Hood (B2), Heel (B1) |
 
 ## 🛋️ Home & Everyday Objects (27 words)
 

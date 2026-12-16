@@ -1,5 +1,6 @@
 import { buildWord, type ManifestMap } from '@/data/build-word';
 import type { VocabPack, VocabWord } from '@/types/vocab';
+import exoticWildlifeManifestRaw from '../../../assets/stickers/indie-vinyl/exotic-wildlife/manifest.json';
 import oceanBugsManifestRaw from '../../../assets/stickers/indie-vinyl/ocean-and-bugs/manifest.json';
 import petsFarmManifestRaw from '../../../assets/stickers/indie-vinyl/pets-and-farm/manifest.json';
 import wildForestManifestRaw from '../../../assets/stickers/indie-vinyl/wild-and-forest/manifest.json';
@@ -7,6 +8,7 @@ import wildForestManifestRaw from '../../../assets/stickers/indie-vinyl/wild-and
 const petsFarmManifest = petsFarmManifestRaw as ManifestMap;
 const wildForestManifest = wildForestManifestRaw as ManifestMap;
 const oceanBugsManifest = oceanBugsManifestRaw as ManifestMap;
+const exoticWildlifeManifest = exoticWildlifeManifestRaw as ManifestMap;
 
 const PETS_FARM_WORDS: VocabWord[] = [
   buildWord(petsFarmManifest, 'dog', 'Dog', '/dɒɡ/', 'The friendly golden dog wagged its tail.', require('../../../assets/stickers/indie-vinyl/pets-and-farm/dog.png')),
@@ -44,6 +46,18 @@ const OCEAN_BUGS_WORDS: VocabWord[] = [
   buildWord(oceanBugsManifest, 'snail', 'Snail', '/sneɪl/', 'The garden snail carried its spiral shell slowly.', require('../../../assets/stickers/indie-vinyl/ocean-and-bugs/snail.png')),
 ];
 
+const EXOTIC_WILDLIFE_WORDS: VocabWord[] = [
+  buildWord(exoticWildlifeManifest, 'flamingo', 'Flamingo', '/fləˈmɪŋ.ɡəʊ/', 'A tall pink flamingo balanced gracefully on one leg.', require('../../../assets/stickers/indie-vinyl/exotic-wildlife/flamingo.png')),
+  buildWord(exoticWildlifeManifest, 'chameleon', 'Chameleon', '/kəˈmiː.li.ən/', 'The chameleon blended into the green branch.', require('../../../assets/stickers/indie-vinyl/exotic-wildlife/chameleon.png')),
+  buildWord(exoticWildlifeManifest, 'toucan', 'Toucan', '/ˈtuː.kæn/', 'A tropical toucan perched with its bright orange beak.', require('../../../assets/stickers/indie-vinyl/exotic-wildlife/toucan.png')),
+  buildWord(exoticWildlifeManifest, 'platypus', 'Platypus', '/ˈplæt.ɪ.pəs/', 'The platypus is a unique mammal with a duck-like bill.', require('../../../assets/stickers/indie-vinyl/exotic-wildlife/platypus.png')),
+  buildWord(exoticWildlifeManifest, 'sloth', 'Sloth', '/sləʊθ/', 'A sleepy sloth hung peacefully from the tree limb.', require('../../../assets/stickers/indie-vinyl/exotic-wildlife/sloth.png')),
+  buildWord(exoticWildlifeManifest, 'peacock', 'Peacock', '/ˈpiː.kɒk/', 'The peacock spread its dazzling blue and green tail.', require('../../../assets/stickers/indie-vinyl/exotic-wildlife/peacock.png')),
+  buildWord(exoticWildlifeManifest, 'jellyfish', 'Jellyfish', '/ˈdʒel.i.fɪʃ/', 'A glowing jellyfish drifted gently through the sea.', require('../../../assets/stickers/indie-vinyl/exotic-wildlife/jellyfish.png')),
+  buildWord(exoticWildlifeManifest, 'seahorse', 'Seahorse', '/ˈsiː.hɔːs/', 'A golden seahorse curled its tail around the seagrass.', require('../../../assets/stickers/indie-vinyl/exotic-wildlife/seahorse.png')),
+  buildWord(exoticWildlifeManifest, 'axolotl', 'Axolotl', '/ˌæk.səˈlɒt.əl/', 'The pink axolotl has feathery gills on its head.', require('../../../assets/stickers/indie-vinyl/exotic-wildlife/axolotl.png')),
+];
+
 export const ANIMALS_PACKS: VocabPack[] = [
   {
     id: 'pets-and-farm',
@@ -76,15 +90,31 @@ export const ANIMALS_PACKS: VocabPack[] = [
     words: OCEAN_BUGS_WORDS,
   },
   {
+    id: 'exotic-wildlife',
+    categoryId: 'animals',
+    title: 'Exotic Wildlife',
+    subtitle: '9 rare & tropical creatures',
+    level: 'B1',
+    accentColor: '#EC4899',
+    availableNow: true,
+    isBonusAdvanced: true,
+    words: EXOTIC_WILDLIFE_WORDS,
+  },
+  {
     id: 'animals-mega-pile',
     categoryId: 'animals',
     title: 'Animals Mega Pile',
-    subtitle: 'Boss Challenge • All 27 animal stickers at once!',
-    level: 'A2',
+    subtitle: 'Boss Challenge • All 36 animal stickers at once!',
+    level: 'B1',
     accentColor: '#9333EA',
     availableNow: true,
     isMegaPile: true,
-    words: [...PETS_FARM_WORDS, ...WILD_FOREST_WORDS, ...OCEAN_BUGS_WORDS],
+    words: [
+      ...PETS_FARM_WORDS,
+      ...WILD_FOREST_WORDS,
+      ...OCEAN_BUGS_WORDS,
+      ...EXOTIC_WILDLIFE_WORDS,
+    ],
   },
   {
     id: 'weather-and-sky',
@@ -94,17 +124,6 @@ export const ANIMALS_PACKS: VocabPack[] = [
     level: 'A2',
     accentColor: '#38BDF8',
     availableNow: false,
-    words: [],
-  },
-  {
-    id: 'exotic-wildlife',
-    categoryId: 'animals',
-    title: 'Exotic Wildlife',
-    subtitle: 'Flamingo, chameleon, platypus, axolotl & more',
-    level: 'B1',
-    accentColor: '#EC4899',
-    availableNow: false,
-    isBonusAdvanced: true,
     words: [],
   },
 ];

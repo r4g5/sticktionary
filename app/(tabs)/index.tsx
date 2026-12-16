@@ -37,6 +37,7 @@ export default function HomeScreen() {
   const [expanded, setExpanded] = useState<Record<string, boolean>>({
     food: true,
     animals: true,
+    clothes: true,
   });
 
   const jumpBackPack = useMemo(() => {

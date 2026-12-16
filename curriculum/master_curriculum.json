@@ -3,8 +3,8 @@
     "categories": 10,
     "packs": 34,
     "totalWords": 306,
-    "liveWords": 72,
-    "queuedWords": 234,
+    "liveWords": 117,
+    "queuedWords": 189,
     "ngslMatchedWords": 71
   },
   "categories": [
@@ -111,7 +111,7 @@
           "title": "Fruit & Veg (Part 2)",
           "level": "A2",
           "isBonusAdvanced": false,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {
@@ -1121,7 +1121,7 @@
           "title": "Exotic Wildlife",
           "level": "B1",
           "isBonusAdvanced": true,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {
@@ -1221,7 +1221,7 @@
           "title": "Everyday Wear",
           "level": "A1",
           "isBonusAdvanced": false,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {
@@ -1312,7 +1312,7 @@
           "title": "Accessories & Cold Gear",
           "level": "A2",
           "isBonusAdvanced": false,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {
@@ -1403,7 +1403,7 @@
           "title": "Parts of Clothing",
           "level": "B1",
           "isBonusAdvanced": true,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {

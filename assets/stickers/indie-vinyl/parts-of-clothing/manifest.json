@@ -1,0 +1,56 @@
+{
+  "zipper": {
+    "width": 240,
+    "height": 284,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000001f00f801ff81ff87ffc3ffe7ffc3ffe7ffe7ffe7ffe7ffe3ffe7ffc3ffffffc1ffffff81ffffff81ffffff80ffffff00ffffff00ffffff00ffffff00ffffff007ffffe007ffffe007ffffe007ffffe007ffffe007ffffe007ffffe007ffffe007ffffe007ffffe007ffffe007ffffe007ffffe007ffffe000000000"
+  },
+  "button": {
+    "width": 244,
+    "height": 245,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000001ff800007ffe0001ffff8003ffffc007ffffe00ffffff01ffffff81ffffff83ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc1ffffff81ffffff80ffffff007ffffe003ffffc001ffff80007ffe00001ff80000000000"
+  },
+  "collar": {
+    "width": 285,
+    "height": 242,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000007ffe0001ffff8001ffff8003ffffc003ffffc007ffffe007ffffe00ffffff01ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc3ffffffc1ffffffc1ffffff81ffffff80ffffff007ffffe007ffffe003ffffc001ffff8000ffff00003ffc00000ff00000000000"
+  },
+  "pocket": {
+    "width": 260,
+    "height": 257,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000007ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffff81ffffff81ffffff81ffffff81ffffff80ffffff003ffffc000ffff00001ff8000007e00000000000"
+  },
+  "sleeve": {
+    "width": 268,
+    "height": 280,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000000f0000001fe000003ff000003ff800007ffe0000ffff0001ffff0003ffff8007ffffc00fffffc00fffffe01fffffe01fffffe03fffffe07fffffe0ffffffc1ffffffc1ffffff83fffffe07fffff807fffff007ffffc007ffff8003ffff0001fffc0000fff800007ff800003ff000001fe0000007c000000000000"
+  },
+  "shoelace": {
+    "width": 285,
+    "height": 225,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000f0001f01fc003f83fe007fc3ff00ffc7ff81ffe7ffc3ffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc1ffffff80ffffff003ffffc000fe7f8001fc3f8001f81fc003f81fc003f00fc007f00fe007e007e007e007e007c003e00fc003f00f8001f00f0000f00f0000f00f0000700e00007000000000"
+  },
+  "buckle": {
+    "width": 273,
+    "height": 179,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000fff80001fffc0003fffdf003fffff803ffffffe3ffffffe7ffffffe7ffffffe7e07fffe7e07fffe7e07fffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7e07fffe7e07fffe7e07fffe7ffffffe7ffffffe3ffffffe3ffffffc3fffff801fffdf001fffc00007ff000000000000"
+  },
+  "hood": {
+    "width": 260,
+    "height": 300,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000ff000003ffc00007ffe0000ffff8003ffffc003ffffc007ffffe007ffffe00ffffff00ffffff01ffffff81ffffff81ffffff81ffffff81ffffff80ffffff00ffffff03ffffffc7ffffffe7ffffffe7ffffffe3ffffffc1ffffff80ffffff007ffffe001ffff80003ffc00003ffc00003c3c00001c380000000000"
+  },
+  "heel": {
+    "width": 285,
+    "height": 259,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000000f0000001f0000003f8000007fc00000ffc00001ffc00001ffe00003ffe00007ffe0000fffe0000fffe0001fffe0001fffe0003fffc0007fffc0007fffc000ffffc001ffff800fffff801fffff807fffff81ffffef83ffffcf87ffffcf87ffffcf87ffff8f87ffff8f87ffff0703ffff00007ffc00000000000"
+  }
+}
