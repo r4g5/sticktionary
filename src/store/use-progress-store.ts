@@ -54,6 +54,7 @@ interface ProgressState {
   // Sticker Book canvas placements
   stickerBookItems: StickerBookItem[];
   lastPlayedPackId: string | null;
+  hasCompletedOnboarding: boolean;
 
   // FSRS spaced repetition state per wordId
   srsCards: Record<string, CardSRSState>;
@@ -61,6 +62,7 @@ interface ProgressState {
   setActiveStyle: (style: ArtStyleId) => void;
   setActiveBoard: (board: BoardThemeId) => void;
   setLastPlayedPack: (packId: string) => void;
+  setOnboardingCompleted: (done: boolean) => void;
   toggleSound: () => void;
   setSfxLevel: (level: FeedbackLevel) => void;
   setHapticsLevel: (level: FeedbackLevel) => void;
@@ -108,11 +110,13 @@ export const useProgressStore = create<ProgressState>()(
       bestDailyScore: 0,
       stickerBookItems: [],
       lastPlayedPackId: null,
+      hasCompletedOnboarding: false,
       srsCards: {},
 
       setActiveStyle: (style) => set({ activeStyle: style }),
       setActiveBoard: (board) => set({ activeBoard: board }),
       setLastPlayedPack: (packId) => set({ lastPlayedPackId: packId }),
+      setOnboardingCompleted: (hasCompletedOnboarding) => set({ hasCompletedOnboarding }),
       toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
       setSfxLevel: (sfxLevel) => set({ sfxLevel }),
       setHapticsLevel: (hapticsLevel) => set({ hapticsLevel }),

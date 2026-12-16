@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { OnboardingModal } from '@/components/onboarding-modal';
 import { getAllLiveWords, getPackById, getPacksForCategory, VOCAB_CATEGORIES } from '@/data/packs';
 import { ART_STYLES } from '@/data/styles';
 import { hapticTap } from '@/services/speech';
@@ -25,6 +26,8 @@ export default function HomeScreen() {
   const srsCards = useProgressStore((s) => s.srsCards);
   const lastPlayedPackId = useProgressStore((s) => s.lastPlayedPackId);
   const setLastPlayedPack = useProgressStore((s) => s.setLastPlayedPack);
+  const hasCompletedOnboarding = useProgressStore((s) => s.hasCompletedOnboarding);
+  const setOnboardingCompleted = useProgressStore((s) => s.setOnboardingCompleted);
   const totalStars = useProgressStore((s) => s.getTotalStars());
 
   const allLiveWordIds = useMemo(() => getAllLiveWords().map((w) => w.id), []);
@@ -704,6 +707,11 @@ export default function HomeScreen() {
           })}
         </View>
       </ScrollView>
+
+      <OnboardingModal
+        visible={!hasCompletedOnboarding}
+        onComplete={() => setOnboardingCompleted(true)}
+      />
     </SafeAreaView>
   );
 }

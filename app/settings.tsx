@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import * as Haptics from 'expo-haptics';
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
   Alert,
@@ -54,6 +54,7 @@ const FAQS = [
 ] as const;
 
 export default function SettingsScreen() {
+  const router = useRouter();
   const sfxLevel = useProgressStore((s) => s.sfxLevel);
   const setSfxLevel = useProgressStore((s) => s.setSfxLevel);
   const hapticsLevel = useProgressStore((s) => s.hapticsLevel);
@@ -66,6 +67,7 @@ export default function SettingsScreen() {
   const setNotificationsHour = useProgressStore((s) => s.setNotificationsHour);
   const dailyStickerGoal = useProgressStore((s) => s.dailyStickerGoal);
   const setDailyStickerGoal = useProgressStore((s) => s.setDailyStickerGoal);
+  const setOnboardingCompleted = useProgressStore((s) => s.setOnboardingCompleted);
   const resetAllProgress = useProgressStore((s) => s.resetAllProgress);
 
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -321,7 +323,7 @@ export default function SettingsScreen() {
           })}
         </View>
 
-        {/* Legal & Danger Zone */}
+        {/* More from Lingevo + Legal & Danger Zone */}
         <View
           style={{
             backgroundColor: COLORS.card,
@@ -333,6 +335,40 @@ export default function SettingsScreen() {
             gap: 14,
           }}
         >
+          <Pressable
+            onPress={() => {
+              hapticTap();
+              router.push('/more-from-lingevo');
+            }}
+            style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <Ionicons name="apps-outline" size={19} color={COLORS.coral} />
+              <Text style={{ fontSize: 15, fontWeight: '800', color: COLORS.ink }}>
+                More from Lingevo
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={COLORS.inkMuted} />
+          </Pressable>
+
+          <View style={{ height: 1, backgroundColor: COLORS.paper }} />
+
+          <Pressable
+            onPress={() => {
+              hapticTap();
+              setOnboardingCompleted(false);
+              router.back();
+            }}
+            style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
+          >
+            <Text style={{ fontSize: 14, fontWeight: '700', color: COLORS.ink }}>
+              Replay Quick Intro
+            </Text>
+            <Ionicons name="play-circle-outline" size={18} color={COLORS.inkMuted} />
+          </Pressable>
+
+          <View style={{ height: 1, backgroundColor: COLORS.paper }} />
+
           <Pressable
             onPress={() => Linking.openURL('https://lingevo.com/')}
             style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}

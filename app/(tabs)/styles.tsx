@@ -5,6 +5,7 @@ import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BOARD_THEMES } from '@/data/boards';
 import { ART_STYLES } from '@/data/styles';
+import { playStick } from '@/services/sounds';
 import { hapticTap } from '@/services/speech';
 import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
@@ -66,19 +67,34 @@ export default function StylesScreen() {
           </View>
         </View>
 
-        {/* Board Surface Picker (All 4 Live!) */}
+        {/* Board Surface Picker (Star-Unlock Progression!) */}
         <View style={{ gap: 12 }}>
-          <Text style={{ fontSize: 13, fontWeight: '800', color: COLORS.inkMuted, letterSpacing: 0.8 }}>
-            PLAY SURFACE (LIVE NOW)
-          </Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 13, fontWeight: '800', color: COLORS.inkMuted, letterSpacing: 0.8 }}>
+              PLAY SURFACES
+            </Text>
+            <Text style={{ fontSize: 12, color: COLORS.inkMuted }}>
+              Unlock with stars
+            </Text>
+          </View>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
             {BOARD_THEMES.map((board) => {
+              const unlocked = totalStars >= board.unlockStars;
               const selected = activeBoard === board.id;
               return (
                 <Pressable
                   key={board.id}
                   onPress={() => {
                     hapticTap();
+                    if (!unlocked) {
+                      const remaining = board.unlockStars - totalStars;
+                      Alert.alert(
+                        `${board.name} Locked`,
+                        `Earn ${remaining} more star${remaining === 1 ? '' : 's'} (${totalStars}/${board.unlockStars}★) in any Sticker Pile, Quick Pick, or Spelling round to unlock this play surface!`,
+                      );
+                      return;
+                    }
+                    playStick();
                     setActiveBoard(board.id);
                   }}
                   style={({ pressed }) => ({
@@ -90,7 +106,7 @@ export default function StylesScreen() {
                     borderColor: selected ? COLORS.coral : COLORS.cardBorder,
                     padding: 12,
                     gap: 10,
-                    opacity: pressed ? 0.85 : 1,
+                    opacity: !unlocked ? 0.65 : pressed ? 0.85 : 1,
                   })}
                 >
                   <View
@@ -105,13 +121,30 @@ export default function StylesScreen() {
                       justifyContent: 'center',
                     }}
                   >
-                    {selected && (
+                    {!unlocked ? (
+                      <View
+                        style={{
+                          flexDirection: 'row',
+                          alignItems: 'center',
+                          gap: 4,
+                          backgroundColor: 'rgba(30, 36, 48, 0.78)',
+                          paddingHorizontal: 10,
+                          paddingVertical: 4,
+                          borderRadius: 999,
+                        }}
+                      >
+                        <Ionicons name="lock-closed" size={12} color="#FBBF24" />
+                        <Text style={{ fontSize: 11, fontWeight: '800', color: '#FFFFFF' }}>
+                          {board.unlockStars}★
+                        </Text>
+                      </View>
+                    ) : selected ? (
                       <Ionicons
                         name="checkmark-circle"
                         size={24}
                         color={board.isDark ? '#FFFFFF' : COLORS.coral}
                       />
-                    )}
+                    ) : null}
                   </View>
                   <View style={{ gap: 2 }}>
                     <Text style={{ fontSize: 14, fontWeight: '800', color: COLORS.ink }}>

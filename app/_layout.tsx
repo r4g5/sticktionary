@@ -70,6 +70,13 @@ export default function RootLayout() {
               headerBackTitle: 'Back',
             }}
           />
+          <Stack.Screen
+            name="more-from-lingevo"
+            options={{
+              title: '',
+              headerBackTitle: 'Settings',
+            }}
+          />
         </Stack>
       </SafeAreaProvider>
     </GestureHandlerRootView>

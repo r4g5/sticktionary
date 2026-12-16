@@ -8,6 +8,7 @@ export interface BoardThemeMeta {
   border: string;
   dotColor: string;
   isDark: boolean;
+  unlockStars: number;
 }
 
 export const BOARD_THEMES: BoardThemeMeta[] = [
@@ -19,6 +20,7 @@ export const BOARD_THEMES: BoardThemeMeta[] = [
     border: '#E5DAC8',
     dotColor: '#DDD0BC',
     isDark: false,
+    unlockStars: 0,
   },
   {
     id: 'oak',
@@ -28,6 +30,7 @@ export const BOARD_THEMES: BoardThemeMeta[] = [
     border: '#C8A780',
     dotColor: '#CFAF89',
     isDark: false,
+    unlockStars: 3,
   },
   {
     id: 'cork',
@@ -37,6 +40,7 @@ export const BOARD_THEMES: BoardThemeMeta[] = [
     border: '#BF976B',
     dotColor: '#C59E72',
     isDark: false,
+    unlockStars: 6,
   },
   {
     id: 'midnight',
@@ -46,6 +50,7 @@ export const BOARD_THEMES: BoardThemeMeta[] = [
     border: '#333C4D',
     dotColor: '#2D3546',
     isDark: true,
+    unlockStars: 9,
   },
 ];
 
