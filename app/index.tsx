@@ -52,9 +52,11 @@ export default function HomeScreen() {
           borderWidth: 1.5,
           borderColor: pack.isMegaPile
             ? '#D8B4FE'
-            : pack.availableNow
-              ? COLORS.cardBorder
-              : '#EFE8DC',
+            : pack.isBonusAdvanced
+              ? '#FCD34D'
+              : pack.availableNow
+                ? COLORS.cardBorder
+                : '#EFE8DC',
           padding: 18,
           gap: 14,
           opacity: pack.availableNow ? 1 : 0.68,
@@ -108,20 +110,26 @@ export default function HomeScreen() {
           </View>
 
           <View style={{ flex: 1, gap: 4 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
               <Text style={{ fontSize: 18, fontWeight: '800', color: COLORS.ink }}>
                 {pack.title}
               </Text>
               <View
                 style={{
-                  backgroundColor: COLORS.paper,
+                  backgroundColor: pack.isBonusAdvanced ? COLORS.goldSoft : COLORS.paper,
                   paddingHorizontal: 8,
                   paddingVertical: 2,
                   borderRadius: 999,
                 }}
               >
-                <Text style={{ fontSize: 11, fontWeight: '700', color: COLORS.inkMuted }}>
-                  {pack.level}
+                <Text
+                  style={{
+                    fontSize: 11,
+                    fontWeight: '800',
+                    color: pack.isBonusAdvanced ? '#B45309' : COLORS.inkMuted,
+                  }}
+                >
+                  {pack.isBonusAdvanced ? `BONUS • ${pack.level}` : pack.level}
                 </Text>
               </View>
             </View>
@@ -223,7 +231,7 @@ export default function HomeScreen() {
             >
               <Ionicons name={pack.isMegaPile ? 'flame' : 'sparkles'} size={17} color="#FFFFFF" />
               <Text style={{ fontSize: 14, fontWeight: '800', color: '#FFFFFF' }}>
-                {pack.isMegaPile ? 'Play 36-Sticker Mega Pile' : '2. Play Pile'}
+                {pack.isMegaPile ? `Play ${pack.words.length}-Sticker Mega Pile` : '2. Play Pile'}
               </Text>
             </Pressable>
           </View>
