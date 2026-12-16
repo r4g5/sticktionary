@@ -58,6 +58,7 @@ export default function SpellStickerScreen() {
   const srsCards = useProgressStore((s) => s.srsCards);
   const reviewWordSRS = useProgressStore((s) => s.reviewWordSRS);
   const recordRoundResult = useProgressStore((s) => s.recordRoundResult);
+  const incrementDailyStickers = useProgressStore((s) => s.incrementDailyStickers);
 
   const allLiveWords = useMemo(() => getAllLiveWords() as VocabWord[], []);
   const isDueReview = packId === '__due__';
@@ -158,6 +159,7 @@ export default function SpellStickerScreen() {
         currentWord.id,
         hadWrongAttempt ? 'again' : usedClue ? 'hard' : 'good',
       );
+      incrementDailyStickers(1);
       if (nextStreak >= 3) playCombo(nextStreak);
       else playPeel();
 

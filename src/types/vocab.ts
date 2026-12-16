@@ -54,7 +54,7 @@ export interface VocabCategory {
   packIds: string[];
 }
 
-export type GameMode = 'classic' | 'blitz' | 'listen' | 'rummage';
+export type GameMode = 'classic' | 'blitz' | 'listen' | 'rummage' | 'context';
 
 export interface PlacedSticker {
   instanceId: string;

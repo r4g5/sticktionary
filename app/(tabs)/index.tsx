@@ -29,6 +29,8 @@ export default function HomeScreen() {
   const setLastPlayedPack = useProgressStore((s) => s.setLastPlayedPack);
   const hasCompletedOnboarding = useProgressStore((s) => s.hasCompletedOnboarding);
   const setOnboardingCompleted = useProgressStore((s) => s.setOnboardingCompleted);
+  const dailyStickerGoal = useProgressStore((s) => s.dailyStickerGoal);
+  const dailyStickersToday = useProgressStore((s) => s.getDailyStickersToday());
   const totalStars = useProgressStore((s) => s.getTotalStars());
 
   const allLiveWordIds = useMemo(() => getAllLiveWords().map((w) => w.id), []);
@@ -85,15 +87,24 @@ export default function HomeScreen() {
   const renderPackCard = (pack: VocabPack) => {
     const progress = packProgress[pack.id];
     const stars = progress?.stars ?? 0;
-    const preTaught = progress?.preTeachCompleted ?? false;
     const previewStickers = pack.words.slice(0, 3);
 
     return (
-      <View
+      <Pressable
         key={pack.id}
-        style={{
-          backgroundColor: COLORS.card,
-          borderRadius: 24,
+        disabled={!pack.availableNow}
+        onPress={() => {
+          if (pack.isMegaPile) {
+            openPlay(pack.id);
+          } else {
+            hapticTap();
+            setLastPlayedPack(pack.id);
+            router.push(`/pack/${pack.id}`);
+          }
+        }}
+        style={({ pressed }) => ({
+          backgroundColor: pack.isMegaPile ? '#FAF5FF' : COLORS.card,
+          borderRadius: 22,
           borderCurve: 'continuous',
           borderWidth: 1.5,
           borderColor: pack.isMegaPile
@@ -103,20 +114,19 @@ export default function HomeScreen() {
               : pack.availableNow
                 ? COLORS.cardBorder
                 : '#EFE8DC',
-          padding: 16,
-          gap: 13,
-          opacity: pack.availableNow ? 1 : 0.68,
+          padding: 14,
+          opacity: !pack.availableNow ? 0.65 : pressed ? 0.85 : 1,
           boxShadow: pack.availableNow
-            ? '0 6px 18px rgba(30, 36, 48, 0.06)'
+            ? '0 4px 14px rgba(30, 36, 48, 0.05)'
             : 'none',
-        }}
+        })}
       >
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
           <View
             style={{
-              width: 82,
-              height: 74,
-              borderRadius: 18,
+              width: 76,
+              height: 68,
+              borderRadius: 16,
               borderCurve: 'continuous',
               backgroundColor: COLORS.paper,
               alignItems: 'center',
@@ -125,12 +135,12 @@ export default function HomeScreen() {
             }}
           >
             {previewStickers.length > 0 ? (
-              <View style={{ width: 82, height: 74 }}>
+              <View style={{ width: 76, height: 68 }}>
                 {previewStickers.map((w, idx) => {
                   const offsets = [
-                    { left: 4, top: 14, rot: '-16deg' },
-                    { left: 32, top: 8, rot: '14deg' },
-                    { left: 18, top: 24, rot: '-4deg' },
+                    { left: 3, top: 12, rot: '-16deg' },
+                    { left: 28, top: 6, rot: '14deg' },
+                    { left: 16, top: 22, rot: '-4deg' },
                   ][idx];
                   return (
                     <Image
@@ -141,8 +151,8 @@ export default function HomeScreen() {
                         position: 'absolute',
                         left: offsets.left,
                         top: offsets.top,
-                        width: 44,
-                        height: 44,
+                        width: 42,
+                        height: 42,
                         transform: [{ rotate: offsets.rot }],
                       }}
                     />
@@ -150,18 +160,22 @@ export default function HomeScreen() {
                 })}
               </View>
             ) : (
-              <Ionicons name="lock-closed" size={24} color={COLORS.inkMuted} />
+              <Ionicons name="lock-closed" size={22} color={COLORS.inkMuted} />
             )}
           </View>
 
           <View style={{ flex: 1, gap: 4 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-              <Text style={{ fontSize: 17, fontWeight: '800', color: COLORS.ink }}>
+              <Text style={{ fontSize: 16, fontWeight: '800', color: COLORS.ink }}>
                 {pack.title}
               </Text>
               <View
                 style={{
-                  backgroundColor: pack.isBonusAdvanced ? COLORS.goldSoft : COLORS.paper,
+                  backgroundColor: pack.isMegaPile
+                    ? '#F3E8FF'
+                    : pack.isBonusAdvanced
+                      ? COLORS.goldSoft
+                      : COLORS.paper,
                   paddingHorizontal: 8,
                   paddingVertical: 2,
                   borderRadius: 999,
@@ -169,16 +183,24 @@ export default function HomeScreen() {
               >
                 <Text
                   style={{
-                    fontSize: 11,
+                    fontSize: 10,
                     fontWeight: '800',
-                    color: pack.isBonusAdvanced ? '#B45309' : COLORS.inkMuted,
+                    color: pack.isMegaPile
+                      ? '#7E22CE'
+                      : pack.isBonusAdvanced
+                        ? '#B45309'
+                        : COLORS.inkMuted,
                   }}
                 >
-                  {pack.isBonusAdvanced ? `BONUS • ${pack.level}` : pack.level}
+                  {pack.isMegaPile
+                    ? `MEGA • ${pack.words.length}`
+                    : pack.isBonusAdvanced
+                      ? `BONUS • ${pack.level}`
+                      : pack.level}
                 </Text>
               </View>
             </View>
-            <Text style={{ fontSize: 13, color: COLORS.inkMuted }}>
+            <Text numberOfLines={1} style={{ fontSize: 12, color: COLORS.inkMuted }}>
               {pack.subtitle}
             </Text>
 
@@ -189,7 +211,7 @@ export default function HomeScreen() {
                     <Ionicons
                       key={n}
                       name={n <= stars ? 'star' : 'star-outline'}
-                      size={15}
+                      size={14}
                       color={n <= stars ? COLORS.gold : '#D1C7B7'}
                     />
                   ))}
@@ -215,141 +237,32 @@ export default function HomeScreen() {
                 {progress?.bestTimeMs != null && (
                   <Text
                     style={{
-                      fontSize: 12,
+                      fontSize: 11,
                       fontWeight: '600',
                       color: COLORS.inkMuted,
                       fontVariant: ['tabular-nums'],
                     }}
                   >
-                    Best {formatBestTime(progress.bestTimeMs)}
+                    {formatBestTime(progress.bestTimeMs)}
                   </Text>
                 )}
               </View>
             ) : (
-              <Text style={{ fontSize: 12, fontWeight: '700', color: COLORS.inkMuted, marginTop: 2 }}>
+              <Text style={{ fontSize: 11, fontWeight: '700', color: COLORS.inkMuted, marginTop: 2 }}>
                 Coming soon
               </Text>
             )}
           </View>
+
+          {pack.availableNow && (
+            <Ionicons
+              name={pack.isMegaPile ? 'flame' : 'chevron-forward'}
+              size={20}
+              color={pack.isMegaPile ? '#9333EA' : COLORS.inkMuted}
+            />
+          )}
         </View>
-
-        {pack.availableNow && (
-          <View style={{ gap: 8 }}>
-            <View style={{ flexDirection: 'row', gap: 8 }}>
-              {!pack.isMegaPile && (
-                <Pressable
-                  onPress={() => openPreTeach(pack.id)}
-                  style={({ pressed }) => ({
-                    flex: 1,
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: 5,
-                    backgroundColor: preTaught ? COLORS.mintSoft : COLORS.coralSoft,
-                    borderRadius: 14,
-                    borderCurve: 'continuous',
-                    paddingVertical: 10,
-                    opacity: pressed ? 0.8 : 1,
-                  })}
-                >
-                  <Ionicons
-                    name={preTaught ? 'checkmark-circle' : 'book-outline'}
-                    size={16}
-                    color={preTaught ? COLORS.mint : COLORS.coralDark}
-                  />
-                  <Text
-                    style={{
-                      fontSize: 13,
-                      fontWeight: '700',
-                      color: preTaught ? COLORS.mint : COLORS.coralDark,
-                    }}
-                  >
-                    {preTaught ? 'Review' : 'Learn'}
-                  </Text>
-                </Pressable>
-              )}
-
-              <Pressable
-                onPress={() => openPlay(pack.id)}
-                style={({ pressed }) => ({
-                  flex: 1.3,
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: 6,
-                  backgroundColor: pack.isMegaPile ? '#9333EA' : COLORS.coral,
-                  borderRadius: 14,
-                  borderCurve: 'continuous',
-                  paddingVertical: 10,
-                  opacity: pressed ? 0.85 : 1,
-                  boxShadow: pack.isMegaPile
-                    ? '0 4px 12px rgba(147, 51, 234, 0.30)'
-                    : '0 4px 12px rgba(255, 107, 74, 0.28)',
-                })}
-              >
-                <Ionicons name={pack.isMegaPile ? 'flame' : 'sparkles'} size={15} color="#FFFFFF" />
-                <Text style={{ fontSize: 13, fontWeight: '800', color: '#FFFFFF' }}>
-                  {pack.isMegaPile ? `Play ${pack.words.length}-Sticker Mega Pile` : 'Play Pile'}
-                </Text>
-              </Pressable>
-            </View>
-
-            {!pack.isMegaPile && (
-              <View style={{ flexDirection: 'row', gap: 8 }}>
-                <Pressable
-                  onPress={() => {
-                    hapticTap();
-                    setLastPlayedPack(pack.id);
-                    router.push(`/pick/${pack.id}`);
-                  }}
-                  style={({ pressed }) => ({
-                    flex: 1,
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: 5,
-                    backgroundColor: COLORS.paper,
-                    borderRadius: 12,
-                    borderCurve: 'continuous',
-                    paddingVertical: 8,
-                    opacity: pressed ? 0.78 : 1,
-                  })}
-                >
-                  <Ionicons name="grid-outline" size={14} color={COLORS.ink} />
-                  <Text style={{ fontSize: 12, fontWeight: '700', color: COLORS.ink }}>
-                    Pick 3 / 6
-                  </Text>
-                </Pressable>
-
-                <Pressable
-                  onPress={() => {
-                    hapticTap();
-                    setLastPlayedPack(pack.id);
-                    router.push(`/spell/${pack.id}`);
-                  }}
-                  style={({ pressed }) => ({
-                    flex: 1,
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: 5,
-                    backgroundColor: COLORS.paper,
-                    borderRadius: 12,
-                    borderCurve: 'continuous',
-                    paddingVertical: 8,
-                    opacity: pressed ? 0.78 : 1,
-                  })}
-                >
-                  <Ionicons name="create-outline" size={14} color={COLORS.ink} />
-                  <Text style={{ fontSize: 12, fontWeight: '700', color: COLORS.ink }}>
-                    Spell It
-                  </Text>
-                </Pressable>
-              </View>
-            )}
-          </View>
-        )}
-      </View>
+      </Pressable>
     );
   };
 
@@ -425,6 +338,66 @@ export default function HomeScreen() {
             </Pressable>
           </View>
         </View>
+
+        {/* Live Daily Sticker Goal Bar */}
+        {(() => {
+          const goalPct = Math.min(100, Math.round((dailyStickersToday / Math.max(1, dailyStickerGoal)) * 100));
+          const goalMet = dailyStickersToday >= dailyStickerGoal;
+          return (
+            <View
+              style={{
+                backgroundColor: goalMet ? COLORS.mintSoft : COLORS.card,
+                borderRadius: 20,
+                borderCurve: 'continuous',
+                borderWidth: 1.5,
+                borderColor: goalMet ? '#A7F3D0' : COLORS.cardBorder,
+                paddingHorizontal: 16,
+                paddingVertical: 12,
+                gap: 8,
+              }}
+            >
+              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                  <Ionicons
+                    name={goalMet ? 'checkmark-circle' : 'flag'}
+                    size={16}
+                    color={goalMet ? COLORS.mint : COLORS.coral}
+                  />
+                  <Text style={{ fontSize: 13, fontWeight: '800', color: COLORS.ink }}>
+                    {goalMet ? 'Daily Sticker Goal Reached!' : 'Daily Sticker Goal'}
+                  </Text>
+                </View>
+                <Text
+                  style={{
+                    fontSize: 13,
+                    fontWeight: '900',
+                    color: goalMet ? COLORS.mint : COLORS.coral,
+                    fontVariant: ['tabular-nums'],
+                  }}
+                >
+                  {dailyStickersToday} / {dailyStickerGoal}
+                </Text>
+              </View>
+              <View
+                style={{
+                  height: 7,
+                  borderRadius: 999,
+                  backgroundColor: goalMet ? '#D1FAE5' : COLORS.paper,
+                  overflow: 'hidden',
+                }}
+              >
+                <View
+                  style={{
+                    width: `${goalPct}%`,
+                    height: '100%',
+                    borderRadius: 999,
+                    backgroundColor: goalMet ? COLORS.mint : COLORS.coral,
+                  }}
+                />
+              </View>
+            </View>
+          );
+        })()}
 
         {/* FSRS Smart Review Banner (appears when words are due) */}
         {dueWordIds.length > 0 && (

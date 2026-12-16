@@ -18,6 +18,7 @@ import { getPackById } from '@/data/packs';
 import { findTopHitSticker } from '@/engine/hitmask';
 import { computeRoundMedal, MEDAL_META } from '@/engine/medals';
 import { generateStickerPile } from '@/engine/pile-layout';
+import { maskWordInSentence } from '@/engine/sentence-cloze';
 import { playCombo, playMiss, playPeel, playPickup, playWin } from '@/services/sounds';
 import {
   hapticError,
@@ -39,6 +40,7 @@ const MODE_LABELS: { id: GameMode; label: string; icon: keyof typeof Ionicons.gl
   { id: 'blitz', label: 'Blitz', icon: 'timer-outline' },
   { id: 'listen', label: 'Listen', icon: 'ear-outline' },
   { id: 'rummage', label: 'Rummage', icon: 'hand-left-outline' },
+  { id: 'context', label: 'Sentence', icon: 'chatbox-ellipses-outline' },
 ];
 
 function shuffleArray<T>(items: T[]): T[] {
@@ -55,6 +57,7 @@ export default function PlayPileScreen() {
   const router = useRouter();
   const recordRoundResult = useProgressStore((s) => s.recordRoundResult);
   const reviewWordSRS = useProgressStore((s) => s.reviewWordSRS);
+  const incrementDailyStickers = useProgressStore((s) => s.incrementDailyStickers);
   const activeBoard = useProgressStore((s) => s.activeBoard);
   const boardTheme = getBoardTheme(activeBoard);
   const pack = getPackById(packId ?? '');
@@ -147,7 +150,7 @@ export default function PlayPileScreen() {
       setFeedbackBanner(null);
       startTimeRef.current = Date.now();
 
-      if (newQueue[0]) {
+      if (newQueue[0] && targetMode !== 'context') {
         speakWord(newQueue[0].word);
       }
     },
@@ -250,6 +253,7 @@ export default function PlayPileScreen() {
     if (hit.wordId === currentTarget.id) {
       // Correct hit! Peel off ALL matching copies (or just the tapped copy in Blitz)
       reviewWordSRS(currentTarget.id, missesOnWord > 0 ? 'hard' : 'good');
+      incrementDailyStickers(1);
       hapticImpact();
       setHintWordId(null);
       setMissesOnWord(0);
@@ -332,7 +336,9 @@ export default function PlayPileScreen() {
           setQueueIndex(nextIdx);
           setTimeout(() => {
             setRevealedWord(null);
-            speakWord(queue[nextIdx].word);
+            if (mode !== 'context') {
+              speakWord(queue[nextIdx].word);
+            }
           }, mode === 'listen' ? 520 : 220);
         }
       }
@@ -621,7 +627,21 @@ export default function PlayPileScreen() {
               <Ionicons name="volume-high" size={20} color={COLORS.coral} />
             </View>
 
-            {mode === 'listen' ? (
+            {mode === 'context' ? (
+              <Text
+                style={{
+                  flex: 1,
+                  fontSize: 16,
+                  fontWeight: '800',
+                  color: COLORS.ink,
+                  lineHeight: 22,
+                }}
+              >
+                {currentTarget
+                  ? maskWordInSentence(currentTarget.example, currentTarget.word)
+                  : 'ALL DONE!'}
+              </Text>
+            ) : mode === 'listen' ? (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                 <Text style={{ fontSize: 22, fontWeight: '900', color: revealedWord ? COLORS.mint : COLORS.ink }}>
                   {revealedWord ? revealedWord.toUpperCase() : 'Listen & Spot'}

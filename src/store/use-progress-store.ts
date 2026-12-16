@@ -5,6 +5,7 @@ import type { BoardThemeId } from '@/data/boards';
 import { bestMedalOf } from '@/engine/medals';
 import {
   computeNextSRSState,
+  todayDateKey,
   type CardSRSState,
   type ReviewGrade,
 } from '@/services/srs';
@@ -51,10 +52,12 @@ interface ProgressState {
   notificationsHour: number;
   dailyStickerGoal: DailyStickerGoal;
 
-  // Daily Pile state
+  // Daily Pile & Daily Goal state
   dailyStreak: number;
   lastDailyDate: string | null;
   bestDailyScore: number;
+  dailyGoalDate: string | null;
+  dailyStickersToday: number;
 
   // Sticker Book canvas placements
   stickerBookItems: StickerBookItem[];
@@ -87,6 +90,8 @@ interface ProgressState {
     masteredWordIds: string[];
   }) => void;
   recordDailyResult: (dateKey: string, score: number) => void;
+  incrementDailyStickers: (delta?: number) => boolean;
+  getDailyStickersToday: () => number;
   addStickerToBook: (wordId: string) => void;
   moveStickerInBook: (id: string, x: number, y: number) => void;
   rotateStickerInBook: (id: string, deltaDeg: number) => void;
@@ -116,6 +121,8 @@ export const useProgressStore = create<ProgressState>()(
       dailyStreak: 0,
       lastDailyDate: null,
       bestDailyScore: 0,
+      dailyGoalDate: null,
+      dailyStickersToday: 0,
       stickerBookItems: [],
       lastPlayedPackId: null,
       hasCompletedOnboarding: false,
@@ -190,6 +197,25 @@ export const useProgressStore = create<ProgressState>()(
             bestDailyScore: Math.max(state.bestDailyScore, score),
           };
         }),
+
+      incrementDailyStickers: (delta = 1) => {
+        const today = todayDateKey();
+        const state = get();
+        const prevCount = state.dailyGoalDate === today ? state.dailyStickersToday : 0;
+        const nextCount = prevCount + delta;
+        const justHitGoal =
+          prevCount < state.dailyStickerGoal && nextCount >= state.dailyStickerGoal;
+        set({
+          dailyGoalDate: today,
+          dailyStickersToday: nextCount,
+        });
+        return justHitGoal;
+      },
+
+      getDailyStickersToday: () => {
+        const state = get();
+        return state.dailyGoalDate === todayDateKey() ? state.dailyStickersToday : 0;
+      },
 
       addStickerToBook: (wordId) =>
         set((state) => ({

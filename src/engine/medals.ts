@@ -14,7 +14,7 @@ export function bestMedalOf(a: MedalTier | undefined, b: MedalTier | undefined):
 }
 
 export function computeRoundMedal(params: {
-  mode: 'classic' | 'blitz' | 'listen' | 'rummage' | 'pick' | 'spell';
+  mode: 'classic' | 'blitz' | 'listen' | 'rummage' | 'context' | 'pick' | 'spell';
   wordCount: number;
   mistakes: number;
   elapsedMs?: number;

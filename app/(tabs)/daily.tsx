@@ -66,6 +66,7 @@ export default function DailyPileScreen() {
   const bestDailyScore = useProgressStore((s) => s.bestDailyScore);
   const recordDailyResult = useProgressStore((s) => s.recordDailyResult);
   const reviewWordSRS = useProgressStore((s) => s.reviewWordSRS);
+  const incrementDailyStickers = useProgressStore((s) => s.incrementDailyStickers);
 
   const [started, setStarted] = useState(false);
   const [finished, setFinished] = useState(false);
@@ -141,6 +142,7 @@ export default function DailyPileScreen() {
 
     if (hit.wordId === target.id) {
       reviewWordSRS(target.id, 'good');
+      incrementDailyStickers(1);
       hapticImpact();
       const nextStreak = streak + 1;
       setScore((s) => s + 1);

@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { CountdownBar } from '@/components/countdown-bar';
 import { getAllLiveWords, getPackById } from '@/data/packs';
 import { computeRoundMedal, MEDAL_META } from '@/engine/medals';
+import { maskWordInSentence } from '@/engine/sentence-cloze';
 import { playCombo, playMiss, playPeel, playWin } from '@/services/sounds';
 import {
   hapticError,
@@ -39,6 +40,7 @@ export default function QuickPickScreen() {
   const srsCards = useProgressStore((s) => s.srsCards);
   const reviewWordSRS = useProgressStore((s) => s.reviewWordSRS);
   const recordRoundResult = useProgressStore((s) => s.recordRoundResult);
+  const incrementDailyStickers = useProgressStore((s) => s.incrementDailyStickers);
 
   const allLiveWords = useMemo(() => getAllLiveWords() as VocabWord[], []);
   const isDueReview = packId === '__due__';
@@ -59,6 +61,7 @@ export default function QuickPickScreen() {
   }, [isDueReview, pack, allLiveWords]);
 
   const [choiceCount, setChoiceCount] = useState<3 | 6>(3);
+  const [promptStyle, setPromptStyle] = useState<'word' | 'sentence'>('word');
   const [timedMode, setTimedMode] = useState(false);
   const [queue, setQueue] = useState<VocabWord[]>([]);
   const [index, setIndex] = useState(0);
@@ -88,8 +91,8 @@ export default function QuickPickScreen() {
     setWrongId(null);
     setCorrectFlashId(null);
     startRef.current = Date.now();
-    if (q[0]) speakWord(q[0].word);
-  }, [poolWords]);
+    if (q[0] && promptStyle === 'word') speakWord(q[0].word);
+  }, [poolWords, promptStyle]);
 
   useEffect(() => {
     startRound();
@@ -150,6 +153,7 @@ export default function QuickPickScreen() {
       setScore((s) => s + 1);
       setCorrectFlashId(picked.id);
       reviewWordSRS(currentTarget.id, wrongId ? 'hard' : 'good');
+      incrementDailyStickers(1);
       if (nextStreak >= 3) playCombo(nextStreak);
       else playPeel();
 
@@ -245,6 +249,39 @@ export default function QuickPickScreen() {
           <Pressable
             onPress={() => {
               hapticTap();
+              setPromptStyle((p) => (p === 'word' ? 'sentence' : 'word'));
+            }}
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 5,
+              paddingHorizontal: 12,
+              borderRadius: 14,
+              borderCurve: 'continuous',
+              backgroundColor: promptStyle === 'sentence' ? COLORS.indigo : COLORS.card,
+              borderWidth: 1.5,
+              borderColor: promptStyle === 'sentence' ? COLORS.indigo : COLORS.cardBorder,
+            }}
+          >
+            <Ionicons
+              name="chatbox-ellipses-outline"
+              size={15}
+              color={promptStyle === 'sentence' ? '#FFFFFF' : COLORS.ink}
+            />
+            <Text
+              style={{
+                fontSize: 12,
+                fontWeight: '800',
+                color: promptStyle === 'sentence' ? '#FFFFFF' : COLORS.ink,
+              }}
+            >
+              Cloze
+            </Text>
+          </Pressable>
+
+          <Pressable
+            onPress={() => {
+              hapticTap();
               setTimedMode((t) => !t);
             }}
             style={{
@@ -317,9 +354,25 @@ export default function QuickPickScreen() {
             >
               <Ionicons name="volume-high" size={20} color={COLORS.coral} />
             </View>
-            <Text style={{ fontSize: 30, fontWeight: '900', color: COLORS.ink }}>
-              {currentTarget ? currentTarget.word.toUpperCase() : 'DONE!'}
-            </Text>
+            {promptStyle === 'sentence' ? (
+              <Text
+                style={{
+                  flex: 1,
+                  fontSize: 16,
+                  fontWeight: '800',
+                  color: COLORS.ink,
+                  lineHeight: 22,
+                }}
+              >
+                {currentTarget
+                  ? maskWordInSentence(currentTarget.example, currentTarget.word)
+                  : 'DONE!'}
+              </Text>
+            ) : (
+              <Text style={{ fontSize: 30, fontWeight: '900', color: COLORS.ink }}>
+                {currentTarget ? currentTarget.word.toUpperCase() : 'DONE!'}
+              </Text>
+            )}
           </Pressable>
         </View>
 

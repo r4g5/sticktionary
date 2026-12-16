@@ -36,6 +36,13 @@ export default function RootLayout() {
             }}
           />
           <Stack.Screen
+            name="pack/[packId]"
+            options={{
+              title: 'Pack',
+              headerBackTitle: 'Packs',
+            }}
+          />
+          <Stack.Screen
             name="preteach/[packId]"
             options={{
               title: 'Stick & Learn',
