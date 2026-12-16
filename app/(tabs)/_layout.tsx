@@ -45,9 +45,18 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="daily"
         options={{
-          title: 'Daily Pile',
+          title: 'Daily',
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="flame" size={size} color={String(color)} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="awards"
+        options={{
+          title: 'Awards',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="trophy" size={size} color={String(color)} />
           ),
         }}
       />

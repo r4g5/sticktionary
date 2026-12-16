@@ -76,9 +76,12 @@ export interface PlacedSticker {
   collected: boolean;
 }
 
+export type MedalTier = 'none' | 'bronze' | 'silver' | 'gold';
+
 export interface PackProgress {
   preTeachCompleted: boolean;
   stars: number; // 0..3
+  bestMedal?: MedalTier;
   bestTimeMs: number | null;
   bestBlitzScore: number;
   bestStreak: number;

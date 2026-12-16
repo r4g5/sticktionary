@@ -2,12 +2,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { BoardThemeId } from '@/data/boards';
+import { bestMedalOf } from '@/engine/medals';
 import {
   computeNextSRSState,
   type CardSRSState,
   type ReviewGrade,
 } from '@/services/srs';
-import type { ArtStyleId, PackProgress } from '@/types/vocab';
+import type { ArtStyleId, MedalTier, PackProgress } from '@/types/vocab';
 
 /** 0 = Off (Red), 1 = Low (Orange), 2 = Medium (Yellow), 3 = Max (Green) */
 export type FeedbackLevel = 0 | 1 | 2 | 3;
@@ -20,6 +21,7 @@ export type VoiceChoice = 'mix' | 'female' | 'male';
 const DEFAULT_PACK_PROGRESS: PackProgress = {
   preTeachCompleted: false,
   stars: 0,
+  bestMedal: 'none',
   bestTimeMs: null,
   bestBlitzScore: 0,
   bestStreak: 0,
@@ -78,6 +80,7 @@ interface ProgressState {
   recordRoundResult: (params: {
     packId: string;
     stars: number;
+    medal?: MedalTier;
     timeMs?: number;
     blitzScore?: number;
     streak: number;
@@ -144,6 +147,7 @@ export const useProgressStore = create<ProgressState>()(
       recordRoundResult: ({
         packId,
         stars,
+        medal,
         timeMs,
         blitzScore,
         streak,
@@ -167,6 +171,7 @@ export const useProgressStore = create<ProgressState>()(
               [packId]: {
                 ...prev,
                 stars: Math.max(prev.stars, stars),
+                bestMedal: bestMedalOf(prev.bestMedal, medal ?? (stars >= 3 ? 'gold' : stars === 2 ? 'silver' : 'bronze')),
                 bestTimeMs,
                 bestBlitzScore: Math.max(prev.bestBlitzScore, blitzScore ?? 0),
                 bestStreak: Math.max(prev.bestStreak, streak),

@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { OnboardingModal } from '@/components/onboarding-modal';
 import { getAllLiveWords, getPackById, getPacksForCategory, VOCAB_CATEGORIES } from '@/data/packs';
 import { ART_STYLES } from '@/data/styles';
+import { MEDAL_META } from '@/engine/medals';
 import { hapticTap } from '@/services/speech';
 import { getDueWordIds } from '@/services/srs';
 import { useProgressStore } from '@/store/use-progress-store';
@@ -182,7 +183,7 @@ export default function HomeScreen() {
             </Text>
 
             {pack.availableNow ? (
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 2 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 2, flexWrap: 'wrap' }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
                   {[1, 2, 3].map((n) => (
                     <Ionicons
@@ -193,6 +194,24 @@ export default function HomeScreen() {
                     />
                   ))}
                 </View>
+                {progress?.bestMedal && progress.bestMedal !== 'none' && (
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      gap: 3,
+                      backgroundColor: MEDAL_META[progress.bestMedal].bg,
+                      paddingHorizontal: 7,
+                      paddingVertical: 1,
+                      borderRadius: 999,
+                    }}
+                  >
+                    <Text style={{ fontSize: 11 }}>{MEDAL_META[progress.bestMedal].emoji}</Text>
+                    <Text style={{ fontSize: 10, fontWeight: '800', color: MEDAL_META[progress.bestMedal].text }}>
+                      {MEDAL_META[progress.bestMedal].label}
+                    </Text>
+                  </View>
+                )}
                 {progress?.bestTimeMs != null && (
                   <Text
                     style={{

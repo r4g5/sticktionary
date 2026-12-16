@@ -6,6 +6,7 @@ import { Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CountdownBar } from '@/components/countdown-bar';
 import { getAllLiveWords, getPackById } from '@/data/packs';
+import { computeRoundMedal, MEDAL_META } from '@/engine/medals';
 import { playCombo, playMiss, playPeel, playWin } from '@/services/sounds';
 import {
   hapticError,
@@ -112,10 +113,16 @@ export default function QuickPickScreen() {
     setTimeout(() => playPraise(), 420);
     hapticSuccess();
     if (pack) {
-      const stars = mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1;
+      const { medal } = computeRoundMedal({
+        mode: 'pick',
+        wordCount: pack.words.length,
+        mistakes,
+      });
+      const stars = medal === 'gold' ? 3 : medal === 'silver' ? 2 : 1;
       recordRoundResult({
         packId: pack.id,
         stars,
+        medal,
         streak: bestStreak,
         masteredWordIds: pack.words.map((w) => w.id),
       });
@@ -384,7 +391,9 @@ export default function QuickPickScreen() {
               padding: 24,
             }}
           >
-            <Ionicons name="trophy" size={48} color={COLORS.gold} />
+            <Text style={{ fontSize: 44 }}>
+              {MEDAL_META[mistakes === 0 ? 'gold' : mistakes <= 1 ? 'silver' : 'bronze'].emoji}
+            </Text>
             <Text style={{ fontSize: 24, fontWeight: '900', color: COLORS.ink }}>
               {timedMode ? `Score: ${score}!` : 'Quick Pick Complete!'}
             </Text>

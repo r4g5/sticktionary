@@ -16,6 +16,7 @@ import { TapBurst, type TapBurstEvent } from '@/components/tap-burst';
 import { getBoardTheme } from '@/data/boards';
 import { getPackById } from '@/data/packs';
 import { findTopHitSticker } from '@/engine/hitmask';
+import { computeRoundMedal, MEDAL_META } from '@/engine/medals';
 import { generateStickerPile } from '@/engine/pile-layout';
 import { playCombo, playMiss, playPeel, playPickup, playWin } from '@/services/sounds';
 import {
@@ -183,6 +184,17 @@ export default function PlayPileScreen() {
     return () => clearInterval(interval);
   }, [mode, roundFinished, stickers.length]);
 
+  const roundMedalResult = useMemo(() => {
+    if (!pack) return { medal: 'bronze' as const, nextTip: null };
+    return computeRoundMedal({
+      mode,
+      wordCount: pack.words.length,
+      mistakes,
+      elapsedMs,
+      blitzScore,
+    });
+  }, [pack, mode, mistakes, elapsedMs, blitzScore]);
+
   // Persist results & play victory fanfare + studio praise whenever a round finishes
   useEffect(() => {
     if (!roundFinished || !pack) return;
@@ -192,18 +204,19 @@ export default function PlayPileScreen() {
     const finalElapsed = Date.now() - startTimeRef.current;
     setElapsedMs(finalElapsed);
 
-    let earnedStars = 1;
-    if (mode === 'blitz') {
-      if (blitzScore >= 16) earnedStars = 3;
-      else if (blitzScore >= 9) earnedStars = 2;
-    } else {
-      if (mistakes === 0) earnedStars = 3;
-      else if (mistakes <= 2) earnedStars = 2;
-    }
+    const { medal } = computeRoundMedal({
+      mode,
+      wordCount: pack.words.length,
+      mistakes,
+      elapsedMs: finalElapsed,
+      blitzScore,
+    });
+    const earnedStarsVal = medal === 'gold' ? 3 : medal === 'silver' ? 2 : 1;
 
     recordRoundResult({
       packId: pack.id,
-      stars: earnedStars,
+      stars: earnedStarsVal,
+      medal,
       timeMs: mode === 'blitz' ? undefined : finalElapsed,
       blitzScore: mode === 'blitz' ? blitzScore : undefined,
       streak: bestStreak,
@@ -755,15 +768,56 @@ export default function PlayPileScreen() {
                   ))}
                 </View>
 
-                <View style={{ alignItems: 'center', gap: 4 }}>
+                <View style={{ alignItems: 'center', gap: 6 }}>
+                  {roundMedalResult.medal !== 'none' && (
+                    <View
+                      style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        gap: 6,
+                        backgroundColor: MEDAL_META[roundMedalResult.medal].bg,
+                        borderWidth: 1.5,
+                        borderColor: MEDAL_META[roundMedalResult.medal].border,
+                        paddingHorizontal: 14,
+                        paddingVertical: 6,
+                        borderRadius: 999,
+                      }}
+                    >
+                      <Text style={{ fontSize: 18 }}>
+                        {MEDAL_META[roundMedalResult.medal].emoji}
+                      </Text>
+                      <Text
+                        style={{
+                          fontSize: 13,
+                          fontWeight: '900',
+                          color: MEDAL_META[roundMedalResult.medal].text,
+                        }}
+                      >
+                        {MEDAL_META[roundMedalResult.medal].label.toUpperCase()} MEDAL
+                      </Text>
+                    </View>
+                  )}
+
                   <Text style={{ fontSize: 24, fontWeight: '900', color: COLORS.ink }}>
                     {mode === 'blitz' ? 'Time Up!' : 'Pile Cleared!'}
                   </Text>
                   <Text style={{ fontSize: 14, color: COLORS.inkMuted, textAlign: 'center' }}>
                     {mode === 'blitz'
-                      ? `You spotted ${blitzScore} stickers with a ${bestStreak}x best streak.`
+                      ? `Score: ${blitzScore} pts • ${bestStreak}x best streak.`
                       : `Finished in ${(elapsedMs / 1000).toFixed(1)}s • ${mistakes} mistake${mistakes === 1 ? '' : 's'}.`}
                   </Text>
+                  {roundMedalResult.nextTip && (
+                    <Text
+                      style={{
+                        fontSize: 12,
+                        fontWeight: '700',
+                        color: COLORS.coralDark,
+                        textAlign: 'center',
+                      }}
+                    >
+                      {roundMedalResult.nextTip}
+                    </Text>
+                  )}
                 </View>
 
                 <View style={{ width: '100%', gap: 10 }}>
