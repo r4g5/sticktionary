@@ -1,0 +1,597 @@
+import { Ionicons } from '@expo/vector-icons';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  GestureResponderEvent,
+  LayoutChangeEvent,
+  Pressable,
+  Text,
+  View,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { StickerItem } from '@/components/sticker-item';
+import { getPackById } from '@/data/packs';
+import { findTopHitSticker } from '@/engine/hitmask';
+import { generateStickerPile } from '@/engine/pile-layout';
+import {
+  hapticError,
+  hapticSuccess,
+  hapticTap,
+  speakWord,
+  stopSpeaking,
+} from '@/services/speech';
+import { useProgressStore } from '@/store/use-progress-store';
+import { COLORS } from '@/theme/colors';
+import type { GameMode, PlacedSticker, VocabWord } from '@/types/vocab';
+
+const BLITZ_DURATION_SEC = 45;
+
+const MODE_LABELS: { id: GameMode; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
+  { id: 'classic', label: 'Classic', icon: 'layers-outline' },
+  { id: 'blitz', label: 'Blitz 45s', icon: 'timer-outline' },
+  { id: 'listen', label: 'Listen', icon: 'ear-outline' },
+];
+
+function shuffleArray<T>(items: T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+export default function PlayPileScreen() {
+  const { packId } = useLocalSearchParams<{ packId: string }>();
+  const router = useRouter();
+  const recordRoundResult = useProgressStore((s) => s.recordRoundResult);
+  const pack = getPackById(packId ?? '');
+
+  const [mode, setMode] = useState<GameMode>('classic');
+  const [boardSize, setBoardSize] = useState({ width: 0, height: 0 });
+  const [stickers, setStickers] = useState<PlacedSticker[]>([]);
+  const [queue, setQueue] = useState<VocabWord[]>([]);
+  const [queueIndex, setQueueIndex] = useState(0);
+
+  const [streak, setStreak] = useState(0);
+  const [bestStreak, setBestStreak] = useState(0);
+  const [mistakes, setMistakes] = useState(0);
+  const [blitzScore, setBlitzScore] = useState(0);
+  const [timeLeftSec, setTimeLeftSec] = useState(BLITZ_DURATION_SEC);
+  const [elapsedMs, setElapsedMs] = useState(0);
+  const [roundFinished, setRoundFinished] = useState(false);
+
+  const [wrongInstanceId, setWrongInstanceId] = useState<string | null>(null);
+  const [hintWordId, setHintWordId] = useState<string | null>(null);
+  const [feedbackBanner, setFeedbackBanner] = useState<string | null>(null);
+
+  const startTimeRef = useRef<number>(Date.now());
+  const currentTarget = queue[queueIndex] ?? null;
+
+  const initRound = useCallback(
+    (targetMode: GameMode, w: number, h: number) => {
+      if (!pack || w < 100 || h < 100) return;
+      const copies = targetMode === 'blitz' ? 2 : 2;
+      const newPile = generateStickerPile(pack.words, w, h, { copiesPerWord: copies });
+      const newQueue = shuffleArray(pack.words);
+
+      setStickers(newPile);
+      setQueue(newQueue);
+      setQueueIndex(0);
+      setStreak(0);
+      setBestStreak(0);
+      setMistakes(0);
+      setBlitzScore(0);
+      setTimeLeftSec(BLITZ_DURATION_SEC);
+      setElapsedMs(0);
+      setRoundFinished(false);
+      setWrongInstanceId(null);
+      setHintWordId(null);
+      setFeedbackBanner(null);
+      startTimeRef.current = Date.now();
+
+      if (newQueue[0]) {
+        speakWord(newQueue[0].word);
+      }
+    },
+    [pack],
+  );
+
+  // Initialize pile once board layout is measured or when mode changes
+  useEffect(() => {
+    if (boardSize.width > 0 && boardSize.height > 0) {
+      initRound(mode, boardSize.width, boardSize.height);
+    }
+    return () => {
+      stopSpeaking();
+    };
+  }, [mode, boardSize.width, boardSize.height, initRound]);
+
+  // Timer loop (countdown for Blitz, elapsed stopwatch for Classic/Listen)
+  useEffect(() => {
+    if (roundFinished || stickers.length === 0) return;
+
+    const interval = setInterval(() => {
+      if (mode === 'blitz') {
+        const elapsedSec = Math.floor((Date.now() - startTimeRef.current) / 1000);
+        const remaining = Math.max(0, BLITZ_DURATION_SEC - elapsedSec);
+        setTimeLeftSec(remaining);
+        if (remaining <= 0) {
+          setRoundFinished(true);
+        }
+      } else {
+        setElapsedMs(Date.now() - startTimeRef.current);
+      }
+    }, 150);
+
+    return () => clearInterval(interval);
+  }, [mode, roundFinished, stickers.length]);
+
+  // Persist results whenever a round finishes
+  useEffect(() => {
+    if (!roundFinished || !pack) return;
+    const finalElapsed = Date.now() - startTimeRef.current;
+    setElapsedMs(finalElapsed);
+
+    let earnedStars = 1;
+    if (mode === 'blitz') {
+      if (blitzScore >= 16) earnedStars = 3;
+      else if (blitzScore >= 9) earnedStars = 2;
+    } else {
+      if (mistakes === 0) earnedStars = 3;
+      else if (mistakes <= 2) earnedStars = 2;
+    }
+
+    recordRoundResult({
+      packId: pack.id,
+      stars: earnedStars,
+      timeMs: mode === 'blitz' ? undefined : finalElapsed,
+      blitzScore: mode === 'blitz' ? blitzScore : undefined,
+      streak: bestStreak,
+      masteredWordIds: pack.words.map((w) => w.id),
+    });
+  }, [roundFinished]);
+
+  const earnedStars = useMemo(() => {
+    if (mode === 'blitz') {
+      if (blitzScore >= 16) return 3;
+      if (blitzScore >= 9) return 2;
+      return 1;
+    }
+    if (mistakes === 0) return 3;
+    if (mistakes <= 2) return 2;
+    return 1;
+  }, [mode, blitzScore, mistakes]);
+
+  const handleBoardLayout = (e: LayoutChangeEvent) => {
+    const { width, height } = e.nativeEvent.layout;
+    if (Math.abs(width - boardSize.width) > 4 || Math.abs(height - boardSize.height) > 4) {
+      setBoardSize({ width, height });
+    }
+  };
+
+  const handleBoardPress = (e: GestureResponderEvent) => {
+    if (roundFinished || !currentTarget || !pack) return;
+    const { locationX, locationY } = e.nativeEvent;
+    const hit = findTopHitSticker(stickers, locationX, locationY);
+    if (!hit) return;
+
+    if (hit.wordId === currentTarget.id) {
+      // Correct hit! Peel off ALL matching copies (or just the tapped copy in Blitz)
+      hapticSuccess();
+      setHintWordId(null);
+      const nextStreak = streak + 1;
+      setStreak(nextStreak);
+      setBestStreak((b) => Math.max(b, nextStreak));
+      setFeedbackBanner(nextStreak >= 3 ? `Nice! ${nextStreak}x Streak` : 'Nice!');
+
+      if (mode === 'blitz') {
+        const nextScore = blitzScore + 1;
+        setBlitzScore(nextScore);
+
+        // Peel just the tapped sticker; refill pile if running low
+        const remainingActive = stickers.filter(
+          (s) => !s.collected && s.instanceId !== hit.instanceId,
+        );
+
+        if (remainingActive.length <= 3) {
+          const freshPile = generateStickerPile(
+            pack.words,
+            boardSize.width,
+            boardSize.height,
+            { copiesPerWord: 2 },
+          );
+          setStickers(freshPile);
+          const nextWord = pack.words[Math.floor(Math.random() * pack.words.length)];
+          setQueue([nextWord]);
+          setQueueIndex(0);
+          speakWord(nextWord.word);
+        } else {
+          setStickers((prev) =>
+            prev.map((s) =>
+              s.instanceId === hit.instanceId ? { ...s, collected: true } : s,
+            ),
+          );
+          // Pick next target from words still remaining on the board
+          const remainingWordIds = Array.from(new Set(remainingActive.map((s) => s.wordId)));
+          const pickId =
+            remainingWordIds[Math.floor(Math.random() * remainingWordIds.length)];
+          const nextWord = pack.words.find((w) => w.id === pickId) ?? pack.words[0];
+          setQueue([nextWord]);
+          setQueueIndex(0);
+          speakWord(nextWord.word);
+        }
+      } else {
+        // Classic & Listen: peel all copies of the found word so the pile cleanly shrinks
+        setStickers((prev) =>
+          prev.map((s) =>
+            s.wordId === currentTarget.id ? { ...s, collected: true } : s,
+          ),
+        );
+
+        const nextIdx = queueIndex + 1;
+        if (nextIdx >= queue.length) {
+          setRoundFinished(true);
+        } else {
+          setQueueIndex(nextIdx);
+          setTimeout(() => {
+            speakWord(queue[nextIdx].word);
+          }, 220);
+        }
+      }
+    } else {
+      // Wrong sticker tapped
+      hapticError();
+      setStreak(0);
+      setMistakes((m) => m + 1);
+      setWrongInstanceId(null);
+      requestAnimationFrame(() => setWrongInstanceId(hit.instanceId));
+      setFeedbackBanner(`That's ${hit.word.word}!`);
+    }
+  };
+
+  const handleHint = () => {
+    if (!currentTarget || roundFinished) return;
+    hapticTap();
+    setHintWordId(null);
+    requestAnimationFrame(() => setHintWordId(currentTarget.id));
+    speakWord(currentTarget.word);
+  };
+
+  if (!pack) {
+    return (
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ color: COLORS.inkMuted }}>Pack not found.</Text>
+      </View>
+    );
+  }
+
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.paper }} edges={['bottom']}>
+      <Stack.Screen options={{ title: pack.title }} />
+
+      <View style={{ flex: 1, paddingHorizontal: 16, paddingBottom: 14, gap: 10 }}>
+        {/* Mode Switcher Bar */}
+        <View
+          style={{
+            flexDirection: 'row',
+            backgroundColor: '#EFE7D8',
+            borderRadius: 16,
+            borderCurve: 'continuous',
+            padding: 4,
+            gap: 4,
+          }}
+        >
+          {MODE_LABELS.map((m) => {
+            const active = mode === m.id;
+            return (
+              <Pressable
+                key={m.id}
+                onPress={() => {
+                  hapticTap();
+                  setMode(m.id);
+                }}
+                style={{
+                  flex: 1,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 5,
+                  paddingVertical: 8,
+                  borderRadius: 12,
+                  borderCurve: 'continuous',
+                  backgroundColor: active ? COLORS.card : 'transparent',
+                  boxShadow: active ? '0 2px 6px rgba(0,0,0,0.08)' : 'none',
+                }}
+              >
+                <Ionicons
+                  name={m.icon}
+                  size={15}
+                  color={active ? COLORS.coral : COLORS.inkMuted}
+                />
+                <Text
+                  style={{
+                    fontSize: 13,
+                    fontWeight: active ? '800' : '600',
+                    color: active ? COLORS.ink : COLORS.inkMuted,
+                  }}
+                >
+                  {m.label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+
+        {/* Prompt & HUD Card */}
+        <View
+          style={{
+            backgroundColor: COLORS.card,
+            borderRadius: 22,
+            borderCurve: 'continuous',
+            borderWidth: 1.5,
+            borderColor: COLORS.cardBorder,
+            paddingHorizontal: 16,
+            paddingVertical: 14,
+            gap: 8,
+            boxShadow: '0 4px 14px rgba(30, 36, 48, 0.06)',
+          }}
+        >
+          {/* Top HUD row */}
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <View
+                style={{
+                  backgroundColor: mode === 'blitz' && timeLeftSec <= 10 ? COLORS.dangerSoft : COLORS.paper,
+                  paddingHorizontal: 10,
+                  paddingVertical: 4,
+                  borderRadius: 999,
+                }}
+              >
+                <Text
+                  style={{
+                    fontSize: 13,
+                    fontWeight: '800',
+                    color: mode === 'blitz' && timeLeftSec <= 10 ? COLORS.danger : COLORS.ink,
+                    fontVariant: ['tabular-nums'],
+                  }}
+                >
+                  {mode === 'blitz'
+                    ? `${timeLeftSec}s`
+                    : `${(elapsedMs / 1000).toFixed(1)}s`}
+                </Text>
+              </View>
+
+              <Text
+                style={{
+                  fontSize: 13,
+                  fontWeight: '700',
+                  color: COLORS.inkMuted,
+                  fontVariant: ['tabular-nums'],
+                }}
+              >
+                {mode === 'blitz'
+                  ? `Found: ${blitzScore}`
+                  : `${Math.min(queueIndex, queue.length)} / ${queue.length}`}
+              </Text>
+            </View>
+
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              {streak >= 2 && (
+                <View
+                  style={{
+                    backgroundColor: COLORS.goldSoft,
+                    paddingHorizontal: 9,
+                    paddingVertical: 3,
+                    borderRadius: 999,
+                  }}
+                >
+                  <Text style={{ fontSize: 12, fontWeight: '800', color: COLORS.gold }}>
+                    🔥 {streak}x
+                  </Text>
+                </View>
+              )}
+
+              <Pressable
+                onPress={handleHint}
+                style={({ pressed }) => ({
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 4,
+                  backgroundColor: COLORS.indigoSoft,
+                  paddingHorizontal: 10,
+                  paddingVertical: 5,
+                  borderRadius: 999,
+                  opacity: pressed ? 0.75 : 1,
+                })}
+              >
+                <Ionicons name="bulb-outline" size={14} color={COLORS.indigo} />
+                <Text style={{ fontSize: 12, fontWeight: '700', color: COLORS.indigo }}>
+                  Hint
+                </Text>
+              </Pressable>
+            </View>
+          </View>
+
+          {/* Target Word / Audio Prompt */}
+          <Pressable
+            onPress={() => {
+              if (!currentTarget) return;
+              hapticTap();
+              speakWord(currentTarget.word);
+            }}
+            style={({ pressed }) => ({
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 10,
+              paddingVertical: 4,
+              opacity: pressed ? 0.75 : 1,
+            })}
+          >
+            <View
+              style={{
+                width: 38,
+                height: 38,
+                borderRadius: 19,
+                backgroundColor: COLORS.coralSoft,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Ionicons name="volume-high" size={20} color={COLORS.coral} />
+            </View>
+
+            {mode === 'listen' ? (
+              <Text style={{ fontSize: 22, fontWeight: '800', color: COLORS.ink }}>
+                Tap to hear word
+              </Text>
+            ) : (
+              <Text
+                style={{
+                  fontSize: 30,
+                  fontWeight: '900',
+                  color: COLORS.ink,
+                  letterSpacing: 0.4,
+                }}
+              >
+                {currentTarget ? currentTarget.word.toUpperCase() : 'ALL DONE!'}
+              </Text>
+            )}
+          </Pressable>
+
+          {feedbackBanner && (
+            <Text
+              style={{
+                textAlign: 'center',
+                fontSize: 12,
+                fontWeight: '700',
+                color: feedbackBanner.startsWith('That') ? COLORS.danger : COLORS.mint,
+              }}
+            >
+              {feedbackBanner}
+            </Text>
+          )}
+        </View>
+
+        {/* Interactive Sticker Pile Canvas */}
+        <Pressable
+          onLayout={handleBoardLayout}
+          onPress={handleBoardPress}
+          style={{
+            flex: 1,
+            backgroundColor: '#F6EFE2',
+            borderRadius: 28,
+            borderCurve: 'continuous',
+            borderWidth: 1.5,
+            borderColor: '#E5DAC8',
+            overflow: 'hidden',
+          }}
+        >
+          {stickers.map((sticker) => (
+            <StickerItem
+              key={sticker.instanceId}
+              sticker={sticker}
+              isWrongFlash={wrongInstanceId === sticker.instanceId}
+              isHintPulse={hintWordId === sticker.wordId && !sticker.collected}
+            />
+          ))}
+
+          {/* Round Complete Overlay */}
+          {roundFinished && (
+            <View
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: 0,
+                backgroundColor: 'rgba(30, 36, 48, 0.55)',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: 24,
+                zIndex: 999,
+              }}
+            >
+              <View
+                style={{
+                  width: '100%',
+                  maxWidth: 340,
+                  backgroundColor: COLORS.card,
+                  borderRadius: 28,
+                  borderCurve: 'continuous',
+                  padding: 26,
+                  alignItems: 'center',
+                  gap: 16,
+                  boxShadow: '0 16px 40px rgba(0,0,0,0.22)',
+                }}
+              >
+                <View style={{ flexDirection: 'row', gap: 8 }}>
+                  {[1, 2, 3].map((n) => (
+                    <Ionicons
+                      key={n}
+                      name={n <= earnedStars ? 'star' : 'star-outline'}
+                      size={38}
+                      color={n <= earnedStars ? COLORS.gold : '#DDD3C2'}
+                    />
+                  ))}
+                </View>
+
+                <View style={{ alignItems: 'center', gap: 4 }}>
+                  <Text style={{ fontSize: 24, fontWeight: '900', color: COLORS.ink }}>
+                    {mode === 'blitz' ? 'Time Up!' : 'Pile Cleared!'}
+                  </Text>
+                  <Text style={{ fontSize: 14, color: COLORS.inkMuted, textAlign: 'center' }}>
+                    {mode === 'blitz'
+                      ? `You spotted ${blitzScore} stickers with a ${bestStreak}x best streak.`
+                      : `Finished in ${(elapsedMs / 1000).toFixed(1)}s • ${mistakes} mistake${mistakes === 1 ? '' : 's'}.`}
+                  </Text>
+                </View>
+
+                <View style={{ width: '100%', gap: 10 }}>
+                  <Pressable
+                    onPress={() => {
+                      hapticTap();
+                      initRound(mode, boardSize.width, boardSize.height);
+                    }}
+                    style={({ pressed }) => ({
+                      backgroundColor: COLORS.coral,
+                      borderRadius: 16,
+                      borderCurve: 'continuous',
+                      paddingVertical: 14,
+                      alignItems: 'center',
+                      opacity: pressed ? 0.85 : 1,
+                    })}
+                  >
+                    <Text style={{ fontSize: 16, fontWeight: '800', color: '#FFFFFF' }}>
+                      Play Again
+                    </Text>
+                  </Pressable>
+
+                  <Pressable
+                    onPress={() => {
+                      hapticTap();
+                      router.back();
+                    }}
+                    style={({ pressed }) => ({
+                      backgroundColor: COLORS.paper,
+                      borderRadius: 16,
+                      borderCurve: 'continuous',
+                      paddingVertical: 13,
+                      alignItems: 'center',
+                      opacity: pressed ? 0.8 : 1,
+                    })}
+                  >
+                    <Text style={{ fontSize: 15, fontWeight: '700', color: COLORS.ink }}>
+                      Back to Packs
+                    </Text>
+                  </Pressable>
+                </View>
+              </View>
+            </View>
+          )}
+        </Pressable>
+      </View>
+    </SafeAreaView>
+  );
+}
