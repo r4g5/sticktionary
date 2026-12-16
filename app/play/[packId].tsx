@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BoardSurface } from '@/components/board-surface';
+import { CountdownBar } from '@/components/countdown-bar';
 import { StickerItem } from '@/components/sticker-item';
 import { TapBurst, type TapBurstEvent } from '@/components/tap-burst';
 import { getBoardTheme } from '@/data/boards';
@@ -51,6 +52,7 @@ export default function PlayPileScreen() {
   const { packId } = useLocalSearchParams<{ packId: string }>();
   const router = useRouter();
   const recordRoundResult = useProgressStore((s) => s.recordRoundResult);
+  const reviewWordSRS = useProgressStore((s) => s.reviewWordSRS);
   const activeBoard = useProgressStore((s) => s.activeBoard);
   const boardTheme = getBoardTheme(activeBoard);
   const pack = getPackById(packId ?? '');
@@ -212,6 +214,7 @@ export default function PlayPileScreen() {
 
     if (hit.wordId === currentTarget.id) {
       // Correct hit! Peel off ALL matching copies (or just the tapped copy in Blitz)
+      reviewWordSRS(currentTarget.id, missesOnWord > 0 ? 'hard' : 'good');
       hapticImpact();
       setHintWordId(null);
       setMissesOnWord(0);
@@ -289,6 +292,7 @@ export default function PlayPileScreen() {
       }
     } else {
       // Wrong sticker tapped
+      reviewWordSRS(currentTarget.id, 'again');
       playMiss();
       hapticError();
       setStreak(0);
@@ -537,6 +541,10 @@ export default function PlayPileScreen() {
               </Pressable>
             </View>
           </View>
+
+          {mode === 'blitz' && (
+            <CountdownBar remainingSec={timeLeftSec} totalSec={BLITZ_DURATION_SEC} />
+          )}
 
           {/* Target Word / Audio Prompt */}
           <Pressable

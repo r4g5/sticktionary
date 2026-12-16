@@ -50,6 +50,20 @@ export default function RootLayout() {
             }}
           />
           <Stack.Screen
+            name="pick/[packId]"
+            options={{
+              title: 'Quick Pick',
+              headerBackTitle: 'Packs',
+            }}
+          />
+          <Stack.Screen
+            name="spell/[packId]"
+            options={{
+              title: 'Spell Sticker',
+              headerBackTitle: 'Packs',
+            }}
+          />
+          <Stack.Screen
             name="settings"
             options={{
               title: 'Settings',

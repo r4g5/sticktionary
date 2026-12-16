@@ -2,6 +2,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { BoardThemeId } from '@/data/boards';
+import {
+  computeNextSRSState,
+  type CardSRSState,
+  type ReviewGrade,
+} from '@/services/srs';
 import type { ArtStyleId, PackProgress } from '@/types/vocab';
 
 /** 0 = Off (Red), 1 = Low (Orange), 2 = Medium (Yellow), 3 = Max (Green) */
@@ -50,6 +55,9 @@ interface ProgressState {
   stickerBookItems: StickerBookItem[];
   lastPlayedPackId: string | null;
 
+  // FSRS spaced repetition state per wordId
+  srsCards: Record<string, CardSRSState>;
+
   setActiveStyle: (style: ArtStyleId) => void;
   setActiveBoard: (board: BoardThemeId) => void;
   setLastPlayedPack: (packId: string) => void;
@@ -75,6 +83,7 @@ interface ProgressState {
   rotateStickerInBook: (id: string, deltaDeg: number) => void;
   removeStickerFromBook: (id: string) => void;
   clearStickerBook: () => void;
+  reviewWordSRS: (wordId: string, grade: ReviewGrade) => void;
   resetAllProgress: () => void;
   getTotalStars: () => number;
   getAllMasteredWordIds: () => string[];
@@ -99,6 +108,7 @@ export const useProgressStore = create<ProgressState>()(
       bestDailyScore: 0,
       stickerBookItems: [],
       lastPlayedPackId: null,
+      srsCards: {},
 
       setActiveStyle: (style) => set({ activeStyle: style }),
       setActiveBoard: (board) => set({ activeBoard: board }),
@@ -209,6 +219,14 @@ export const useProgressStore = create<ProgressState>()(
 
       clearStickerBook: () => set({ stickerBookItems: [] }),
 
+      reviewWordSRS: (wordId, grade) =>
+        set((state) => ({
+          srsCards: {
+            ...state.srsCards,
+            [wordId]: computeNextSRSState(state.srsCards[wordId], grade),
+          },
+        })),
+
       resetAllProgress: () =>
         set({
           packProgress: {},
@@ -216,6 +234,7 @@ export const useProgressStore = create<ProgressState>()(
           lastDailyDate: null,
           bestDailyScore: 0,
           stickerBookItems: [],
+          srsCards: {},
         }),
 
       getTotalStars: () => {

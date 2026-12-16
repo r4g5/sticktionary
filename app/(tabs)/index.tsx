@@ -4,9 +4,10 @@ import { useRouter } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { getPackById, getPacksForCategory, VOCAB_CATEGORIES } from '@/data/packs';
+import { getAllLiveWords, getPackById, getPacksForCategory, VOCAB_CATEGORIES } from '@/data/packs';
 import { ART_STYLES } from '@/data/styles';
 import { hapticTap } from '@/services/speech';
+import { getDueWordIds } from '@/services/srs';
 import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
 import type { ArtStyleMeta, VocabPack } from '@/types/vocab';
@@ -21,9 +22,16 @@ export default function HomeScreen() {
   const activeStyle = useProgressStore((s) => s.activeStyle);
   const setActiveStyle = useProgressStore((s) => s.setActiveStyle);
   const packProgress = useProgressStore((s) => s.packProgress);
+  const srsCards = useProgressStore((s) => s.srsCards);
   const lastPlayedPackId = useProgressStore((s) => s.lastPlayedPackId);
   const setLastPlayedPack = useProgressStore((s) => s.setLastPlayedPack);
   const totalStars = useProgressStore((s) => s.getTotalStars());
+
+  const allLiveWordIds = useMemo(() => getAllLiveWords().map((w) => w.id), []);
+  const dueWordIds = useMemo(
+    () => getDueWordIds(srsCards, allLiveWordIds),
+    [srsCards, allLiveWordIds],
+  );
 
   // Expand live categories by default; collapse upcoming ones so Home stays crisp
   const [expanded, setExpanded] = useState<Record<string, boolean>>({
@@ -200,63 +208,119 @@ export default function HomeScreen() {
         </View>
 
         {pack.availableNow && (
-          <View style={{ flexDirection: 'row', gap: 10 }}>
-            {!pack.isMegaPile && (
+          <View style={{ gap: 8 }}>
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              {!pack.isMegaPile && (
+                <Pressable
+                  onPress={() => openPreTeach(pack.id)}
+                  style={({ pressed }) => ({
+                    flex: 1,
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 5,
+                    backgroundColor: preTaught ? COLORS.mintSoft : COLORS.coralSoft,
+                    borderRadius: 14,
+                    borderCurve: 'continuous',
+                    paddingVertical: 10,
+                    opacity: pressed ? 0.8 : 1,
+                  })}
+                >
+                  <Ionicons
+                    name={preTaught ? 'checkmark-circle' : 'book-outline'}
+                    size={16}
+                    color={preTaught ? COLORS.mint : COLORS.coralDark}
+                  />
+                  <Text
+                    style={{
+                      fontSize: 13,
+                      fontWeight: '700',
+                      color: preTaught ? COLORS.mint : COLORS.coralDark,
+                    }}
+                  >
+                    {preTaught ? 'Review' : 'Learn'}
+                  </Text>
+                </Pressable>
+              )}
+
               <Pressable
-                onPress={() => openPreTeach(pack.id)}
+                onPress={() => openPlay(pack.id)}
                 style={({ pressed }) => ({
-                  flex: 1,
+                  flex: 1.3,
                   flexDirection: 'row',
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: 6,
-                  backgroundColor: preTaught ? COLORS.mintSoft : COLORS.coralSoft,
+                  backgroundColor: pack.isMegaPile ? '#9333EA' : COLORS.coral,
                   borderRadius: 14,
                   borderCurve: 'continuous',
-                  paddingVertical: 11,
-                  opacity: pressed ? 0.8 : 1,
+                  paddingVertical: 10,
+                  opacity: pressed ? 0.85 : 1,
+                  boxShadow: pack.isMegaPile
+                    ? '0 4px 12px rgba(147, 51, 234, 0.30)'
+                    : '0 4px 12px rgba(255, 107, 74, 0.28)',
                 })}
               >
-                <Ionicons
-                  name={preTaught ? 'checkmark-circle' : 'book-outline'}
-                  size={17}
-                  color={preTaught ? COLORS.mint : COLORS.coralDark}
-                />
-                <Text
-                  style={{
-                    fontSize: 13,
-                    fontWeight: '700',
-                    color: preTaught ? COLORS.mint : COLORS.coralDark,
-                  }}
-                >
-                  {preTaught ? 'Review Words' : '1. Learn Words'}
+                <Ionicons name={pack.isMegaPile ? 'flame' : 'sparkles'} size={15} color="#FFFFFF" />
+                <Text style={{ fontSize: 13, fontWeight: '800', color: '#FFFFFF' }}>
+                  {pack.isMegaPile ? `Play ${pack.words.length}-Sticker Mega Pile` : 'Play Pile'}
                 </Text>
               </Pressable>
-            )}
+            </View>
 
-            <Pressable
-              onPress={() => openPlay(pack.id)}
-              style={({ pressed }) => ({
-                flex: 1,
-                flexDirection: 'row',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 6,
-                backgroundColor: pack.isMegaPile ? '#9333EA' : COLORS.coral,
-                borderRadius: 14,
-                borderCurve: 'continuous',
-                paddingVertical: 11,
-                opacity: pressed ? 0.85 : 1,
-                boxShadow: pack.isMegaPile
-                  ? '0 4px 12px rgba(147, 51, 234, 0.30)'
-                  : '0 4px 12px rgba(255, 107, 74, 0.28)',
-              })}
-            >
-              <Ionicons name={pack.isMegaPile ? 'flame' : 'sparkles'} size={16} color="#FFFFFF" />
-              <Text style={{ fontSize: 13, fontWeight: '800', color: '#FFFFFF' }}>
-                {pack.isMegaPile ? `Play ${pack.words.length}-Sticker Mega Pile` : '2. Play Pile'}
-              </Text>
-            </Pressable>
+            {!pack.isMegaPile && (
+              <View style={{ flexDirection: 'row', gap: 8 }}>
+                <Pressable
+                  onPress={() => {
+                    hapticTap();
+                    setLastPlayedPack(pack.id);
+                    router.push(`/pick/${pack.id}`);
+                  }}
+                  style={({ pressed }) => ({
+                    flex: 1,
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 5,
+                    backgroundColor: COLORS.paper,
+                    borderRadius: 12,
+                    borderCurve: 'continuous',
+                    paddingVertical: 8,
+                    opacity: pressed ? 0.78 : 1,
+                  })}
+                >
+                  <Ionicons name="grid-outline" size={14} color={COLORS.ink} />
+                  <Text style={{ fontSize: 12, fontWeight: '700', color: COLORS.ink }}>
+                    Pick 3 / 6
+                  </Text>
+                </Pressable>
+
+                <Pressable
+                  onPress={() => {
+                    hapticTap();
+                    setLastPlayedPack(pack.id);
+                    router.push(`/spell/${pack.id}`);
+                  }}
+                  style={({ pressed }) => ({
+                    flex: 1,
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 5,
+                    backgroundColor: COLORS.paper,
+                    borderRadius: 12,
+                    borderCurve: 'continuous',
+                    paddingVertical: 8,
+                    opacity: pressed ? 0.78 : 1,
+                  })}
+                >
+                  <Ionicons name="create-outline" size={14} color={COLORS.ink} />
+                  <Text style={{ fontSize: 12, fontWeight: '700', color: COLORS.ink }}>
+                    Spell It
+                  </Text>
+                </Pressable>
+              </View>
+            )}
           </View>
         )}
       </View>
@@ -335,6 +399,79 @@ export default function HomeScreen() {
             </Pressable>
           </View>
         </View>
+
+        {/* FSRS Smart Review Banner (appears when words are due) */}
+        {dueWordIds.length > 0 && (
+          <View
+            style={{
+              backgroundColor: COLORS.indigoSoft,
+              borderRadius: 22,
+              borderCurve: 'continuous',
+              borderWidth: 1.5,
+              borderColor: '#C7D2FE',
+              padding: 16,
+              gap: 10,
+            }}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <Ionicons name="sparkles" size={18} color={COLORS.indigo} />
+                <Text style={{ fontSize: 15, fontWeight: '900', color: COLORS.ink }}>
+                  FSRS Smart Review
+                </Text>
+              </View>
+              <View
+                style={{
+                  backgroundColor: COLORS.indigo,
+                  paddingHorizontal: 9,
+                  paddingVertical: 3,
+                  borderRadius: 999,
+                }}
+              >
+                <Text style={{ fontSize: 11, fontWeight: '800', color: '#FFFFFF', fontVariant: ['tabular-nums'] }}>
+                  {dueWordIds.length} due
+                </Text>
+              </View>
+            </View>
+
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              <Pressable
+                onPress={() => {
+                  hapticTap();
+                  router.push('/pick/__due__');
+                }}
+                style={{
+                  flex: 1,
+                  backgroundColor: COLORS.indigo,
+                  borderRadius: 12,
+                  paddingVertical: 10,
+                  alignItems: 'center',
+                }}
+              >
+                <Text style={{ fontSize: 13, fontWeight: '800', color: '#FFFFFF' }}>
+                  Quick Pick Review
+                </Text>
+              </Pressable>
+              <Pressable
+                onPress={() => {
+                  hapticTap();
+                  router.push('/spell/__due__');
+                }}
+                style={{
+                  flex: 1,
+                  backgroundColor: COLORS.card,
+                  borderRadius: 12,
+                  paddingVertical: 10,
+                  alignItems: 'center',
+                }}
+              >
+                <Text style={{ fontSize: 13, fontWeight: '800', color: COLORS.indigo }}>
+                  Spell Review
+                </Text>
+              </Pressable>
+            </View>
+          </View>
+        )}
 
         {/* Jump Back In Hero Card */}
         <Pressable

@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BoardSurface } from '@/components/board-surface';
+import { CountdownBar } from '@/components/countdown-bar';
 import { StickerItem } from '@/components/sticker-item';
 import { TapBurst, type TapBurstEvent } from '@/components/tap-burst';
 import { getBoardTheme } from '@/data/boards';
@@ -63,6 +64,7 @@ export default function DailyPileScreen() {
   const lastDailyDate = useProgressStore((s) => s.lastDailyDate);
   const bestDailyScore = useProgressStore((s) => s.bestDailyScore);
   const recordDailyResult = useProgressStore((s) => s.recordDailyResult);
+  const reviewWordSRS = useProgressStore((s) => s.reviewWordSRS);
 
   const [started, setStarted] = useState(false);
   const [finished, setFinished] = useState(false);
@@ -136,6 +138,7 @@ export default function DailyPileScreen() {
     if (!hit) return;
 
     if (hit.wordId === target.id) {
+      reviewWordSRS(target.id, 'good');
       hapticImpact();
       const nextStreak = streak + 1;
       setScore((s) => s + 1);
@@ -168,6 +171,7 @@ export default function DailyPileScreen() {
         speakWord(nextSticker.word.word);
       }
     } else {
+      reviewWordSRS(target.id, 'again');
       playMiss();
       hapticError();
       setStreak(0);
@@ -245,44 +249,45 @@ export default function DailyPileScreen() {
               borderColor: COLORS.cardBorder,
               paddingHorizontal: 16,
               paddingVertical: 12,
-              flexDirection: 'row',
-              alignItems: 'center',
-              justifyContent: 'space-between',
+              gap: 10,
             }}
           >
-            <View
-              style={{
-                backgroundColor: timeLeft <= 10 ? COLORS.dangerSoft : COLORS.paper,
-                paddingHorizontal: 11,
-                paddingVertical: 6,
-                borderRadius: 999,
-              }}
-            >
-              <Text
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+              <View
                 style={{
-                  fontSize: 14,
-                  fontWeight: '800',
-                  color: timeLeft <= 10 ? COLORS.danger : COLORS.ink,
-                  fontVariant: ['tabular-nums'],
+                  backgroundColor: timeLeft <= 10 ? COLORS.dangerSoft : COLORS.paper,
+                  paddingHorizontal: 11,
+                  paddingVertical: 6,
+                  borderRadius: 999,
                 }}
               >
-                {timeLeft}s
+                <Text
+                  style={{
+                    fontSize: 14,
+                    fontWeight: '800',
+                    color: timeLeft <= 10 ? COLORS.danger : COLORS.ink,
+                    fontVariant: ['tabular-nums'],
+                  }}
+                >
+                  {timeLeft}s
+                </Text>
+              </View>
+
+              <Pressable
+                onPress={() => target && speakWord(target.word)}
+                style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}
+              >
+                <Ionicons name="volume-high" size={20} color={COLORS.coral} />
+                <Text style={{ fontSize: 24, fontWeight: '900', color: COLORS.ink }}>
+                  {target ? target.word.toUpperCase() : 'DONE'}
+                </Text>
+              </Pressable>
+
+              <Text style={{ fontSize: 15, fontWeight: '800', color: COLORS.mint, fontVariant: ['tabular-nums'] }}>
+                {score} pts
               </Text>
             </View>
-
-            <Pressable
-              onPress={() => target && speakWord(target.word)}
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}
-            >
-              <Ionicons name="volume-high" size={20} color={COLORS.coral} />
-              <Text style={{ fontSize: 24, fontWeight: '900', color: COLORS.ink }}>
-                {target ? target.word.toUpperCase() : 'DONE'}
-              </Text>
-            </Pressable>
-
-            <Text style={{ fontSize: 15, fontWeight: '800', color: COLORS.mint, fontVariant: ['tabular-nums'] }}>
-              {score} pts
-            </Text>
+            <CountdownBar remainingSec={timeLeft} totalSec={DAILY_DURATION_SEC} />
           </View>
         )}
 
