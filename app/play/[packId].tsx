@@ -33,6 +33,7 @@ import {
 } from '@/services/speech';
 import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
+import { FONTS } from '@/theme/typography';
 import type { GameMode, PlacedSticker, VocabWord } from '@/types/vocab';
 
 const BLITZ_DURATION_SEC = 45;
@@ -824,7 +825,8 @@ export default function PlayPileScreen() {
             ) : (
               <Text
                 style={{
-                  fontSize: 30,
+                  fontFamily: FONTS.display,
+                  fontSize: 31,
                   fontWeight: '900',
                   color: COLORS.ink,
                   letterSpacing: 0.4,

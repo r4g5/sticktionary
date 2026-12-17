@@ -14,6 +14,7 @@ import { MEDAL_META } from '@/engine/medals';
 import { hapticTap } from '@/services/speech';
 import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
+import { FONTS } from '@/theme/typography';
 import type { VocabPack } from '@/types/vocab';
 
 function formatBestTime(ms: number | null): string {
@@ -77,7 +78,7 @@ export default function CategoryScreen() {
               ? '#FCD34D'
               : COLORS.cardBorder,
           padding: 14,
-          opacity: pressed ? 0.85 : 1,
+          transform: [{ scale: pressed ? 0.97 : 1 }],
           boxShadow: '0 4px 14px rgba(30, 36, 48, 0.05)',
         })}
       >
@@ -271,7 +272,7 @@ export default function CategoryScreen() {
               })}
             </View>
             <View style={{ flex: 1, gap: 4 }}>
-              <Text style={{ fontSize: 22, fontWeight: '900', color: COLORS.ink }}>
+              <Text style={{ fontFamily: FONTS.display, fontSize: 23, fontWeight: '900', color: COLORS.ink }}>
                 {category.title}
               </Text>
               <Text style={{ fontSize: 13, color: COLORS.inkMuted, lineHeight: 18 }}>

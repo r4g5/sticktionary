@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BoardSurface } from '@/components/board-surface';
+import { FoilShimmer } from '@/components/foil-shimmer';
 import { getBoardTheme } from '@/data/boards';
 import { getAllLiveWords } from '@/data/packs';
 import { resolveStickerImage } from '@/data/style-skins';
@@ -20,6 +21,7 @@ import { playPeel, playStick } from '@/services/sounds';
 import { hapticSuccess, hapticTap, speakWord } from '@/services/speech';
 import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
+import { FONTS } from '@/theme/typography';
 import type { VocabWord } from '@/types/vocab';
 
 type DictionaryEntry = VocabWord & { packTitle: string; categoryId: string };
@@ -114,7 +116,7 @@ export default function SticktionaryScreen() {
         {/* Header */}
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <View>
-            <Text style={{ fontSize: 28, fontWeight: '900', color: COLORS.ink, letterSpacing: -0.5 }}>
+            <Text style={{ fontFamily: FONTS.display, fontSize: 28, fontWeight: '900', color: COLORS.ink, letterSpacing: -0.5 }}>
               Sticktionary
             </Text>
             <Text style={{ fontSize: 13, color: COLORS.inkMuted, fontWeight: '600' }}>
@@ -281,9 +283,11 @@ export default function SticktionaryScreen() {
                         padding: 10,
                         alignItems: 'center',
                         gap: 6,
-                        opacity: pressed ? 0.8 : 1,
+                        overflow: 'hidden',
+                        transform: [{ scale: pressed ? 0.95 : 1 }],
                       })}
                     >
+                      {foil && <FoilShimmer tier={foil} borderRadius={16} />}
                       {foil && (
                         <View style={{ position: 'absolute', top: 6, left: 7 }}>
                           <Text style={{ fontSize: 12 }}>{isGoldFoil ? '👑' : '✨'}</Text>

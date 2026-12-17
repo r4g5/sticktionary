@@ -21,6 +21,7 @@ import { hapticTap } from '@/services/speech';
 import { getDueWordIds, todayDateKey } from '@/services/srs';
 import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
+import { FONTS } from '@/theme/typography';
 import type { ArtStyleMeta, VocabPack } from '@/types/vocab';
 
 function formatBestTime(ms: number | null): string {
@@ -317,7 +318,7 @@ export default function HomeScreen() {
               }}
             />
             <View>
-              <Text style={{ fontSize: 28, fontWeight: '900', color: COLORS.ink, letterSpacing: -0.6 }}>
+              <Text style={{ fontFamily: FONTS.display, fontSize: 29, fontWeight: '900', color: COLORS.ink, letterSpacing: -0.5 }}>
                 Sticktionary
               </Text>
               <Text style={{ fontSize: 12.5, color: COLORS.inkMuted, fontWeight: '600' }}>
@@ -822,7 +823,7 @@ export default function HomeScreen() {
                     borderWidth: 1.5,
                     borderColor: trophyUnlocked ? '#F59E0B' : COLORS.cardBorder,
                     overflow: 'hidden',
-                    opacity: pressed ? 0.86 : 1,
+                    transform: [{ scale: pressed ? 0.96 : 1 }],
                     boxShadow: '0 5px 14px rgba(30, 36, 48, 0.06)',
                   })}
                 >
@@ -888,7 +889,7 @@ export default function HomeScreen() {
                   <View style={{ padding: 12, gap: 6 }}>
                     <Text
                       numberOfLines={1}
-                      style={{ fontSize: 15, fontWeight: '900', color: COLORS.ink }}
+                      style={{ fontFamily: FONTS.bold, fontSize: 15, fontWeight: '900', color: COLORS.ink }}
                     >
                       {category.title}
                     </Text>

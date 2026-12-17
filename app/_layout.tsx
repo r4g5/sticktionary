@@ -1,3 +1,9 @@
+import {
+  Nunito_700Bold,
+  Nunito_800ExtraBold,
+  Nunito_900Black,
+  useFonts,
+} from '@expo-google-fonts/nunito';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -6,16 +12,23 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppErrorBoundary } from '@/components/app-error-boundary';
 import { COLORS } from '@/theme/colors';
+import { FONTS } from '@/theme/typography';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 export default function RootLayout() {
+  const [fontsLoaded] = useFonts({
+    Nunito_700Bold,
+    Nunito_800ExtraBold,
+    Nunito_900Black,
+  });
+
   useEffect(() => {
     const timer = setTimeout(() => {
       SplashScreen.hideAsync().catch(() => {});
-    }, 120);
+    }, fontsLoaded ? 80 : 600);
     return () => clearTimeout(timer);
-  }, []);
+  }, [fontsLoaded]);
 
   return (
     <AppErrorBoundary>
@@ -27,7 +40,7 @@ export default function RootLayout() {
             headerStyle: { backgroundColor: COLORS.paper },
             headerTintColor: COLORS.ink,
             headerShadowVisible: false,
-            headerTitleStyle: { fontWeight: '800', fontSize: 18 },
+            headerTitleStyle: { fontFamily: FONTS.bold, fontWeight: '800', fontSize: 19 },
             contentStyle: { backgroundColor: COLORS.paper },
           }}
         >

@@ -19,7 +19,8 @@
           "imageWidth": 200
         }
       ],
-      "expo-audio"
+      "expo-audio",
+      "expo-font"
     ],
     "ios": {
       "supportsTablet": true,

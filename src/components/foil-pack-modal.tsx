@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Modal, Pressable, Text, View } from 'react-native';
+import { FoilShimmer } from '@/components/foil-shimmer';
 import { getAllLiveWords } from '@/data/packs';
 import { resolveStickerImage } from '@/data/style-skins';
 import type { FoilTier } from '@/engine/daily-quests';
@@ -9,6 +10,7 @@ import { playCombo, playPeel, playStick, playWin } from '@/services/sounds';
 import { hapticImpact, hapticSuccess, hapticTap, playPraise, speakWord } from '@/services/speech';
 import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
+import { FONTS } from '@/theme/typography';
 
 const TROPHY_STICKER = require('../../assets/stickers/indie-vinyl/sports-gear/trophy.webp');
 
@@ -133,7 +135,7 @@ export function FoilPackModal({ visible, onClose }: FoilPackModalProps) {
                 </Text>
               </View>
 
-              <Text style={{ fontSize: 23, fontWeight: '900', color: COLORS.ink, textAlign: 'center' }}>
+              <Text style={{ fontFamily: FONTS.display, fontSize: 24, fontWeight: '900', color: COLORS.ink, textAlign: 'center' }}>
                 Mystery Foil Blind-Bag!
               </Text>
               <Text style={{ fontSize: 13.5, color: COLORS.inkMuted, textAlign: 'center', lineHeight: 19 }}>
@@ -162,6 +164,7 @@ export function FoilPackModal({ visible, onClose }: FoilPackModalProps) {
                     boxShadow: '0 14px 30px rgba(109, 40, 217, 0.4)',
                   })}
                 >
+                  <FoilShimmer tier="gold" borderRadius={22} />
                   <View
                     style={{
                       position: 'absolute',
@@ -253,6 +256,7 @@ export function FoilPackModal({ visible, onClose }: FoilPackModalProps) {
                     : '0 10px 28px rgba(99, 102, 241, 0.35)',
                 }}
               >
+                <FoilShimmer tier={revealed.tier} borderRadius={26} />
                 {revealedWord && (
                   <Image
                     source={resolveStickerImage(revealedWord, activeStyle)}
@@ -269,7 +273,7 @@ export function FoilPackModal({ visible, onClose }: FoilPackModalProps) {
               </Animated.View>
 
               <View style={{ alignItems: 'center', gap: 2 }}>
-                <Text style={{ fontSize: 24, fontWeight: '900', color: COLORS.ink }}>
+                <Text style={{ fontFamily: FONTS.display, fontSize: 26, fontWeight: '900', color: COLORS.ink }}>
                   {revealedWord?.word ?? revealed.wordId}
                 </Text>
                 <Text style={{ fontSize: 13, fontWeight: '600', color: COLORS.inkMuted }}>
