@@ -9,6 +9,8 @@ import Animated, {
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
+import { resolveStickerImage } from '@/data/style-skins';
+import { useProgressStore } from '@/store/use-progress-store';
 import type { PlacedSticker } from '@/types/vocab';
 
 interface StickerItemProps {
@@ -26,6 +28,7 @@ export const StickerItem = React.memo(function StickerItem({
   isHintPulse,
   isDragging = false,
 }: StickerItemProps) {
+  const activeStyle = useProgressStore((s) => s.activeStyle);
   const scale = useSharedValue(0.45);
   const opacity = useSharedValue(0);
   const shakeX = useSharedValue(0);
@@ -104,7 +107,7 @@ export const StickerItem = React.memo(function StickerItem({
       ]}
     >
       <Image
-        source={sticker.word.image}
+        source={resolveStickerImage(sticker.word, activeStyle)}
         contentFit="contain"
         style={{
           width: '100%',

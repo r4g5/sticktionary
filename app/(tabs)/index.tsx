@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { FoilPackModal } from '@/components/foil-pack-modal';
 import { OnboardingModal } from '@/components/onboarding-modal';
 import { getAllLiveWords, getPackById, getPacksForCategory, VOCAB_CATEGORIES } from '@/data/packs';
+import { resolveStickerImage } from '@/data/style-skins';
 import { ART_STYLES } from '@/data/styles';
 import { getDailyQuests } from '@/engine/daily-quests';
 import { MEDAL_META } from '@/engine/medals';
@@ -40,6 +41,7 @@ export default function HomeScreen() {
   const totalStars = useProgressStore((s) => s.getTotalStars());
 
   const [foilModalOpen, setFoilModalOpen] = useState(false);
+  const [levelFilter, setLevelFilter] = useState<'all' | 'A1' | 'A2' | 'B1+'>('all');
   const todayKey = todayDateKey();
   const dailyQuests = useMemo(
     () => getDailyQuests(dailyQuestsRaw, todayKey),
@@ -163,7 +165,7 @@ export default function HomeScreen() {
                   return (
                     <Image
                       key={w.id}
-                      source={w.image}
+                      source={resolveStickerImage(w, activeStyle)}
                       contentFit="contain"
                       style={{
                         position: 'absolute',
@@ -709,12 +711,74 @@ export default function HomeScreen() {
           </ScrollView>
         </View>
 
+        {/* CEFR Level Filter Bar */}
+        <View style={{ gap: 8 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 12, fontWeight: '800', color: COLORS.inkMuted, letterSpacing: 0.8 }}>
+              BROWSE BY LEVEL
+            </Text>
+            <Text style={{ fontSize: 12, color: COLORS.inkMuted }}>
+              {allLiveWordIds.length} stickers live
+            </Text>
+          </View>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            {(
+              [
+                { id: 'all', label: 'All Packs' },
+                { id: 'A1', label: 'A1 Starter' },
+                { id: 'A2', label: 'A2 Explorer' },
+                { id: 'B1+', label: 'B1+ Bonus' },
+              ] as const
+            ).map((opt) => {
+              const active = levelFilter === opt.id;
+              return (
+                <Pressable
+                  key={opt.id}
+                  onPress={() => {
+                    hapticTap();
+                    setLevelFilter(opt.id);
+                  }}
+                  style={{
+                    flex: 1,
+                    alignItems: 'center',
+                    paddingVertical: 8,
+                    borderRadius: 12,
+                    borderCurve: 'continuous',
+                    borderWidth: 1.5,
+                    borderColor: active ? COLORS.coral : COLORS.cardBorder,
+                    backgroundColor: active ? COLORS.coralSoft : COLORS.card,
+                  }}
+                >
+                  <Text
+                    style={{
+                      fontSize: 12,
+                      fontWeight: active ? '900' : '700',
+                      color: active ? COLORS.coral : COLORS.inkMuted,
+                    }}
+                  >
+                    {opt.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+
         {/* Collapsible Vocabulary Categories */}
         <View style={{ gap: 14 }}>
           {VOCAB_CATEGORIES.map((category) => {
-            const packs = getPacksForCategory(category.id);
+            const allCatPacks = getPacksForCategory(category.id);
+            const packs =
+              levelFilter === 'all'
+                ? allCatPacks
+                : allCatPacks.filter((p) => {
+                    if (levelFilter === 'A1') return p.level === 'A1';
+                    if (levelFilter === 'A2') return p.level === 'A2';
+                    return p.level === 'B1' || p.level === 'B2' || p.isBonusAdvanced || p.isMegaPile;
+                  });
+            if (packs.length === 0) return null;
             const isOpen = !!expanded[category.id];
-            const livePacks = packs.filter((p) => p.availableNow && !p.isMegaPile);
+            const livePacks = allCatPacks.filter((p) => p.availableNow && !p.isMegaPile);
             const uniqueLiveWordIds = Array.from(
               new Set(livePacks.flatMap((p) => p.words.map((w) => w.id))),
             );

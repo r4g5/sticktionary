@@ -9,39 +9,39 @@ const spaceManifest = spaceManifestRaw as ManifestMap;
 const dinoManifest = dinoManifestRaw as ManifestMap;
 
 const GARDEN_PLANTS_WORDS: VocabWord[] = [
-  buildWord(gardenManifest, 'sunflower', 'Sunflower', '/ˈsʌn.flaʊ.ər/', 'The tall yellow sunflower turned toward the morning sun.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/sunflower.png')),
-  buildWord(gardenManifest, 'rose', 'Rose', '/rəʊz/', 'A fragrant red rose bloomed beside the garden gate.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/rose.png')),
-  buildWord(gardenManifest, 'cactus', 'Cactus', '/ˈkæk.təs/', 'A spiky green cactus needs very little water to grow.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/cactus.png')),
-  buildWord(gardenManifest, 'tulip', 'Tulip', '/ˈtjuː.lɪp/', 'Bright pink tulips appear in the park every spring.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/tulip.png')),
-  buildWord(gardenManifest, 'daisy', 'Daisy', '/ˈdeɪ.zi/', 'She picked a cheerful white daisy from the meadow.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/daisy.png')),
-  buildWord(gardenManifest, 'acorn', 'Acorn', '/ˈeɪ.kɔːn/', 'A brown oak acorn fell onto the mossy forest floor.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/acorn.png')),
-  buildWord(gardenManifest, 'leaf', 'Leaf', '/liːf/', 'An orange maple leaf drifted gently down in autumn.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/leaf.png')),
-  buildWord(gardenManifest, 'pinecone', 'Pinecone', '/ˈpaɪn.kəʊn/', 'We collected smooth brown pinecones along the mountain trail.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/pinecone.png')),
-  buildWord(gardenManifest, 'clover', 'Clover', '/ˈkləʊ.vər/', 'Finding a green four-leaf clover is a sign of good luck.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/clover.png')),
+  buildWord(gardenManifest, 'sunflower', 'Sunflower', '/ˈsʌn.flaʊ.ər/', 'The tall yellow sunflower turned toward the morning sun.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/sunflower.webp')),
+  buildWord(gardenManifest, 'rose', 'Rose', '/rəʊz/', 'A fragrant red rose bloomed beside the garden gate.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/rose.webp')),
+  buildWord(gardenManifest, 'cactus', 'Cactus', '/ˈkæk.təs/', 'A spiky green cactus needs very little water to grow.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/cactus.webp')),
+  buildWord(gardenManifest, 'tulip', 'Tulip', '/ˈtjuː.lɪp/', 'Bright pink tulips appear in the park every spring.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/tulip.webp')),
+  buildWord(gardenManifest, 'daisy', 'Daisy', '/ˈdeɪ.zi/', 'She picked a cheerful white daisy from the meadow.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/daisy.webp')),
+  buildWord(gardenManifest, 'acorn', 'Acorn', '/ˈeɪ.kɔːn/', 'A brown oak acorn fell onto the mossy forest floor.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/acorn.webp')),
+  buildWord(gardenManifest, 'leaf', 'Leaf', '/liːf/', 'An orange maple leaf drifted gently down in autumn.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/leaf.webp')),
+  buildWord(gardenManifest, 'pinecone', 'Pinecone', '/ˈpaɪn.kəʊn/', 'We collected smooth brown pinecones along the mountain trail.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/pinecone.webp')),
+  buildWord(gardenManifest, 'clover', 'Clover', '/ˈkləʊ.vər/', 'Finding a green four-leaf clover is a sign of good luck.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/clover.webp')),
 ];
 
 const SPACE_COSMOS_WORDS: VocabWord[] = [
-  buildWord(spaceManifest, 'rocket', 'Rocket', '/ˈrɒk.ɪt/', 'The silver rocket blasted off into the starry sky.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/rocket.png')),
-  buildWord(spaceManifest, 'astronaut', 'Astronaut', '/ˈæs.trə.nɔːt/', 'An astronaut waved from outside the space station.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/astronaut.png')),
-  buildWord(spaceManifest, 'satellite', 'Satellite', '/ˈsæt.əl.aɪt/', 'The solar-powered satellite orbits high above Earth.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/satellite.png')),
-  buildWord(spaceManifest, 'planet', 'Planet', '/ˈplæn.ɪt/', 'Saturn is a golden gas planet with wide icy rings.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/planet.png')),
-  buildWord(spaceManifest, 'asteroid', 'Asteroid', '/ˈæs.tər.ɔɪd/', 'A cratered rocky asteroid drifted quietly through space.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/asteroid.png')),
-  buildWord(spaceManifest, 'ufo', 'UFO', '/ˌjuː.efˈəʊ/', 'The glowing green UFO hovered silently in the sci-fi movie.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/ufo.png')),
-  buildWord(spaceManifest, 'rover', 'Rover', '/ˈrəʊ.vər/', 'The robotic rover rolled slowly across the red Martian dust.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/rover.png')),
-  buildWord(spaceManifest, 'nebula', 'Nebula', '/ˈneb.jʊ.lə/', 'New stars are born inside a swirling purple nebula.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/nebula.png')),
-  buildWord(spaceManifest, 'eclipse', 'Eclipse', '/ɪˈklɪps/', 'Everyone watched the golden ring of the solar eclipse.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/eclipse.png')),
+  buildWord(spaceManifest, 'rocket', 'Rocket', '/ˈrɒk.ɪt/', 'The silver rocket blasted off into the starry sky.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/rocket.webp')),
+  buildWord(spaceManifest, 'astronaut', 'Astronaut', '/ˈæs.trə.nɔːt/', 'An astronaut waved from outside the space station.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/astronaut.webp')),
+  buildWord(spaceManifest, 'satellite', 'Satellite', '/ˈsæt.əl.aɪt/', 'The solar-powered satellite orbits high above Earth.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/satellite.webp')),
+  buildWord(spaceManifest, 'planet', 'Planet', '/ˈplæn.ɪt/', 'Saturn is a golden gas planet with wide icy rings.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/planet.webp')),
+  buildWord(spaceManifest, 'asteroid', 'Asteroid', '/ˈæs.tər.ɔɪd/', 'A cratered rocky asteroid drifted quietly through space.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/asteroid.webp')),
+  buildWord(spaceManifest, 'ufo', 'UFO', '/ˌjuː.efˈəʊ/', 'The glowing green UFO hovered silently in the sci-fi movie.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/ufo.webp')),
+  buildWord(spaceManifest, 'rover', 'Rover', '/ˈrəʊ.vər/', 'The robotic rover rolled slowly across the red Martian dust.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/rover.webp')),
+  buildWord(spaceManifest, 'nebula', 'Nebula', '/ˈneb.jʊ.lə/', 'New stars are born inside a swirling purple nebula.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/nebula.webp')),
+  buildWord(spaceManifest, 'eclipse', 'Eclipse', '/ɪˈklɪps/', 'Everyone watched the golden ring of the solar eclipse.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/eclipse.webp')),
 ];
 
 const DINOSAURS_PREHISTORIC_WORDS: VocabWord[] = [
-  buildWord(dinoManifest, 'trex', 'T-Rex', '/ˌtiːˈreks/', 'The giant green T-Rex was a famous prehistoric predator.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/trex.png')),
-  buildWord(dinoManifest, 'triceratops', 'Triceratops', '/traɪˈser.ə.tɒps/', 'A Triceratops had three sharp horns and a wide frill.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/triceratops.png')),
-  buildWord(dinoManifest, 'stegosaurus', 'Stegosaurus', '/ˌsteɡ.əˈsɔː.rəs/', 'The Stegosaurus had rows of bony plates along its back.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/stegosaurus.png')),
-  buildWord(dinoManifest, 'pterodactyl', 'Pterodactyl', '/ˌter.əˈdæk.tɪl/', 'A winged Pterodactyl glided high above ancient cliffs.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/pterodactyl.png')),
-  buildWord(dinoManifest, 'mammoth', 'Mammoth', '/ˈmæm.əθ/', 'The woolly mammoth had thick fur and huge curved tusks.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/mammoth.png')),
-  buildWord(dinoManifest, 'sabertooth', 'Saber-tooth', '/ˈseɪ.bə.tuːθ/', 'A prehistoric saber-tooth cat hunted during the Ice Age.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/sabertooth.png')),
-  buildWord(dinoManifest, 'amber', 'Amber', '/ˈæm.bər/', 'An ancient insect was preserved inside glowing golden amber.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/amber.png')),
-  buildWord(dinoManifest, 'footprint', 'Footprint', '/ˈfʊt.prɪnt/', 'Scientists discovered a three-toed dinosaur footprint in rock.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/footprint.png')),
-  buildWord(dinoManifest, 'skeleton', 'Skeleton', '/ˈskel.ɪ.tən/', 'A huge dinosaur skeleton stood in the museum hall.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/skeleton.png')),
+  buildWord(dinoManifest, 'trex', 'T-Rex', '/ˌtiːˈreks/', 'The giant green T-Rex was a famous prehistoric predator.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/trex.webp')),
+  buildWord(dinoManifest, 'triceratops', 'Triceratops', '/traɪˈser.ə.tɒps/', 'A Triceratops had three sharp horns and a wide frill.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/triceratops.webp')),
+  buildWord(dinoManifest, 'stegosaurus', 'Stegosaurus', '/ˌsteɡ.əˈsɔː.rəs/', 'The Stegosaurus had rows of bony plates along its back.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/stegosaurus.webp')),
+  buildWord(dinoManifest, 'pterodactyl', 'Pterodactyl', '/ˌter.əˈdæk.tɪl/', 'A winged Pterodactyl glided high above ancient cliffs.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/pterodactyl.webp')),
+  buildWord(dinoManifest, 'mammoth', 'Mammoth', '/ˈmæm.əθ/', 'The woolly mammoth had thick fur and huge curved tusks.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/mammoth.webp')),
+  buildWord(dinoManifest, 'sabertooth', 'Saber-tooth', '/ˈseɪ.bə.tuːθ/', 'A prehistoric saber-tooth cat hunted during the Ice Age.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/sabertooth.webp')),
+  buildWord(dinoManifest, 'amber', 'Amber', '/ˈæm.bər/', 'An ancient insect was preserved inside glowing golden amber.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/amber.webp')),
+  buildWord(dinoManifest, 'footprint', 'Footprint', '/ˈfʊt.prɪnt/', 'Scientists discovered a three-toed dinosaur footprint in rock.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/footprint.webp')),
+  buildWord(dinoManifest, 'skeleton', 'Skeleton', '/ˈskel.ɪ.tən/', 'A huge dinosaur skeleton stood in the museum hall.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/skeleton.webp')),
 ];
 
 export const GARDEN_SPACE_PACKS: VocabPack[] = [

@@ -19,7 +19,7 @@ const DEMO_STICKERS = [
   {
     id: 'pizza',
     label: 'Pizza',
-    image: require('../../assets/stickers/indie-vinyl/meals-and-street-food/pizza.png'),
+    image: require('../../assets/stickers/indie-vinyl/meals-and-street-food/pizza.webp'),
     left: 26,
     top: 24,
     rot: '-14deg',
@@ -27,7 +27,7 @@ const DEMO_STICKERS = [
   {
     id: 'fox',
     label: 'Fox',
-    image: require('../../assets/stickers/indie-vinyl/wild-and-forest/fox.png'),
+    image: require('../../assets/stickers/indie-vinyl/wild-and-forest/fox.webp'),
     left: 168,
     top: 22,
     rot: '12deg',
@@ -35,7 +35,7 @@ const DEMO_STICKERS = [
   {
     id: 'apple',
     label: 'Apple',
-    image: require('../../assets/stickers/indie-vinyl/fruit-and-veg/apple.png'),
+    image: require('../../assets/stickers/indie-vinyl/fruit-and-veg/apple.webp'),
     left: 94,
     top: 96,
     rot: '-6deg',
@@ -43,7 +43,7 @@ const DEMO_STICKERS = [
   {
     id: 'donut',
     label: 'Donut',
-    image: require('../../assets/stickers/indie-vinyl/cafe-and-bakery/donut.png'),
+    image: require('../../assets/stickers/indie-vinyl/cafe-and-bakery/donut.webp'),
     left: 184,
     top: 138,
     rot: '18deg',

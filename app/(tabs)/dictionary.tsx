@@ -15,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { BoardSurface } from '@/components/board-surface';
 import { getBoardTheme } from '@/data/boards';
 import { getAllLiveWords } from '@/data/packs';
+import { resolveStickerImage } from '@/data/style-skins';
 import { playPeel, playStick } from '@/services/sounds';
 import { hapticSuccess, hapticTap, speakWord } from '@/services/speech';
 import { useProgressStore } from '@/store/use-progress-store';
@@ -30,6 +31,7 @@ export default function SticktionaryScreen() {
     [allWords],
   );
 
+  const activeStyle = useProgressStore((s) => s.activeStyle);
   const activeBoard = useProgressStore((s) => s.activeBoard);
   const boardTheme = getBoardTheme(activeBoard);
   const masteredIds = useProgressStore((s) => s.getAllMasteredWordIds());
@@ -293,7 +295,7 @@ export default function SticktionaryScreen() {
                         </View>
                       )}
                       <Image
-                        source={w.image}
+                        source={resolveStickerImage(w, activeStyle)}
                         contentFit="contain"
                         style={{ width: 64, height: 64 }}
                       />
@@ -512,7 +514,7 @@ export default function SticktionaryScreen() {
                       }}
                     >
                       <Image
-                        source={w.image}
+                        source={resolveStickerImage(w, activeStyle)}
                         contentFit="contain"
                         style={{
                           width: 96,

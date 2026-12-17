@@ -167,8 +167,8 @@ def main():
         crop[~keep_mask] = [0, 0, 0, 0]
 
         pil_img = Image.fromarray(crop, mode="RGBA")
-        out_file = os.path.join(out_dir, f"{word_id}.png")
-        pil_img.save(out_file)
+        out_file = os.path.join(out_dir, f"{word_id}.webp")
+        pil_img.save(out_file, format="WEBP", quality=90, method=4)
 
         manifest[word_id] = {
             "width": pil_img.width,
@@ -176,7 +176,7 @@ def main():
             "hitmaskSize": 32,
             "hitmaskHex": make_hitmask(crop[:, :, 3], size=32),
         }
-        print(f"  [OK] {word_id}.png ({pil_img.width}x{pil_img.height})")
+        print(f"  [OK] {word_id}.webp ({pil_img.width}x{pil_img.height})")
 
     manifest_path = os.path.join(out_dir, "manifest.json")
     with open(manifest_path, "w", encoding="utf-8") as f:

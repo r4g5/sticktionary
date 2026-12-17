@@ -3,6 +3,7 @@ import { Image } from 'expo-image';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Modal, Pressable, Text, View } from 'react-native';
 import { getAllLiveWords } from '@/data/packs';
+import { resolveStickerImage } from '@/data/style-skins';
 import type { FoilTier } from '@/engine/daily-quests';
 import { playCombo, playPeel, playStick, playWin } from '@/services/sounds';
 import { hapticImpact, hapticSuccess, hapticTap, playPraise, speakWord } from '@/services/speech';
@@ -19,6 +20,7 @@ export function FoilPackModal({ visible, onClose }: FoilPackModalProps) {
   const allWordIds = useMemo(() => allWords.map((w) => w.id), [allWords]);
   const wordById = useMemo(() => new Map(allWords.map((w) => [w.id, w])), [allWords]);
 
+  const activeStyle = useProgressStore((s) => s.activeStyle);
   const unopenedFoilPacks = useProgressStore((s) => s.unopenedFoilPacks ?? 0);
   const openFoilPack = useProgressStore((s) => s.openFoilPack);
   const addStickerToBook = useProgressStore((s) => s.addStickerToBook);
@@ -243,7 +245,7 @@ export function FoilPackModal({ visible, onClose }: FoilPackModalProps) {
               >
                 {revealedWord && (
                   <Image
-                    source={revealedWord.image}
+                    source={resolveStickerImage(revealedWord, activeStyle)}
                     contentFit="contain"
                     style={{ width: 130, height: 130 }}
                   />

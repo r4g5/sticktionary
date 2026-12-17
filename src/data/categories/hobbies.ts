@@ -9,39 +9,39 @@ const musicArtManifest = musicArtManifestRaw as ManifestMap;
 const rareManifest = rareInstrumentsManifestRaw as ManifestMap;
 
 const SPORTS_GEAR_WORDS: VocabWord[] = [
-  buildWord(sportsManifest, 'basketball', 'Basketball', '/ˈbɑː.skɪt.bɔːl/', 'He bounced the orange basketball across the court.', require('../../../assets/stickers/indie-vinyl/sports-gear/basketball.png')),
-  buildWord(sportsManifest, 'football', 'Football', '/ˈfʊt.bɔːl/', 'She kicked the football straight into the top corner.', require('../../../assets/stickers/indie-vinyl/sports-gear/football.png')),
-  buildWord(sportsManifest, 'tennis', 'Tennis', '/ˈten.ɪs/', 'Grab your racket for a quick game of tennis.', require('../../../assets/stickers/indie-vinyl/sports-gear/tennis.png')),
-  buildWord(sportsManifest, 'skateboard', 'Skateboard', '/ˈskeɪt.bɔːd/', 'He practiced jumping curbs on his colorful skateboard.', require('../../../assets/stickers/indie-vinyl/sports-gear/skateboard.png')),
-  buildWord(sportsManifest, 'helmet', 'Helmet', '/ˈhel.mɪt/', 'Always buckle your red helmet before riding a bike.', require('../../../assets/stickers/indie-vinyl/sports-gear/helmet.png')),
-  buildWord(sportsManifest, 'trophy', 'Trophy', '/ˈtrəʊ.fi/', 'The winning team lifted the golden trophy together.', require('../../../assets/stickers/indie-vinyl/sports-gear/trophy.png')),
-  buildWord(sportsManifest, 'dumbbell', 'Dumbbell', '/ˈdʌm.bel/', 'She lifted a light dumbbell during her morning workout.', require('../../../assets/stickers/indie-vinyl/sports-gear/dumbbell.png')),
-  buildWord(sportsManifest, 'surfboard', 'Surfboard', '/ˈsɜːf.bɔːd/', 'Wax the surfboard before paddling out to the waves.', require('../../../assets/stickers/indie-vinyl/sports-gear/surfboard.png')),
-  buildWord(sportsManifest, 'whistle', 'Whistle', '/ˈwɪs.əl/', 'The referee blew the silver whistle to end the match.', require('../../../assets/stickers/indie-vinyl/sports-gear/whistle.png')),
+  buildWord(sportsManifest, 'basketball', 'Basketball', '/ˈbɑː.skɪt.bɔːl/', 'He bounced the orange basketball across the court.', require('../../../assets/stickers/indie-vinyl/sports-gear/basketball.webp')),
+  buildWord(sportsManifest, 'football', 'Football', '/ˈfʊt.bɔːl/', 'She kicked the football straight into the top corner.', require('../../../assets/stickers/indie-vinyl/sports-gear/football.webp')),
+  buildWord(sportsManifest, 'tennis', 'Tennis', '/ˈten.ɪs/', 'Grab your racket for a quick game of tennis.', require('../../../assets/stickers/indie-vinyl/sports-gear/tennis.webp')),
+  buildWord(sportsManifest, 'skateboard', 'Skateboard', '/ˈskeɪt.bɔːd/', 'He practiced jumping curbs on his colorful skateboard.', require('../../../assets/stickers/indie-vinyl/sports-gear/skateboard.webp')),
+  buildWord(sportsManifest, 'helmet', 'Helmet', '/ˈhel.mɪt/', 'Always buckle your red helmet before riding a bike.', require('../../../assets/stickers/indie-vinyl/sports-gear/helmet.webp')),
+  buildWord(sportsManifest, 'trophy', 'Trophy', '/ˈtrəʊ.fi/', 'The winning team lifted the golden trophy together.', require('../../../assets/stickers/indie-vinyl/sports-gear/trophy.webp')),
+  buildWord(sportsManifest, 'dumbbell', 'Dumbbell', '/ˈdʌm.bel/', 'She lifted a light dumbbell during her morning workout.', require('../../../assets/stickers/indie-vinyl/sports-gear/dumbbell.webp')),
+  buildWord(sportsManifest, 'surfboard', 'Surfboard', '/ˈsɜːf.bɔːd/', 'Wax the surfboard before paddling out to the waves.', require('../../../assets/stickers/indie-vinyl/sports-gear/surfboard.webp')),
+  buildWord(sportsManifest, 'whistle', 'Whistle', '/ˈwɪs.əl/', 'The referee blew the silver whistle to end the match.', require('../../../assets/stickers/indie-vinyl/sports-gear/whistle.webp')),
 ];
 
 const MUSIC_ART_WORDS: VocabWord[] = [
-  buildWord(musicArtManifest, 'guitar', 'Guitar', '/ɡɪˈtɑːr/', 'She strummed a warm chord on her acoustic guitar.', require('../../../assets/stickers/indie-vinyl/music-and-art/guitar.png')),
-  buildWord(musicArtManifest, 'piano', 'Piano', '/piˈæn.əʊ/', 'A black grand piano stood at the center of the stage.', require('../../../assets/stickers/indie-vinyl/music-and-art/piano.png')),
-  buildWord(musicArtManifest, 'drum', 'Drum', '/drʌm/', 'The drummer kept a steady rhythm on the red snare drum.', require('../../../assets/stickers/indie-vinyl/music-and-art/drum.png')),
-  buildWord(musicArtManifest, 'violin', 'Violin', '/ˌvaɪ.əˈlɪn/', 'He tuned the four strings of his wooden violin.', require('../../../assets/stickers/indie-vinyl/music-and-art/violin.png')),
-  buildWord(musicArtManifest, 'microphone', 'Microphone', '/ˈmaɪ.krə.fəʊn/', 'Speak clearly into the silver studio microphone.', require('../../../assets/stickers/indie-vinyl/music-and-art/microphone.png')),
-  buildWord(musicArtManifest, 'palette', 'Palette', '/ˈpæl.ət/', 'The artist mixed blue and yellow paint on her palette.', require('../../../assets/stickers/indie-vinyl/music-and-art/palette.png')),
-  buildWord(musicArtManifest, 'paintbrush', 'Paintbrush', '/ˈpeɪnt.brʌʃ/', 'Rinse the paintbrush in clean water after painting.', require('../../../assets/stickers/indie-vinyl/music-and-art/paintbrush.png')),
-  buildWord(musicArtManifest, 'easel', 'Easel', '/ˈiː.zəl/', 'A bright canvas rested on the wooden studio easel.', require('../../../assets/stickers/indie-vinyl/music-and-art/easel.png')),
-  buildWord(musicArtManifest, 'trumpet', 'Trumpet', '/ˈtrʌm.pɪt/', 'The jazz musician played a lively solo on his trumpet.', require('../../../assets/stickers/indie-vinyl/music-and-art/trumpet.png')),
+  buildWord(musicArtManifest, 'guitar', 'Guitar', '/ɡɪˈtɑːr/', 'She strummed a warm chord on her acoustic guitar.', require('../../../assets/stickers/indie-vinyl/music-and-art/guitar.webp')),
+  buildWord(musicArtManifest, 'piano', 'Piano', '/piˈæn.əʊ/', 'A black grand piano stood at the center of the stage.', require('../../../assets/stickers/indie-vinyl/music-and-art/piano.webp')),
+  buildWord(musicArtManifest, 'drum', 'Drum', '/drʌm/', 'The drummer kept a steady rhythm on the red snare drum.', require('../../../assets/stickers/indie-vinyl/music-and-art/drum.webp')),
+  buildWord(musicArtManifest, 'violin', 'Violin', '/ˌvaɪ.əˈlɪn/', 'He tuned the four strings of his wooden violin.', require('../../../assets/stickers/indie-vinyl/music-and-art/violin.webp')),
+  buildWord(musicArtManifest, 'microphone', 'Microphone', '/ˈmaɪ.krə.fəʊn/', 'Speak clearly into the silver studio microphone.', require('../../../assets/stickers/indie-vinyl/music-and-art/microphone.webp')),
+  buildWord(musicArtManifest, 'palette', 'Palette', '/ˈpæl.ət/', 'The artist mixed blue and yellow paint on her palette.', require('../../../assets/stickers/indie-vinyl/music-and-art/palette.webp')),
+  buildWord(musicArtManifest, 'paintbrush', 'Paintbrush', '/ˈpeɪnt.brʌʃ/', 'Rinse the paintbrush in clean water after painting.', require('../../../assets/stickers/indie-vinyl/music-and-art/paintbrush.webp')),
+  buildWord(musicArtManifest, 'easel', 'Easel', '/ˈiː.zəl/', 'A bright canvas rested on the wooden studio easel.', require('../../../assets/stickers/indie-vinyl/music-and-art/easel.webp')),
+  buildWord(musicArtManifest, 'trumpet', 'Trumpet', '/ˈtrʌm.pɪt/', 'The jazz musician played a lively solo on his trumpet.', require('../../../assets/stickers/indie-vinyl/music-and-art/trumpet.webp')),
 ];
 
 const RARE_INSTRUMENTS_WORDS: VocabWord[] = [
-  buildWord(rareManifest, 'accordion', 'Accordion', '/əˈkɔː.di.ən/', 'A street musician played folk tunes on a red accordion.', require('../../../assets/stickers/indie-vinyl/rare-instruments/accordion.png')),
-  buildWord(rareManifest, 'harp', 'Harp', '/hɑːp/', 'Gentle golden notes echoed as she plucked the harp.', require('../../../assets/stickers/indie-vinyl/rare-instruments/harp.png')),
-  buildWord(rareManifest, 'banjo', 'Banjo', '/ˈbæn.dʒəʊ/', 'The upbeat country song featured a bright banjo melody.', require('../../../assets/stickers/indie-vinyl/rare-instruments/banjo.png')),
-  buildWord(rareManifest, 'saxophone', 'Saxophone', '/ˈsæk.sə.fəʊn/', 'Smooth brass tones floated from the golden saxophone.', require('../../../assets/stickers/indie-vinyl/rare-instruments/saxophone.png')),
-  buildWord(rareManifest, 'xylophone', 'Xylophone', '/ˈzaɪ.lə.fəʊn/', 'Tap the rainbow bars of the xylophone with wooden mallets.', require('../../../assets/stickers/indie-vinyl/rare-instruments/xylophone.png')),
-  buildWord(rareManifest, 'tambourine', 'Tambourine', '/ˌtæm.bəˈriːn/', 'She shook the tambourine in time with the chorus.', require('../../../assets/stickers/indie-vinyl/rare-instruments/tambourine.png')),
-  buildWord(rareManifest, 'bagpipes', 'Bagpipes', '/ˈbæɡ.paɪps/', 'Traditional tartan bagpipes echoed across the highland valley.', require('../../../assets/stickers/indie-vinyl/rare-instruments/bagpipes.png')),
-  buildWord(rareManifest, 'cello', 'Cello', '/ˈtʃel.əʊ/', 'The deep, warm voice of the cello filled the concert hall.', require('../../../assets/stickers/indie-vinyl/rare-instruments/cello.png')),
-  buildWord(rareManifest, 'ukulele', 'Ukulele', '/ˌjuː.kəˈleɪ.li/', 'He learned three cheerful beach songs on a small ukulele.', require('../../../assets/stickers/indie-vinyl/rare-instruments/ukulele.png')),
+  buildWord(rareManifest, 'accordion', 'Accordion', '/əˈkɔː.di.ən/', 'A street musician played folk tunes on a red accordion.', require('../../../assets/stickers/indie-vinyl/rare-instruments/accordion.webp')),
+  buildWord(rareManifest, 'harp', 'Harp', '/hɑːp/', 'Gentle golden notes echoed as she plucked the harp.', require('../../../assets/stickers/indie-vinyl/rare-instruments/harp.webp')),
+  buildWord(rareManifest, 'banjo', 'Banjo', '/ˈbæn.dʒəʊ/', 'The upbeat country song featured a bright banjo melody.', require('../../../assets/stickers/indie-vinyl/rare-instruments/banjo.webp')),
+  buildWord(rareManifest, 'saxophone', 'Saxophone', '/ˈsæk.sə.fəʊn/', 'Smooth brass tones floated from the golden saxophone.', require('../../../assets/stickers/indie-vinyl/rare-instruments/saxophone.webp')),
+  buildWord(rareManifest, 'xylophone', 'Xylophone', '/ˈzaɪ.lə.fəʊn/', 'Tap the rainbow bars of the xylophone with wooden mallets.', require('../../../assets/stickers/indie-vinyl/rare-instruments/xylophone.webp')),
+  buildWord(rareManifest, 'tambourine', 'Tambourine', '/ˌtæm.bəˈriːn/', 'She shook the tambourine in time with the chorus.', require('../../../assets/stickers/indie-vinyl/rare-instruments/tambourine.webp')),
+  buildWord(rareManifest, 'bagpipes', 'Bagpipes', '/ˈbæɡ.paɪps/', 'Traditional tartan bagpipes echoed across the highland valley.', require('../../../assets/stickers/indie-vinyl/rare-instruments/bagpipes.webp')),
+  buildWord(rareManifest, 'cello', 'Cello', '/ˈtʃel.əʊ/', 'The deep, warm voice of the cello filled the concert hall.', require('../../../assets/stickers/indie-vinyl/rare-instruments/cello.webp')),
+  buildWord(rareManifest, 'ukulele', 'Ukulele', '/ˌjuː.kəˈleɪ.li/', 'He learned three cheerful beach songs on a small ukulele.', require('../../../assets/stickers/indie-vinyl/rare-instruments/ukulele.webp')),
 ];
 
 export const HOBBIES_PACKS: VocabPack[] = [
