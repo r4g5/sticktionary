@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -15,6 +16,7 @@ import { StickerItem } from '@/components/sticker-item';
 import { TapBurst, type TapBurstEvent } from '@/components/tap-burst';
 import { getBoardTheme } from '@/data/boards';
 import { getPackById } from '@/data/packs';
+import { resolveStickerImage } from '@/data/style-skins';
 import { findTopHitSticker } from '@/engine/hitmask';
 import { computeRoundMedal, getMedalTargets, MEDAL_META } from '@/engine/medals';
 import { generateStickerPile } from '@/engine/pile-layout';
@@ -59,11 +61,13 @@ export default function PlayPileScreen() {
   const recordStreakProgress = useProgressStore((s) => s.recordStreakProgress);
   const reviewWordSRS = useProgressStore((s) => s.reviewWordSRS);
   const incrementDailyStickers = useProgressStore((s) => s.incrementDailyStickers);
+  const activeStyle = useProgressStore((s) => s.activeStyle);
   const activeBoard = useProgressStore((s) => s.activeBoard);
   const boardTheme = getBoardTheme(activeBoard);
   const pack = getPackById(packId ?? '');
 
   const [mode, setMode] = useState<GameMode>('classic');
+  const [showModePicker, setShowModePicker] = useState(false);
   const [boardSize, setBoardSize] = useState({ width: 0, height: 0 });
   const [stickers, setStickers] = useState<PlacedSticker[]>([]);
   const [queue, setQueue] = useState<VocabWord[]>([]);
@@ -463,75 +467,114 @@ export default function PlayPileScreen() {
     );
   }
 
+  const activeModeMeta = MODE_LABELS.find((m) => m.id === mode) ?? MODE_LABELS[0];
+
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.paper }} edges={['bottom']}>
-      <Stack.Screen options={{ title: pack.title }} />
+      <Stack.Screen
+        options={{
+          title: pack.title,
+          headerRight: () => (
+            <Pressable
+              onPress={() => {
+                hapticTap();
+                setShowModePicker((v) => !v);
+              }}
+              style={({ pressed }) => ({
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 5,
+                backgroundColor: showModePicker ? COLORS.coralSoft : COLORS.card,
+                borderWidth: 1.5,
+                borderColor: showModePicker ? COLORS.coral : COLORS.cardBorder,
+                paddingHorizontal: 10,
+                paddingVertical: 5,
+                borderRadius: 999,
+                opacity: pressed ? 0.8 : 1,
+              })}
+            >
+              <Ionicons name={activeModeMeta.icon} size={14} color={COLORS.coral} />
+              <Text style={{ fontSize: 12, fontWeight: '800', color: COLORS.ink }}>
+                {activeModeMeta.label}
+              </Text>
+              <Ionicons
+                name={showModePicker ? 'chevron-up' : 'chevron-down'}
+                size={13}
+                color={COLORS.inkMuted}
+              />
+            </Pressable>
+          ),
+        }}
+      />
 
-      <View style={{ flex: 1, paddingHorizontal: 16, paddingBottom: 14, gap: 10 }}>
-        {/* Mode Switcher Bar */}
-        <View
-          style={{
-            flexDirection: 'row',
-            backgroundColor: '#EFE7D8',
-            borderRadius: 16,
-            borderCurve: 'continuous',
-            padding: 4,
-            gap: 4,
-          }}
-        >
-          {MODE_LABELS.map((m) => {
-            const active = mode === m.id;
-            return (
-              <Pressable
-                key={m.id}
-                onPress={() => {
-                  hapticTap();
-                  setMode(m.id);
-                }}
-                style={{
-                  flex: 1,
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: 5,
-                  paddingVertical: 8,
-                  borderRadius: 12,
-                  borderCurve: 'continuous',
-                  backgroundColor: active ? COLORS.card : 'transparent',
-                  boxShadow: active ? '0 2px 6px rgba(0,0,0,0.08)' : 'none',
-                }}
-              >
-                <Ionicons
-                  name={m.icon}
-                  size={15}
-                  color={active ? COLORS.coral : COLORS.inkMuted}
-                />
-                <Text
+      <View style={{ flex: 1, paddingHorizontal: 14, paddingBottom: 10, gap: 8 }}>
+        {/* Collapsible Mode Switcher (toggled from header pill to maximize playfield) */}
+        {showModePicker && (
+          <View
+            style={{
+              flexDirection: 'row',
+              backgroundColor: '#EFE7D8',
+              borderRadius: 16,
+              borderCurve: 'continuous',
+              padding: 4,
+              gap: 4,
+            }}
+          >
+            {MODE_LABELS.map((m) => {
+              const active = mode === m.id;
+              return (
+                <Pressable
+                  key={m.id}
+                  onPress={() => {
+                    hapticTap();
+                    setMode(m.id);
+                    setShowModePicker(false);
+                  }}
                   style={{
-                    fontSize: 13,
-                    fontWeight: active ? '800' : '600',
-                    color: active ? COLORS.ink : COLORS.inkMuted,
+                    flex: 1,
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 4,
+                    paddingVertical: 8,
+                    borderRadius: 12,
+                    borderCurve: 'continuous',
+                    backgroundColor: active ? COLORS.card : 'transparent',
+                    boxShadow: active ? '0 2px 6px rgba(0,0,0,0.08)' : 'none',
                   }}
                 >
-                  {m.label}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </View>
+                  <Ionicons
+                    name={m.icon}
+                    size={14}
+                    color={active ? COLORS.coral : COLORS.inkMuted}
+                  />
+                  <Text
+                    style={{
+                      fontSize: 12,
+                      fontWeight: active ? '800' : '600',
+                      color: active ? COLORS.ink : COLORS.inkMuted,
+                    }}
+                  >
+                    {m.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        )}
 
-        {/* Prompt & HUD Card */}
+        {/* Compact Label-Maker Prompt & HUD Strip */}
         <View
           style={{
             backgroundColor: COLORS.card,
-            borderRadius: 22,
+            borderRadius: 20,
             borderCurve: 'continuous',
             borderWidth: 1.5,
             borderColor: COLORS.cardBorder,
-            paddingHorizontal: 16,
-            paddingVertical: 14,
-            gap: 8,
-            boxShadow: '0 4px 14px rgba(30, 36, 48, 0.06)',
+            paddingHorizontal: 14,
+            paddingVertical: 10,
+            gap: 6,
+            boxShadow: '0 4px 12px rgba(30, 36, 48, 0.06)',
           }}
         >
           {/* Top HUD row */}
@@ -1022,6 +1065,37 @@ export default function PlayPileScreen() {
             </View>
           )}
         </View>
+
+        {/* Subtle Peeled Sticker Tray (Classic / Listen / Rummage / Sentence) */}
+        {mode !== 'blitz' && queueIndex > 0 && !roundFinished && (
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 4,
+              backgroundColor: COLORS.card,
+              borderRadius: 14,
+              borderCurve: 'continuous',
+              borderWidth: 1,
+              borderColor: COLORS.cardBorder,
+              paddingHorizontal: 10,
+              paddingVertical: 5,
+            }}
+          >
+            <Text style={{ fontSize: 10.5, fontWeight: '800', color: COLORS.inkMuted, marginRight: 4 }}>
+              PEELED ({queueIndex}/{queue.length})
+            </Text>
+            {queue.slice(Math.max(0, queueIndex - 8), queueIndex).map((w) => (
+              <Image
+                key={w.id}
+                source={resolveStickerImage(w, activeStyle)}
+                contentFit="contain"
+                style={{ width: 26, height: 26 }}
+              />
+            ))}
+          </View>
+        )}
       </View>
     </SafeAreaView>
   );
