@@ -1,10 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import React, { useMemo } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { GoldenStickerTrophy } from '@/components/golden-sticker-trophy';
 import { getPacksForCategory, VOCAB_CATEGORIES, VOCAB_PACKS } from '@/data/packs';
+import { resolveStickerImage } from '@/data/style-skins';
 import { MEDAL_META } from '@/engine/medals';
 import { playCombo } from '@/services/sounds';
 import { hapticSuccess, hapticTap, playPraise } from '@/services/speech';
@@ -14,6 +16,7 @@ import type { MedalTier } from '@/types/vocab';
 
 export default function AwardsScreen() {
   const router = useRouter();
+  const activeStyle = useProgressStore((s) => s.activeStyle);
   const packProgress = useProgressStore((s) => s.packProgress);
   const dailyStreak = useProgressStore((s) => s.dailyStreak);
   const totalStars = useProgressStore((s) => s.getTotalStars());
@@ -52,7 +55,9 @@ export default function AwardsScreen() {
         (p) => p.availableNow && !p.isMegaPile,
       );
       if (catLivePacks.length === 0) return null;
-      const heroImage = catLivePacks[0].words[0]?.image;
+      const heroWord = catLivePacks[0].words[0];
+      if (!heroWord) return null;
+      const heroImage = resolveStickerImage(heroWord, activeStyle);
       const completedPacks = catLivePacks.filter(
         (p) => (packProgress[p.id]?.bestMedal ?? 'none') !== 'none' || (packProgress[p.id]?.stars ?? 0) > 0,
       ).length;
@@ -120,7 +125,7 @@ export default function AwardsScreen() {
       >
         {/* Header */}
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-          <View>
+          <View style={{ flex: 1 }}>
             <Text style={{ fontSize: 28, fontWeight: '900', color: COLORS.ink, letterSpacing: -0.5 }}>
               Awards
             </Text>
@@ -128,6 +133,11 @@ export default function AwardsScreen() {
               Collect Golden Stickers & upgrade every medal to Gold
             </Text>
           </View>
+          <Image
+            source={require('../../assets/stickers/indie-vinyl/sports-gear/trophy.webp')}
+            contentFit="contain"
+            style={{ width: 52, height: 52 }}
+          />
         </View>
 
         {/* Medal Case Tally Card */}

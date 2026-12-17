@@ -10,6 +10,8 @@ import { hapticImpact, hapticSuccess, hapticTap, playPraise, speakWord } from '@
 import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
 
+const TROPHY_STICKER = require('../../assets/stickers/indie-vinyl/sports-gear/trophy.webp');
+
 interface FoilPackModalProps {
   visible: boolean;
   onClose: () => void;
@@ -171,7 +173,15 @@ export function FoilPackModal({ visible, onClose }: FoilPackModalProps) {
                       backgroundColor: 'rgba(253, 230, 138, 0.65)',
                     }}
                   />
-                  <Text style={{ fontSize: 44 }}>✨</Text>
+                  <Image
+                    source={TROPHY_STICKER}
+                    contentFit="contain"
+                    style={{
+                      width: 78,
+                      height: 78,
+                      filter: 'drop-shadow(0px 4px 10px rgba(253, 230, 138, 0.55))',
+                    }}
+                  />
                   <Text
                     style={{
                       fontSize: 15,

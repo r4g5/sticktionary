@@ -1,6 +1,9 @@
+import { Image } from 'expo-image';
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { COLORS } from '@/theme/colors';
+
+const MASCOT_STICKER = require('../../assets/stickers/indie-vinyl/wild-and-forest/fox.webp');
 
 interface State {
   hasError: boolean;
@@ -44,7 +47,11 @@ export class AppErrorBoundary extends React.Component<
             gap: 14,
           }}
         >
-          <Text style={{ fontSize: 42 }}>🏷️</Text>
+          <Image
+            source={MASCOT_STICKER}
+            contentFit="contain"
+            style={{ width: 88, height: 88 }}
+          />
           <Text
             style={{
               fontSize: 22,

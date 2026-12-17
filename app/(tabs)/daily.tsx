@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   GestureResponderEvent,
@@ -16,6 +17,7 @@ import { StickerItem } from '@/components/sticker-item';
 import { TapBurst, type TapBurstEvent } from '@/components/tap-burst';
 import { getBoardTheme } from '@/data/boards';
 import { getAllLiveWords } from '@/data/packs';
+import { resolveStickerImage } from '@/data/style-skins';
 import { buildDailyShareText } from '@/engine/daily-quests';
 import { findTopHitSticker } from '@/engine/hitmask';
 import { generateStickerPile } from '@/engine/pile-layout';
@@ -62,6 +64,7 @@ export default function DailyPileScreen() {
     [allLiveWords, todayKey],
   );
 
+  const activeStyle = useProgressStore((s) => s.activeStyle);
   const activeBoard = useProgressStore((s) => s.activeBoard);
   const boardTheme = getBoardTheme(activeBoard);
   const dailyStreak = useProgressStore((s) => s.dailyStreak);
@@ -387,16 +390,35 @@ export default function DailyPileScreen() {
               >
                 <View
                   style={{
-                    width: 60,
-                    height: 60,
-                    borderRadius: 20,
-                    borderCurve: 'continuous',
-                    backgroundColor: COLORS.coralSoft,
+                    width: 126,
+                    height: 76,
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                 >
-                  <Ionicons name={finished ? 'trophy' : 'flame'} size={30} color={COLORS.coral} />
+                  {dailyWords.slice(0, 3).map((w, idx) => {
+                    const pos = [
+                      { left: 4, top: 12, rot: '-16deg', size: 54 },
+                      { left: 68, top: 12, rot: '16deg', size: 54 },
+                      { left: 32, top: 4, rot: '-2deg', size: 64 },
+                    ][idx];
+                    return (
+                      <Image
+                        key={w.id}
+                        source={resolveStickerImage(w, activeStyle)}
+                        contentFit="contain"
+                        style={{
+                          position: 'absolute',
+                          left: pos.left,
+                          top: pos.top,
+                          width: pos.size,
+                          height: pos.size,
+                          transform: [{ rotate: pos.rot }],
+                          filter: 'drop-shadow(0px 4px 5px rgba(30, 36, 48, 0.18))',
+                        }}
+                      />
+                    );
+                  })}
                 </View>
 
                 <Text style={{ fontSize: 22, fontWeight: '900', color: COLORS.ink, textAlign: 'center' }}>

@@ -306,13 +306,24 @@ export default function HomeScreen() {
       >
         {/* Brand Header */}
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-          <View>
-            <Text style={{ fontSize: 30, fontWeight: '900', color: COLORS.ink, letterSpacing: -0.6 }}>
-              Sticktionary
-            </Text>
-            <Text style={{ fontSize: 13, color: COLORS.inkMuted, fontWeight: '500' }}>
-              Visual English • Peel, Spot & Learn
-            </Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <Image
+              source={require('../../assets/stickers/indie-vinyl/wild-and-forest/fox.webp')}
+              contentFit="contain"
+              style={{
+                width: 44,
+                height: 44,
+                transform: [{ rotate: '-6deg' }],
+              }}
+            />
+            <View>
+              <Text style={{ fontSize: 28, fontWeight: '900', color: COLORS.ink, letterSpacing: -0.6 }}>
+                Sticktionary
+              </Text>
+              <Text style={{ fontSize: 12.5, color: COLORS.inkMuted, fontWeight: '600' }}>
+                Visual English • Peel, Spot & Learn
+              </Text>
+            </View>
           </View>
 
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
