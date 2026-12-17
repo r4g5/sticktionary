@@ -1,0 +1,56 @@
+{
+  "apple": {
+    "width": 255,
+    "height": 280,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000001fc0000f7fc0001fffc0001fffc0001fffc000ffff8003ffffc00ffffff01ffffff81ffffff83ffffffc3ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc3ffffffc1ffffff80ffffff80ffffff007ffffe003ffffc001ffff80007ffe0000000000"
+  },
+  "banana": {
+    "width": 260,
+    "height": 291,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000007c000000fe000001fe000001fe000000fe000000ff000000ff800001ffc00003ffc00003ffe00007ffe00007ffe0000fffe0000fffe0001fffe0003fffe0007fffe001ffffe007ffffc03fffffc0ffffff83ffffff87ffffff07fffffe07fffffc07fffff807fffff001ffffc0007fff00001ffc00000000000"
+  },
+  "carrot": {
+    "width": 209,
+    "height": 300,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000001f80003fffc0007fffc000ffffc000ffffe001fffffc00fffffe00fffffe007ffffe01fffffc07fffff807fffff00fffff801fffff001fffff803fffff803fffff003fffff003fffff007ffffe007ffffc007ffff8007ffff0007fffe0007fffc0007fff80007fff00003ffc00003ff800001fe0000000000000"
+  },
+  "broccoli": {
+    "width": 286,
+    "height": 290,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000007e000001ff80000ffff0003ffffc007ffffe00ffffff00ffffff01ffffff81ffffff83ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc1ffffff81ffffff807ffffe000ffff00003ffc00003ffc00003ffe00007ffe00007ffe00007ffe00003ffc00001ff80000000000"
+  },
+  "strawberry": {
+    "width": 232,
+    "height": 287,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000001f0000003f8000063fb0000ffff8001ffffc007ffffe01ffffff81ffffff81ffffff81ffffff83ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc1ffffff81ffffff80ffffff007ffffe007ffffe003ffffc001ffff80007ffe00003ffc00000ff00000000000"
+  },
+  "avocado": {
+    "width": 240,
+    "height": 291,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000007f800001ffe00003fff00007fff8000ffffc001ffffc001ffffe003ffffe003fffff007fffff00ffffff00ffffff81ffffff83ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc1ffffff81ffffff80ffffff003ffffc001ffff80003ffc0000000000"
+  },
+  "grapes": {
+    "width": 244,
+    "height": 291,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000003c70000ffff8000ffffc000ffff8000ffff8000fffff800fffffc00fffffe007ffffe01ffffff83ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc1ffffff81ffffff81ffffff80ffffff00fffffe003ffffc001ffff8001ffff8000ffff00003ffc00001ff800000ff0000007e00000000000"
+  },
+  "corn": {
+    "width": 256,
+    "height": 298,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000007e000000ff000003ff800003ffc00007ffe00007ffe000ffffff00ffffff00ffffff00ffffff007ffffe007ffffe00ffffff03ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7fffffec03ffffc003ffffc003ffffc003ffffc003ffff8001ffff8000ffff00007ffe00003ffc00000ff0000007e00000000000"
+  },
+  "watermelon": {
+    "width": 286,
+    "height": 272,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000007e000000ff000000ff800001ffc00003ffc00003ffe00007fff0000ffff0000ffff8001ffff8001ffffc003ffffc007ffffe007ffffe00ffffff00ffffff01ffffff83ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc1ffffff80ffffff003ffffc000ffff80003ffc0000000000"
+  }
+}

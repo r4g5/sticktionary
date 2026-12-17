@@ -13,11 +13,11 @@ export const ART_STYLES: ArtStyleMeta[] = [
   {
     id: 'cute-kawaii',
     name: 'Cute Kawaii',
-    tagline: 'Pastel charm & playful rounded silhouettes',
+    tagline: 'Pastel charm, warm brown outlines & blushing kawaii faces',
     accentColor: '#F472B6',
-    badgeText: '6 Stars or Pro',
-    unlockStars: 6,
-    availableNow: false,
+    badgeText: 'Food & Drink Live (72)',
+    unlockStars: 0,
+    availableNow: true,
   },
   {
     id: 'anime-cel',
