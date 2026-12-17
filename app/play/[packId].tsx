@@ -103,6 +103,7 @@ export default function PlayPileScreen() {
   const maxZRef = useRef<number>(100);
   const collectedIdsRef = useRef<Set<string>>(new Set());
   const pendingTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const activeRoundKeyRef = useRef<string | null>(null);
   const currentTarget = queue[queueIndex] ?? null;
 
   const clearPendingTimers = useCallback(() => {
@@ -172,16 +173,22 @@ export default function PlayPileScreen() {
     [pack],
   );
 
-  // Initialize pile once board layout is measured or when mode changes
+  // Initialize pile once per (packId, mode) as soon as board dimensions are measured.
+  // Never reset an active round if HUD height shifts slightly during play!
   useEffect(() => {
-    if (boardSize.width > 0 && boardSize.height > 0) {
-      initRound(mode, boardSize.width, boardSize.height);
-    }
+    if (!pack || boardSize.width <= 0 || boardSize.height <= 0) return;
+    const roundKey = `${pack.id}::${mode}`;
+    if (activeRoundKeyRef.current === roundKey) return;
+    activeRoundKeyRef.current = roundKey;
+    initRound(mode, boardSize.width, boardSize.height);
+  }, [pack, mode, boardSize.width, boardSize.height, initRound]);
+
+  useEffect(() => {
     return () => {
       clearPendingTimers();
       stopSpeaking();
     };
-  }, [mode, boardSize.width, boardSize.height, initRound, clearPendingTimers]);
+  }, [clearPendingTimers]);
 
   // Timer loop (countdown for Blitz, elapsed stopwatch for Classic/Listen)
   useEffect(() => {
@@ -509,16 +516,24 @@ export default function PlayPileScreen() {
       />
 
       <View style={{ flex: 1, paddingHorizontal: 14, paddingBottom: 10, gap: 8 }}>
-        {/* Collapsible Mode Switcher (toggled from header pill to maximize playfield) */}
+        {/* Collapsible Mode Switcher (floats over content so board height never shifts) */}
         {showModePicker && (
           <View
             style={{
+              position: 'absolute',
+              top: 4,
+              left: 14,
+              right: 14,
+              zIndex: 900,
               flexDirection: 'row',
               backgroundColor: '#EFE7D8',
               borderRadius: 16,
               borderCurve: 'continuous',
+              borderWidth: 1.5,
+              borderColor: COLORS.cardBorder,
               padding: 4,
               gap: 4,
+              boxShadow: '0 8px 20px rgba(30, 36, 48, 0.16)',
             }}
           >
             {MODE_LABELS.map((m) => {
@@ -837,18 +852,17 @@ export default function PlayPileScreen() {
             )}
           </Pressable>
 
-          {feedbackBanner && (
-            <Text
-              style={{
-                textAlign: 'center',
-                fontSize: 12,
-                fontWeight: '700',
-                color: feedbackBanner.startsWith('That') ? COLORS.danger : COLORS.mint,
-              }}
-            >
-              {feedbackBanner}
-            </Text>
-          )}
+          <Text
+            style={{
+              textAlign: 'center',
+              fontSize: 12,
+              fontWeight: '700',
+              height: 16,
+              color: feedbackBanner?.startsWith('That') ? COLORS.danger : COLORS.mint,
+            }}
+          >
+            {feedbackBanner ?? ' '}
+          </Text>
         </View>
 
         {/* Interactive Sticker Pile Canvas */}
