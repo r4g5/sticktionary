@@ -120,8 +120,24 @@ export function getPackById(packId: string): VocabPack | undefined {
   return VOCAB_PACKS.find((p) => p.id === packId);
 }
 
+export function getCategoryById(categoryId: string): VocabCategory | undefined {
+  return VOCAB_CATEGORIES.find((c) => c.id === categoryId);
+}
+
 export function getPacksForCategory(categoryId: string): VocabPack[] {
   return VOCAB_PACKS.filter((p) => p.categoryId === categoryId);
+}
+
+export function getCategoryPreviewStickers(categoryId: string, count = 3) {
+  const packs = getPacksForCategory(categoryId).filter((p) => p.availableNow && !p.isMegaPile);
+  const picks = [];
+  for (let i = 0; i < count; i++) {
+    const p = packs[i % Math.max(1, packs.length)];
+    if (!p) break;
+    const word = p.words[Math.floor(i / Math.max(1, packs.length))] ?? p.words[0];
+    if (word) picks.push(word);
+  }
+  return picks;
 }
 
 export function getAllLiveWords() {

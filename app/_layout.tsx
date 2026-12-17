@@ -38,6 +38,13 @@ export default function RootLayout() {
             }}
           />
           <Stack.Screen
+            name="category/[categoryId]"
+            options={{
+              title: 'Category',
+              headerBackTitle: 'Packs',
+            }}
+          />
+          <Stack.Screen
             name="pack/[packId]"
             options={{
               title: 'Pack',

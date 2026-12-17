@@ -6,7 +6,13 @@ import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { FoilPackModal } from '@/components/foil-pack-modal';
 import { OnboardingModal } from '@/components/onboarding-modal';
-import { getAllLiveWords, getPackById, getPacksForCategory, VOCAB_CATEGORIES } from '@/data/packs';
+import {
+  getAllLiveWords,
+  getCategoryPreviewStickers,
+  getPackById,
+  getPacksForCategory,
+  VOCAB_CATEGORIES,
+} from '@/data/packs';
 import { resolveStickerImage } from '@/data/style-skins';
 import { ART_STYLES } from '@/data/styles';
 import { getDailyQuests } from '@/engine/daily-quests';
@@ -764,125 +770,167 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        {/* Collapsible Vocabulary Categories */}
-        <View style={{ gap: 14 }}>
-          {VOCAB_CATEGORIES.map((category) => {
-            const allCatPacks = getPacksForCategory(category.id);
-            const packs =
-              levelFilter === 'all'
-                ? allCatPacks
-                : allCatPacks.filter((p) => {
-                    if (levelFilter === 'A1') return p.level === 'A1';
-                    if (levelFilter === 'A2') return p.level === 'A2';
-                    return p.level === 'B1' || p.level === 'B2' || p.isBonusAdvanced || p.isMegaPile;
-                  });
-            if (packs.length === 0) return null;
-            const isOpen = !!expanded[category.id];
-            const livePacks = allCatPacks.filter((p) => p.availableNow && !p.isMegaPile);
-            const uniqueLiveWordIds = Array.from(
-              new Set(livePacks.flatMap((p) => p.words.map((w) => w.id))),
-            );
-            const masteredCount = uniqueLiveWordIds.filter((wid) =>
-              livePacks.some((p) =>
-                (packProgress[p.id]?.masteredWordIds ?? []).includes(wid),
-              ),
-            ).length;
-            const pct =
-              uniqueLiveWordIds.length > 0
-                ? Math.round((masteredCount / uniqueLiveWordIds.length) * 100)
-                : 0;
+        {/* 2-Column Visual Category Grid (default) OR Filtered Pack List */}
+        {levelFilter === 'all' ? (
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+            {VOCAB_CATEGORIES.map((category) => {
+              const allCatPacks = getPacksForCategory(category.id);
+              const livePacks = allCatPacks.filter((p) => p.availableNow && !p.isMegaPile);
+              const uniqueLiveWordIds = Array.from(
+                new Set(livePacks.flatMap((p) => p.words.map((w) => w.id))),
+              );
+              const masteredCount = uniqueLiveWordIds.filter((wid) =>
+                livePacks.some((p) =>
+                  (packProgress[p.id]?.masteredWordIds ?? []).includes(wid),
+                ),
+              ).length;
+              const pct =
+                uniqueLiveWordIds.length > 0
+                  ? Math.round((masteredCount / uniqueLiveWordIds.length) * 100)
+                  : 0;
+              const completedPacks = livePacks.filter(
+                (p) =>
+                  (packProgress[p.id]?.bestMedal ?? 'none') !== 'none' ||
+                  (packProgress[p.id]?.stars ?? 0) > 0,
+              ).length;
+              const trophyUnlocked = livePacks.length > 0 && completedPacks >= livePacks.length;
+              const previewStickers = getCategoryPreviewStickers(category.id, 3);
 
-            return (
-              <View key={category.id} style={{ gap: 10 }}>
+              return (
                 <Pressable
-                  onPress={() => toggleCategory(category.id)}
+                  key={category.id}
+                  onPress={() => {
+                    hapticTap();
+                    router.push(`/category/${category.id}`);
+                  }}
                   style={({ pressed }) => ({
+                    width: '48%',
                     backgroundColor: COLORS.card,
-                    borderRadius: 20,
+                    borderRadius: 22,
                     borderCurve: 'continuous',
                     borderWidth: 1.5,
-                    borderColor: isOpen ? category.accentColor : COLORS.cardBorder,
-                    padding: 14,
-                    gap: 10,
-                    opacity: pressed ? 0.85 : 1,
+                    borderColor: trophyUnlocked ? '#F59E0B' : COLORS.cardBorder,
+                    overflow: 'hidden',
+                    opacity: pressed ? 0.86 : 1,
+                    boxShadow: '0 5px 14px rgba(30, 36, 48, 0.06)',
                   })}
                 >
-                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-                    <Text style={{ fontSize: 26 }}>{category.emoji}</Text>
-                    <View style={{ flex: 1, gap: 2 }}>
-                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                        <Text style={{ fontSize: 18, fontWeight: '900', color: COLORS.ink }}>
-                          {category.title}
-                        </Text>
-                        {uniqueLiveWordIds.length === 0 && (
-                          <View
+                  {/* Illustrated Fanned Sticker Stage */}
+                  <View
+                    style={{
+                      height: 92,
+                      backgroundColor: `${category.accentColor}16`,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      borderBottomWidth: 1,
+                      borderBottomColor: `${category.accentColor}28`,
+                    }}
+                  >
+                    <View style={{ width: 124, height: 78 }}>
+                      {previewStickers.map((w, idx) => {
+                        const layout = [
+                          { left: 4, top: 14, rot: '-16deg', size: 52 },
+                          { left: 68, top: 14, rot: '16deg', size: 52 },
+                          { left: 34, top: 8, rot: '-3deg', size: 60 },
+                        ][idx];
+                        return (
+                          <Image
+                            key={w.id}
+                            source={resolveStickerImage(w, activeStyle)}
+                            contentFit="contain"
                             style={{
-                              backgroundColor: COLORS.paper,
-                              paddingHorizontal: 8,
-                              paddingVertical: 2,
-                              borderRadius: 999,
+                              position: 'absolute',
+                              left: layout.left,
+                              top: layout.top,
+                              width: layout.size,
+                              height: layout.size,
+                              transform: [{ rotate: layout.rot }],
+                              filter: 'drop-shadow(0px 4px 4px rgba(30, 36, 48, 0.16))',
                             }}
-                          >
-                            <Text style={{ fontSize: 10, fontWeight: '800', color: COLORS.inkMuted }}>
-                              COMING SOON
-                            </Text>
-                          </View>
-                        )}
-                      </View>
-                      <Text style={{ fontSize: 12, color: COLORS.inkMuted }}>
-                        {category.description}
-                      </Text>
+                          />
+                        );
+                      })}
                     </View>
-                    <Ionicons
-                      name={isOpen ? 'chevron-up' : 'chevron-down'}
-                      size={20}
-                      color={COLORS.inkMuted}
-                    />
-                  </View>
 
-                  {uniqueLiveWordIds.length > 0 && (
-                    <View style={{ gap: 5 }}>
-                      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                        <Text style={{ fontSize: 11, fontWeight: '700', color: COLORS.inkMuted }}>
-                          {masteredCount} / {uniqueLiveWordIds.length} stickers mastered
-                        </Text>
-                        <Text
-                          style={{
-                            fontSize: 11,
-                            fontWeight: '800',
-                            color: category.accentColor,
-                            fontVariant: ['tabular-nums'],
-                          }}
-                        >
-                          {pct}%
-                        </Text>
-                      </View>
+                    {trophyUnlocked && (
                       <View
                         style={{
-                          height: 6,
+                          position: 'absolute',
+                          top: 8,
+                          right: 8,
+                          backgroundColor: '#FEF3C7',
+                          borderWidth: 1,
+                          borderColor: '#F59E0B',
                           borderRadius: 999,
-                          backgroundColor: COLORS.paper,
-                          overflow: 'hidden',
+                          paddingHorizontal: 6,
+                          paddingVertical: 2,
                         }}
                       >
-                        <View
-                          style={{
-                            width: `${pct}%`,
-                            height: '100%',
-                            borderRadius: 999,
-                            backgroundColor: category.accentColor,
-                          }}
-                        />
+                        <Text style={{ fontSize: 10, fontWeight: '900', color: '#B45309' }}>
+                          🏆
+                        </Text>
                       </View>
-                    </View>
-                  )}
-                </Pressable>
+                    )}
+                  </View>
 
-                {isOpen && <View style={{ gap: 12 }}>{packs.map(renderPackCard)}</View>}
-              </View>
-            );
-          })}
-        </View>
+                  {/* Tile Metadata & Mastery Bar */}
+                  <View style={{ padding: 12, gap: 6 }}>
+                    <Text
+                      numberOfLines={1}
+                      style={{ fontSize: 15, fontWeight: '900', color: COLORS.ink }}
+                    >
+                      {category.title}
+                    </Text>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <Text style={{ fontSize: 11, fontWeight: '700', color: COLORS.inkMuted }}>
+                        {livePacks.length} packs • {uniqueLiveWordIds.length}w
+                      </Text>
+                      <Text
+                        style={{
+                          fontSize: 11,
+                          fontWeight: '900',
+                          color: category.accentColor,
+                          fontVariant: ['tabular-nums'],
+                        }}
+                      >
+                        {pct}%
+                      </Text>
+                    </View>
+                    <View
+                      style={{
+                        height: 5,
+                        borderRadius: 999,
+                        backgroundColor: COLORS.paper,
+                        overflow: 'hidden',
+                      }}
+                    >
+                      <View
+                        style={{
+                          width: `${pct}%`,
+                          height: '100%',
+                          borderRadius: 999,
+                          backgroundColor: category.accentColor,
+                        }}
+                      />
+                    </View>
+                  </View>
+                </Pressable>
+              );
+            })}
+          </View>
+        ) : (
+          <View style={{ gap: 12 }}>
+            {VOCAB_CATEGORIES.flatMap((category) => {
+              const allCatPacks = getPacksForCategory(category.id);
+              const packs = allCatPacks.filter((p) => {
+                if (levelFilter === 'A1') return p.level === 'A1';
+                if (levelFilter === 'A2') return p.level === 'A2';
+                return p.level === 'B1' || p.level === 'B2' || p.isBonusAdvanced || p.isMegaPile;
+              });
+              return packs.map(renderPackCard);
+            })}
+          </View>
+        )}
       </ScrollView>
 
       <OnboardingModal
