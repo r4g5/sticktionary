@@ -114,45 +114,39 @@ function ensureNativeAudioMode(): Promise<void> {
   return audioModeReady;
 }
 
+// Persistent 2-slot SFX player pool prevents Android AudioTrack/ExoPlayer pool exhaustion
+// during rapid taps (e.g., tapping 6 letter tiles in 1 second in Spell mode).
+const sfxPool: (AudioPlayer | null)[] = [null, null];
+let sfxSlot = 0;
+
 async function playNativePcm(samples: Float32Array, overrideLevel?: FeedbackLevel) {
   if (IS_WEB) return;
   const mul = getSfxMultiplier(overrideLevel);
   if (mul <= 0) return;
 
-  let player: AudioPlayer | null = null;
   try {
     await ensureNativeAudioMode();
     const b64 = floatSamplesToWavBase64(samples, NATIVE_SR);
-    player = createAudioPlayer({ uri: `data:audio/wav;base64,${b64}` });
-    player.volume = Math.min(1, 0.92 * mul);
-    const p = player;
-    let released = false;
-    const release = () => {
-      if (released) return;
-      released = true;
+    const source = { uri: `data:audio/wav;base64,${b64}` };
+    const slot = sfxSlot;
+    sfxSlot = (sfxSlot + 1) % sfxPool.length;
+
+    let player = sfxPool[slot];
+    if (!player) {
+      player = createAudioPlayer(source);
+      sfxPool[slot] = player;
+    } else {
       try {
-        p.remove();
+        player.pause();
       } catch {
         // ignore
       }
-    };
-    const sub = p.addListener('playbackStatusUpdate', (status) => {
-      if (status.didJustFinish) {
-        sub.remove();
-        release();
-      }
-    });
-    setTimeout(() => {
-      sub.remove();
-      release();
-    }, 1800);
-    p.play();
-  } catch {
-    try {
-      player?.remove();
-    } catch {
-      // ignore
+      player.replace(source);
     }
+    player.volume = Math.min(1, 0.92 * mul);
+    player.play();
+  } catch {
+    // ignore native SFX failures
   }
 }
 

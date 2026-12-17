@@ -18,9 +18,10 @@ import {
   type VoiceChoice,
 } from '@/store/use-progress-store';
 
-let activeVoicePlayer: AudioPlayer | null = null;
-let activeVoiceCleanupTimer: ReturnType<typeof setTimeout> | null = null;
+let persistentVoicePlayer: AudioPlayer | null = null;
+let lastLoadedAsset: number | null = null;
 let voicePlaySeq = 0;
+let pendingPlaySeq = 0;
 let audioModePromise: Promise<void> | null = null;
 let mixToggle = false;
 
@@ -47,19 +48,40 @@ function pickGender(override?: VoiceChoice): 'female' | 'male' {
 
 function stopActiveVoicePlayer(): void {
   voicePlaySeq += 1;
-  if (activeVoiceCleanupTimer) {
-    clearTimeout(activeVoiceCleanupTimer);
-    activeVoiceCleanupTimer = null;
-  }
-  if (!activeVoicePlayer) return;
-  const old = activeVoicePlayer;
-  activeVoicePlayer = null;
+  pendingPlaySeq = 0;
+  if (!persistentVoicePlayer) return;
   try {
-    old.pause();
-    old.remove();
+    persistentVoicePlayer.pause();
   } catch {
     // ignore
   }
+}
+
+function getOrCreateVoicePlayer(initialAsset: number): AudioPlayer {
+  if (persistentVoicePlayer) return persistentVoicePlayer;
+  const player = createAudioPlayer(initialAsset);
+  lastLoadedAsset = initialAsset;
+  player.addListener('playbackStatusUpdate', (status) => {
+    if (status.playing && pendingPlaySeq === voicePlaySeq) {
+      pendingPlaySeq = 0;
+      return;
+    }
+    if (status.didJustFinish) {
+      pendingPlaySeq = 0;
+      return;
+    }
+    // Re-trigger once on Android ExoPlayer as soon as replace() finishes loading
+    if (status.isLoaded && !status.playing && !status.didJustFinish && pendingPlaySeq === voicePlaySeq) {
+      pendingPlaySeq = 0;
+      try {
+        player.play();
+      } catch {
+        // ignore
+      }
+    }
+  });
+  persistentVoicePlayer = player;
+  return player;
 }
 
 async function playBundledAudio(asset: number, playbackRate = 1.0): Promise<void> {
@@ -70,61 +92,28 @@ async function playBundledAudio(asset: number, playbackRate = 1.0): Promise<void
     // Race guard: another speakWord() or stopSpeaking() arrived while awaiting audio mode
     if (mySeq !== voicePlaySeq) return;
 
-    const player = createAudioPlayer(asset);
-    activeVoicePlayer = player;
-    if (playbackRate !== 1.0 && typeof player.setPlaybackRate === 'function') {
+    const existed = persistentVoicePlayer !== null;
+    const player = getOrCreateVoicePlayer(asset);
+    pendingPlaySeq = mySeq;
+
+    if (existed) {
+      if (lastLoadedAsset === asset) {
+        await player.seekTo(0).catch(() => {});
+      } else {
+        lastLoadedAsset = asset;
+        player.replace(asset);
+      }
+    }
+
+    if (mySeq !== voicePlaySeq) return;
+
+    if (typeof player.setPlaybackRate === 'function') {
       try {
         player.setPlaybackRate(playbackRate);
       } catch {
         // ignore unsupported rate
       }
     }
-
-    let released = false;
-    const release = () => {
-      if (released) return;
-      released = true;
-      if (activeVoicePlayer === player) {
-        activeVoicePlayer = null;
-      }
-      if (activeVoiceCleanupTimer) {
-        clearTimeout(activeVoiceCleanupTimer);
-        activeVoiceCleanupTimer = null;
-      }
-      try {
-        player.remove();
-      } catch {
-        // ignore
-      }
-    };
-
-    let startedPlaying = false;
-    const sub = player.addListener('playbackStatusUpdate', (status) => {
-      if (status.playing) {
-        startedPlaying = true;
-      }
-      if (status.didJustFinish) {
-        sub.remove();
-        release();
-        return;
-      }
-      // On Android ExoPlayer, calling play() before isLoaded can occasionally be ignored.
-      // Re-trigger once as soon as the bundled asset finishes loading.
-      if (status.isLoaded && !status.playing && !startedPlaying && mySeq === voicePlaySeq) {
-        startedPlaying = true;
-        try {
-          player.play();
-        } catch {
-          // ignore
-        }
-      }
-    });
-
-    // Safety fallback so native AudioPlayer can never leak if didJustFinish is missed
-    activeVoiceCleanupTimer = setTimeout(() => {
-      sub.remove();
-      release();
-    }, 10000);
 
     player.play();
   } catch {
