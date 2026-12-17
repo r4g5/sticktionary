@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getAllLiveWords, getPackById } from '@/data/packs';
+import { resolveStickerImage } from '@/data/style-skins';
 import { computeRoundMedal, MEDAL_META } from '@/engine/medals';
 import { playCombo, playMiss, playPeel, playStick, playWin } from '@/services/sounds';
 import {
@@ -55,9 +56,11 @@ function buildTilesForWord(word: string): LetterTile[] {
 export default function SpellStickerScreen() {
   const { packId } = useLocalSearchParams<{ packId: string }>();
   const router = useRouter();
+  const activeStyle = useProgressStore((s) => s.activeStyle);
   const srsCards = useProgressStore((s) => s.srsCards);
   const reviewWordSRS = useProgressStore((s) => s.reviewWordSRS);
   const recordRoundResult = useProgressStore((s) => s.recordRoundResult);
+  const recordStreakProgress = useProgressStore((s) => s.recordStreakProgress);
   const incrementDailyStickers = useProgressStore((s) => s.incrementDailyStickers);
 
   const allLiveWords = useMemo(() => getAllLiveWords() as VocabWord[], []);
@@ -89,6 +92,12 @@ export default function SpellStickerScreen() {
   const [mistakes, setMistakes] = useState(0);
   const [finished, setFinished] = useState(false);
   const [statusFlash, setStatusFlash] = useState<'none' | 'ok' | 'err'>('none');
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  const clearTimers = useCallback(() => {
+    for (const t of timersRef.current) clearTimeout(t);
+    timersRef.current = [];
+  }, []);
 
   const currentWord = queue[index] ?? null;
   const targetClean = currentWord
@@ -102,11 +111,13 @@ export default function SpellStickerScreen() {
     setUsedClue(false);
     setHadWrongAttempt(false);
     setStatusFlash('none');
-    speakWord(w.word);
+    const t = setTimeout(() => speakWord(w.word), 120);
+    timersRef.current.push(t);
   }, []);
 
   const startRound = useCallback(() => {
     if (poolWords.length === 0) return;
+    clearTimers();
     const q = shuffle(poolWords);
     setQueue(q);
     setIndex(0);
@@ -115,17 +126,21 @@ export default function SpellStickerScreen() {
     setMistakes(0);
     setFinished(false);
     if (q[0]) setupWord(q[0]);
-  }, [poolWords, setupWord]);
+  }, [poolWords, setupWord, clearTimers]);
 
   useEffect(() => {
     startRound();
-    return () => stopSpeaking();
-  }, [startRound]);
+    return () => {
+      clearTimers();
+      stopSpeaking();
+    };
+  }, [startRound, clearTimers]);
 
   useEffect(() => {
     if (!finished) return;
     playWin();
-    setTimeout(() => playPraise(), 420);
+    const t = setTimeout(() => playPraise(), 420);
+    timersRef.current.push(t);
     hapticSuccess();
     if (pack) {
       const { medal } = computeRoundMedal({
@@ -155,6 +170,7 @@ export default function SpellStickerScreen() {
       const nextStreak = streak + 1;
       setStreak(nextStreak);
       setBestStreak((b) => Math.max(b, nextStreak));
+      recordStreakProgress(nextStreak);
       reviewWordSRS(
         currentWord.id,
         hadWrongAttempt ? 'again' : usedClue ? 'hard' : 'good',
@@ -163,7 +179,7 @@ export default function SpellStickerScreen() {
       if (nextStreak >= 3) playCombo(nextStreak);
       else playPeel();
 
-      setTimeout(() => {
+      const t = setTimeout(() => {
         const nextIdx = index + 1;
         if (nextIdx >= queue.length) {
           setFinished(true);
@@ -172,6 +188,7 @@ export default function SpellStickerScreen() {
           setupWord(queue[nextIdx]);
         }
       }, 420);
+      timersRef.current.push(t);
     } else {
       setStatusFlash('err');
       playMiss();
@@ -179,7 +196,7 @@ export default function SpellStickerScreen() {
       setStreak(0);
       setMistakes((m) => m + 1);
       setHadWrongAttempt(true);
-      setTimeout(() => {
+      const t = setTimeout(() => {
         // Return non-clue tiles back to bank so learner can retry cleanly
         setTyped((prev) => {
           const keptClues = prev.filter((t) => t.isClue);
@@ -191,6 +208,7 @@ export default function SpellStickerScreen() {
         });
         setStatusFlash('none');
       }, 460);
+      timersRef.current.push(t);
     }
   };
 
@@ -215,15 +233,30 @@ export default function SpellStickerScreen() {
 
   const handleClueLetter = () => {
     if (!currentWord || statusFlash !== 'none' || typed.length >= targetClean.length) return;
-    const nextChar = targetClean[typed.length];
-    const matchTile = tiles.find((t) => !t.used && t.char === nextChar);
+    // Find first slot that is missing or wrong, so Clue Letter never softlocks
+    let nextTyped = [...typed];
+    let nextTiles = [...tiles];
+    let targetPos = 0;
+    while (targetPos < nextTyped.length && nextTyped[targetPos].char === targetClean[targetPos]) {
+      targetPos += 1;
+    }
+    if (targetPos < nextTyped.length) {
+      // Return wrong trailing letters back to the bank first
+      const removed = nextTyped.slice(targetPos);
+      const removedIds = new Set(removed.map((t) => t.id));
+      nextTyped = nextTyped.slice(0, targetPos);
+      nextTiles = nextTiles.map((t) => (removedIds.has(t.id) ? { ...t, used: false } : t));
+    }
+    const nextChar = targetClean[targetPos];
+    const matchTile = nextTiles.find((t) => !t.used && t.char === nextChar);
     if (!matchTile) return;
 
     playStick();
     hapticTap();
     setUsedClue(true);
-    setTiles((prev) => prev.map((t) => (t.id === matchTile.id ? { ...t, used: true } : t)));
-    const nextTyped = [...typed, { ...matchTile, isClue: true }];
+    nextTiles = nextTiles.map((t) => (t.id === matchTile.id ? { ...t, used: true } : t));
+    nextTyped = [...nextTyped, { ...matchTile, isClue: true }];
+    setTiles(nextTiles);
     setTyped(nextTyped);
     checkCompletion(nextTyped);
   };
@@ -302,7 +335,7 @@ export default function SpellStickerScreen() {
               style={{ alignItems: 'center', gap: 8 }}
             >
               <Image
-                source={currentWord.image}
+                source={resolveStickerImage(currentWord, activeStyle)}
                 contentFit="contain"
                 style={{ width: 155, height: 155 }}
               />

@@ -5,6 +5,7 @@ import React from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getPackById } from '@/data/packs';
+import { resolveStickerImage } from '@/data/style-skins';
 import { MEDAL_META } from '@/engine/medals';
 import { hapticTap, speakWord } from '@/services/speech';
 import { useProgressStore } from '@/store/use-progress-store';
@@ -14,6 +15,7 @@ export default function PackHubScreen() {
   const { packId } = useLocalSearchParams<{ packId: string }>();
   const router = useRouter();
   const pack = getPackById(packId ?? '');
+  const activeStyle = useProgressStore((s) => s.activeStyle);
   const progress = useProgressStore((s) => s.getPackProgress(packId ?? ''));
   const setLastPlayedPack = useProgressStore((s) => s.setLastPlayedPack);
 
@@ -166,7 +168,7 @@ export default function PackHubScreen() {
                     opacity: pressed ? 0.75 : 1,
                   })}
                 >
-                  <Image source={w.image} contentFit="contain" style={{ width: 46, height: 46 }} />
+                  <Image source={resolveStickerImage(w, activeStyle)} contentFit="contain" style={{ width: 46, height: 46 }} />
                   <Text numberOfLines={1} style={{ fontSize: 10, fontWeight: '700', color: COLORS.ink }}>
                     {w.word}
                   </Text>

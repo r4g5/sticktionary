@@ -6,6 +6,7 @@ import { Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CountdownBar } from '@/components/countdown-bar';
 import { getAllLiveWords, getPackById } from '@/data/packs';
+import { resolveStickerImage } from '@/data/style-skins';
 import { computeRoundMedal, MEDAL_META } from '@/engine/medals';
 import { maskWordInSentence } from '@/engine/sentence-cloze';
 import { playCombo, playMiss, playPeel, playWin } from '@/services/sounds';
@@ -37,9 +38,11 @@ function shuffle<T>(arr: T[]): T[] {
 export default function QuickPickScreen() {
   const { packId } = useLocalSearchParams<{ packId: string }>();
   const router = useRouter();
+  const activeStyle = useProgressStore((s) => s.activeStyle);
   const srsCards = useProgressStore((s) => s.srsCards);
   const reviewWordSRS = useProgressStore((s) => s.reviewWordSRS);
   const recordRoundResult = useProgressStore((s) => s.recordRoundResult);
+  const recordStreakProgress = useProgressStore((s) => s.recordStreakProgress);
   const incrementDailyStickers = useProgressStore((s) => s.incrementDailyStickers);
 
   const allLiveWords = useMemo(() => getAllLiveWords() as VocabWord[], []);
@@ -75,10 +78,17 @@ export default function QuickPickScreen() {
   const [correctFlashId, setCorrectFlashId] = useState<string | null>(null);
 
   const startRef = useRef(Date.now());
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const currentTarget = queue[index] ?? null;
+
+  const clearTimers = useCallback(() => {
+    for (const t of timersRef.current) clearTimeout(t);
+    timersRef.current = [];
+  }, []);
 
   const startRound = useCallback(() => {
     if (poolWords.length === 0) return;
+    clearTimers();
     const q = shuffle(poolWords);
     setQueue(q);
     setIndex(0);
@@ -91,13 +101,19 @@ export default function QuickPickScreen() {
     setWrongId(null);
     setCorrectFlashId(null);
     startRef.current = Date.now();
-    if (q[0] && promptStyle === 'word') speakWord(q[0].word);
-  }, [poolWords, promptStyle]);
+    if (q[0] && promptStyle === 'word') {
+      const t = setTimeout(() => speakWord(q[0].word), 120);
+      timersRef.current.push(t);
+    }
+  }, [poolWords, promptStyle, clearTimers]);
 
   useEffect(() => {
     startRound();
-    return () => stopSpeaking();
-  }, [startRound, choiceCount, timedMode]);
+    return () => {
+      clearTimers();
+      stopSpeaking();
+    };
+  }, [startRound, choiceCount, timedMode, clearTimers]);
 
   useEffect(() => {
     if (!timedMode || finished || queue.length === 0) return;
@@ -113,7 +129,8 @@ export default function QuickPickScreen() {
   useEffect(() => {
     if (!finished) return;
     playWin();
-    setTimeout(() => playPraise(), 420);
+    const t = setTimeout(() => playPraise(), 420);
+    timersRef.current.push(t);
     hapticSuccess();
     if (pack) {
       const { medal } = computeRoundMedal({
@@ -150,6 +167,7 @@ export default function QuickPickScreen() {
       const nextStreak = streak + 1;
       setStreak(nextStreak);
       setBestStreak((b) => Math.max(b, nextStreak));
+      recordStreakProgress(nextStreak);
       setScore((s) => s + 1);
       setCorrectFlashId(picked.id);
       reviewWordSRS(currentTarget.id, wrongId ? 'hard' : 'good');
@@ -157,7 +175,7 @@ export default function QuickPickScreen() {
       if (nextStreak >= 3) playCombo(nextStreak);
       else playPeel();
 
-      setTimeout(() => {
+      const t = setTimeout(() => {
         setCorrectFlashId(null);
         setWrongId(null);
         const nextIdx = index + 1;
@@ -166,15 +184,16 @@ export default function QuickPickScreen() {
             const reshuffled = shuffle(poolWords);
             setQueue(reshuffled);
             setIndex(0);
-            if (reshuffled[0]) speakWord(reshuffled[0].word);
+            if (reshuffled[0] && promptStyle === 'word') speakWord(reshuffled[0].word);
           } else {
             setFinished(true);
           }
         } else {
           setIndex(nextIdx);
-          speakWord(queue[nextIdx].word);
+          if (promptStyle === 'word') speakWord(queue[nextIdx].word);
         }
       }, 260);
+      timersRef.current.push(t);
     } else {
       playMiss();
       hapticError();
@@ -418,7 +437,7 @@ export default function QuickPickScreen() {
                   })}
                 >
                   <Image
-                    source={w.image}
+                    source={resolveStickerImage(w, activeStyle)}
                     contentFit="contain"
                     style={{
                       width: choiceCount === 3 ? 104 : 96,
