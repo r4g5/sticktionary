@@ -41,6 +41,7 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "audio:gen": "node scripts/generate-audio.mjs",
+    "audio:examples": "node scripts/generate-example-audio.mjs",
     "build:apk": "cd android && gradlew.bat assembleRelease -PreactNativeArchitectures=arm64-v8a && cd .. && powershell -Command \"Copy-Item android/app/build/outputs/apk/release/app-release.apk $env:USERPROFILE/Desktop/Sticktionary.apk -Force\""
   },
   "private": true

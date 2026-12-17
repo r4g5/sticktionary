@@ -9,6 +9,10 @@ import {
   WORD_AUDIO_MALE,
 } from '@/data/audio-registry';
 import {
+  EXAMPLE_AUDIO_FEMALE,
+  EXAMPLE_AUDIO_MALE,
+} from '@/data/example-audio-registry';
+import {
   useProgressStore,
   type FeedbackLevel,
   type VoiceChoice,
@@ -177,6 +181,33 @@ export function speakWord(
     });
   } catch {
     // Ignore speech errors on unsupported environments
+  }
+}
+
+export function speakExample(
+  wordId: string,
+  fallbackText?: string,
+  force = true,
+  voiceOverride?: VoiceChoice,
+): void {
+  if (!force && !useProgressStore.getState().soundEnabled) return;
+  const key = normalizeWordKey(wordId);
+  const gender = pickGender(voiceOverride);
+  const studioAsset =
+    gender === 'female' ? EXAMPLE_AUDIO_FEMALE[key] : EXAMPLE_AUDIO_MALE[key];
+
+  if (studioAsset) {
+    try {
+      Speech.stop();
+    } catch {
+      // ignore
+    }
+    void playBundledAudio(studioAsset, 1.0);
+    return;
+  }
+
+  if (fallbackText) {
+    speakWord(fallbackText, 0.95, force, voiceOverride);
   }
 }
 

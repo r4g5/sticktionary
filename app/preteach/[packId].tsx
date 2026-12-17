@@ -14,7 +14,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { getPackById } from '@/data/packs';
 import { resolveStickerImage } from '@/data/style-skins';
 import { playPeel } from '@/services/sounds';
-import { hapticSuccess, hapticTap, speakWord, stopSpeaking } from '@/services/speech';
+import { hapticSuccess, hapticTap, speakExample, speakWord, stopSpeaking } from '@/services/speech';
 import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
 import { FONTS } from '@/theme/typography';
@@ -204,7 +204,7 @@ export default function PreTeachScreen() {
           <Pressable
             onPress={() => {
               hapticTap();
-              speakWord(currentWord.example, 0.95);
+              speakExample(currentWord.id, currentWord.example, true);
             }}
             style={({ pressed }) => ({
               backgroundColor: COLORS.paper,

@@ -18,7 +18,7 @@ import { getBoardTheme } from '@/data/boards';
 import { getAllLiveWords } from '@/data/packs';
 import { resolveStickerImage } from '@/data/style-skins';
 import { playPeel, playStick } from '@/services/sounds';
-import { hapticSuccess, hapticTap, speakWord } from '@/services/speech';
+import { hapticSuccess, hapticTap, speakExample, speakWord } from '@/services/speech';
 import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
 import { FONTS } from '@/theme/typography';
@@ -697,7 +697,7 @@ export default function SticktionaryScreen() {
                     opacity: pressed ? 0.75 : 1,
                   })}
                 >
-                  <Image source={w.image} contentFit="contain" style={{ width: 46, height: 46 }} />
+                  <Image source={resolveStickerImage(w, activeStyle)} contentFit="contain" style={{ width: 46, height: 46 }} />
                 </Pressable>
               ))}
             </ScrollView>
@@ -743,7 +743,7 @@ export default function SticktionaryScreen() {
                 }}
               >
                 <Image
-                  source={selectedWord.image}
+                  source={resolveStickerImage(selectedWord, activeStyle)}
                   contentFit="contain"
                   style={{ width: 150, height: 150 }}
                 />
@@ -759,7 +759,10 @@ export default function SticktionaryScreen() {
               </View>
 
               <Pressable
-                onPress={() => speakWord(selectedWord.example, 0.95)}
+                onPress={() => {
+                  hapticTap();
+                  speakExample(selectedWord.id, selectedWord.example, true);
+                }}
                 style={{
                   backgroundColor: COLORS.paper,
                   borderRadius: 14,
