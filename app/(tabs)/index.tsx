@@ -5,24 +5,30 @@ import React, { useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { FoilPackModal } from '@/components/foil-pack-modal';
+import { JourneyPath } from '@/components/journey-path';
 import { OnboardingModal } from '@/components/onboarding-modal';
+import { WorldJumpModal } from '@/components/world-jump-modal';
+import {
+  computeJourneyStops,
+  getAutoFastTrackOffer,
+  type JourneyStop,
+  type JourneyWorld,
+} from '@/data/journey';
 import {
   getAllLiveWords,
   getCategoryPreviewStickers,
-  getPackById,
   getPacksForCategory,
   VOCAB_CATEGORIES,
 } from '@/data/packs';
 import { resolveStickerImage } from '@/data/style-skins';
-import { ART_STYLES } from '@/data/styles';
 import { getDailyQuests } from '@/engine/daily-quests';
 import { MEDAL_META } from '@/engine/medals';
-import { hapticTap } from '@/services/speech';
+import { hapticSuccess, hapticTap } from '@/services/speech';
 import { getDueWordIds, todayDateKey } from '@/services/srs';
 import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
 import { FONTS } from '@/theme/typography';
-import type { ArtStyleMeta, VocabPack } from '@/types/vocab';
+import type { VocabPack } from '@/types/vocab';
 
 function formatBestTime(ms: number | null): string {
   if (ms == null) return '--';
@@ -32,28 +38,34 @@ function formatBestTime(ms: number | null): string {
 export default function HomeScreen() {
   const router = useRouter();
   const activeStyle = useProgressStore((s) => s.activeStyle);
-  const setActiveStyle = useProgressStore((s) => s.setActiveStyle);
   const packProgress = useProgressStore((s) => s.packProgress);
   const srsCards = useProgressStore((s) => s.srsCards);
-  const lastPlayedPackId = useProgressStore((s) => s.lastPlayedPackId);
   const setLastPlayedPack = useProgressStore((s) => s.setLastPlayedPack);
   const hasCompletedOnboarding = useProgressStore((s) => s.hasCompletedOnboarding);
   const setOnboardingCompleted = useProgressStore((s) => s.setOnboardingCompleted);
   const dailyStickerGoal = useProgressStore((s) => s.dailyStickerGoal);
   const dailyStickersToday = useProgressStore((s) => s.getDailyStickersToday());
-  const dailyStreak = useProgressStore((s) => s.dailyStreak);
   const streakFreezes = useProgressStore((s) => s.streakFreezes ?? 1);
   const dailyQuestsRaw = useProgressStore((s) => s.dailyQuests);
   const unopenedFoilPacks = useProgressStore((s) => s.unopenedFoilPacks ?? 0);
   const totalStars = useProgressStore((s) => s.getTotalStars());
+  const unlockedWorldIndex = useProgressStore((s) => s.unlockedWorldIndex ?? 0);
+  const dismissedFastTrackWorld = useProgressStore((s) => s.dismissedFastTrackWorld ?? -1);
+  const unlockWorldViaFastTrack = useProgressStore((s) => s.unlockWorldViaFastTrack);
+  const dismissFastTrackOffer = useProgressStore((s) => s.dismissFastTrackOffer);
 
+  const [homeMode, setHomeMode] = useState<'journey' | 'packs'>('journey');
+  const [questsExpanded, setQuestsExpanded] = useState(false);
   const [foilModalOpen, setFoilModalOpen] = useState(false);
+  const [jumpWorld, setJumpWorld] = useState<JourneyWorld | null>(null);
   const [levelFilter, setLevelFilter] = useState<'all' | 'A1' | 'A2' | 'B1+'>('all');
+
   const todayKey = todayDateKey();
   const dailyQuests = useMemo(
     () => getDailyQuests(dailyQuestsRaw, todayKey),
     [dailyQuestsRaw, todayKey],
   );
+  const questsDoneCount = dailyQuests.filter((q) => q.done).length;
 
   const allLiveWordIds = useMemo(() => getAllLiveWords().map((w) => w.id), []);
   const dueWordIds = useMemo(
@@ -61,37 +73,20 @@ export default function HomeScreen() {
     [srsCards, allLiveWordIds],
   );
 
-  // Expand live categories by default; collapse upcoming ones so Home stays crisp
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({
-    food: true,
-    animals: true,
-    clothes: true,
-    home: true,
-    'school-office': true,
-    travel: true,
-    hobbies: true,
-    'body-health': true,
-    'garden-space': true,
-    actions: true,
-    people: true,
-  });
+  const journey = useMemo(
+    () => computeJourneyStops(packProgress, unlockedWorldIndex),
+    [packProgress, unlockedWorldIndex],
+  );
 
-  const jumpBackPack = useMemo(() => {
-    const found = lastPlayedPackId ? getPackById(lastPlayedPackId) : null;
-    if (found && found.availableNow) return found;
-    return getPackById('fruit-and-veg')!;
-  }, [lastPlayedPackId]);
-
-  const toggleCategory = (catId: string) => {
-    hapticTap();
-    setExpanded((prev) => ({ ...prev, [catId]: !prev[catId] }));
-  };
-
-  const openPreTeach = (packId: string) => {
-    hapticTap();
-    setLastPlayedPack(packId);
-    router.push(`/preteach/${packId}`);
-  };
+  const fastTrackOffer = useMemo(
+    () =>
+      getAutoFastTrackOffer(
+        journey.stopsByWorld,
+        unlockedWorldIndex,
+        dismissedFastTrackWorld,
+      ),
+    [journey.stopsByWorld, unlockedWorldIndex, dismissedFastTrackWorld],
+  );
 
   const openPlay = (packId: string) => {
     hapticTap();
@@ -99,16 +94,13 @@ export default function HomeScreen() {
     router.push(`/play/${packId}`);
   };
 
-  const handleStylePress = (style: ArtStyleMeta) => {
-    hapticTap();
-    if (!style.availableNow) {
-      Alert.alert(
-        `${style.name} Style Pack`,
-        `Coming soon! Earn ${style.unlockStars} stars (or unlock with Pro) to reskin every vocabulary pack in ${style.name} style.`,
-      );
-      return;
+  const handleOpenStop = (stop: JourneyStop) => {
+    setLastPlayedPack(stop.packId);
+    if (stop.isBoss || stop.pack.isMegaPile) {
+      router.push(`/play/${stop.packId}`);
+    } else {
+      router.push(`/pack/${stop.packId}`);
     }
-    setActiveStyle(style.id);
   };
 
   const renderPackCard = (pack: VocabPack) => {
@@ -293,6 +285,12 @@ export default function HomeScreen() {
     );
   };
 
+  const goalPct = Math.min(
+    100,
+    Math.round((dailyStickersToday / Math.max(1, dailyStickerGoal)) * 100),
+  );
+  const goalMet = dailyStickersToday >= dailyStickerGoal;
+
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.paper }} edges={['top']}>
       <ScrollView
@@ -300,8 +298,8 @@ export default function HomeScreen() {
         contentContainerStyle={{
           paddingHorizontal: 20,
           paddingTop: 12,
-          paddingBottom: 40,
-          gap: 20,
+          paddingBottom: 44,
+          gap: 16,
         }}
         showsVerticalScrollIndicator={false}
       >
@@ -312,17 +310,25 @@ export default function HomeScreen() {
               source={require('../../assets/stickers/indie-vinyl/wild-and-forest/fox.webp')}
               contentFit="contain"
               style={{
-                width: 44,
-                height: 44,
+                width: 42,
+                height: 42,
                 transform: [{ rotate: '-6deg' }],
               }}
             />
             <View>
-              <Text style={{ fontFamily: FONTS.display, fontSize: 29, fontWeight: '900', color: COLORS.ink, letterSpacing: -0.5 }}>
+              <Text
+                style={{
+                  fontFamily: FONTS.display,
+                  fontSize: 27,
+                  fontWeight: '900',
+                  color: COLORS.ink,
+                  letterSpacing: -0.5,
+                }}
+              >
                 Sticktionary
               </Text>
-              <Text style={{ fontSize: 12.5, color: COLORS.inkMuted, fontWeight: '600' }}>
-                Visual English • Peel, Spot & Learn
+              <Text style={{ fontSize: 12, color: COLORS.inkMuted, fontWeight: '600' }}>
+                {journey.completedCount}/{journey.totalCount} Journey stops cleared
               </Text>
             </View>
           </View>
@@ -332,19 +338,19 @@ export default function HomeScreen() {
               style={{
                 flexDirection: 'row',
                 alignItems: 'center',
-                gap: 6,
+                gap: 5,
                 backgroundColor: COLORS.card,
                 borderWidth: 1.5,
                 borderColor: COLORS.cardBorder,
-                paddingHorizontal: 14,
-                paddingVertical: 8,
+                paddingHorizontal: 12,
+                paddingVertical: 7,
                 borderRadius: 999,
               }}
             >
-              <Ionicons name="star" size={18} color={COLORS.gold} />
+              <Ionicons name="star" size={16} color={COLORS.gold} />
               <Text
                 style={{
-                  fontSize: 16,
+                  fontSize: 15,
                   fontWeight: '800',
                   color: COLORS.ink,
                   fontVariant: ['tabular-nums'],
@@ -361,9 +367,9 @@ export default function HomeScreen() {
               }}
               accessibilityLabel="Settings"
               style={({ pressed }) => ({
-                width: 40,
-                height: 40,
-                borderRadius: 20,
+                width: 38,
+                height: 38,
+                borderRadius: 19,
                 backgroundColor: COLORS.card,
                 borderWidth: 1.5,
                 borderColor: COLORS.cardBorder,
@@ -372,223 +378,211 @@ export default function HomeScreen() {
                 opacity: pressed ? 0.75 : 1,
               })}
             >
-              <Ionicons name="settings-outline" size={20} color={COLORS.ink} />
+              <Ionicons name="settings-outline" size={19} color={COLORS.ink} />
             </Pressable>
           </View>
         </View>
 
-        {/* Live Daily Sticker Goal Bar */}
-        {(() => {
-          const goalPct = Math.min(100, Math.round((dailyStickersToday / Math.max(1, dailyStickerGoal)) * 100));
-          const goalMet = dailyStickersToday >= dailyStickerGoal;
-          return (
-            <View
-              style={{
-                backgroundColor: goalMet ? COLORS.mintSoft : COLORS.card,
-                borderRadius: 20,
-                borderCurve: 'continuous',
-                borderWidth: 1.5,
-                borderColor: goalMet ? '#A7F3D0' : COLORS.cardBorder,
-                paddingHorizontal: 16,
-                paddingVertical: 12,
-                gap: 8,
-              }}
-            >
-              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                  <Ionicons
-                    name={goalMet ? 'checkmark-circle' : 'flag'}
-                    size={16}
-                    color={goalMet ? COLORS.mint : COLORS.coral}
-                  />
-                  <Text style={{ fontSize: 13, fontWeight: '800', color: COLORS.ink }}>
-                    {goalMet ? 'Daily Sticker Goal Reached!' : 'Daily Sticker Goal'}
-                  </Text>
-                </View>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                  <Pressable
-                    onPress={() => {
-                      hapticTap();
-                      Alert.alert(
-                        '🧊 Streak Freeze',
-                        `You have ${streakFreezes} Streak Freeze${streakFreezes === 1 ? '' : 's'} banked (max 2). If you miss a day, a Freeze automatically protects your Daily Streak. Earn +1 Freeze every 5-day streak!`,
-                      );
-                    }}
-                    style={{
-                      flexDirection: 'row',
-                      alignItems: 'center',
-                      gap: 3,
-                      backgroundColor: '#E0F2FE',
-                      paddingHorizontal: 8,
-                      paddingVertical: 3,
-                      borderRadius: 999,
-                    }}
-                  >
-                    <Text style={{ fontSize: 11, fontWeight: '800', color: '#0369A1' }}>
-                      🧊 {streakFreezes}
-                    </Text>
-                  </Pressable>
-                  <Text
-                    style={{
-                      fontSize: 13,
-                      fontWeight: '900',
-                      color: goalMet ? COLORS.mint : COLORS.coral,
-                      fontVariant: ['tabular-nums'],
-                    }}
-                  >
-                    {dailyStickersToday} / {dailyStickerGoal}
-                  </Text>
-                </View>
-              </View>
-              <View
+        {/* Compact Collapsible Daily Goal + Quests Pill */}
+        <View
+          style={{
+            backgroundColor: goalMet ? COLORS.mintSoft : COLORS.card,
+            borderRadius: 18,
+            borderCurve: 'continuous',
+            borderWidth: 1.5,
+            borderColor: goalMet ? '#A7F3D0' : COLORS.cardBorder,
+            paddingHorizontal: 14,
+            paddingVertical: 10,
+            gap: 8,
+          }}
+        >
+          <Pressable
+            onPress={() => {
+              hapticTap();
+              setQuestsExpanded((v) => !v);
+            }}
+            style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flex: 1 }}>
+              <Ionicons
+                name={goalMet ? 'checkmark-circle' : 'flag'}
+                size={15}
+                color={goalMet ? COLORS.mint : COLORS.coral}
+              />
+              <Text style={{ fontSize: 12.5, fontWeight: '800', color: COLORS.ink }}>
+                Today: {dailyStickersToday}/{dailyStickerGoal}
+              </Text>
+              <Text style={{ fontSize: 11.5, fontWeight: '700', color: COLORS.inkMuted }}>
+                • Quests {questsDoneCount}/3
+              </Text>
+            </View>
+
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              <Pressable
+                onPress={(e) => {
+                  e.stopPropagation();
+                  hapticTap();
+                  Alert.alert(
+                    '🧊 Streak Freeze',
+                    `You have ${streakFreezes} Streak Freeze${streakFreezes === 1 ? '' : 's'} banked (max 2). If you miss a day, a Freeze automatically protects your Daily Streak. Earn +1 Freeze every 5-day streak!`,
+                  );
+                }}
                 style={{
-                  height: 7,
+                  backgroundColor: '#E0F2FE',
+                  paddingHorizontal: 7,
+                  paddingVertical: 2,
                   borderRadius: 999,
-                  backgroundColor: goalMet ? '#D1FAE5' : COLORS.paper,
-                  overflow: 'hidden',
                 }}
               >
-                <View
-                  style={{
-                    width: `${goalPct}%`,
-                    height: '100%',
-                    borderRadius: 999,
-                    backgroundColor: goalMet ? COLORS.mint : COLORS.coral,
-                  }}
-                />
-              </View>
+                <Text style={{ fontSize: 11, fontWeight: '800', color: '#0369A1' }}>
+                  🧊 {streakFreezes}
+                </Text>
+              </Pressable>
+              <Ionicons
+                name={questsExpanded ? 'chevron-up' : 'chevron-down'}
+                size={16}
+                color={COLORS.inkMuted}
+              />
+            </View>
+          </Pressable>
 
-              {/* Daily 3-Quest Micro-Checklist */}
-              <View style={{ flexDirection: 'row', gap: 6, marginTop: 2 }}>
-                {dailyQuests.map((q) => (
-                  <View
-                    key={q.id}
-                    style={{
-                      flex: 1,
-                      backgroundColor: q.done ? '#DCFCE7' : COLORS.paper,
-                      borderRadius: 12,
-                      borderCurve: 'continuous',
-                      borderWidth: 1,
-                      borderColor: q.done ? '#86EFAC' : COLORS.cardBorder,
-                      paddingHorizontal: 8,
-                      paddingVertical: 7,
-                      gap: 3,
-                    }}
-                  >
-                    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <Ionicons
-                        name={q.done ? 'checkmark-circle' : q.icon}
-                        size={13}
-                        color={q.done ? '#16A34A' : COLORS.coral}
-                      />
-                      <Text
-                        style={{
-                          fontSize: 10,
-                          fontWeight: '800',
-                          color: q.done ? '#15803D' : COLORS.inkMuted,
-                          fontVariant: ['tabular-nums'],
-                        }}
-                      >
-                        {q.progress}/{q.target}
-                      </Text>
-                    </View>
+          {/* Thin Goal Progress Track */}
+          <View
+            style={{
+              height: 6,
+              borderRadius: 999,
+              backgroundColor: goalMet ? '#D1FAE5' : COLORS.paper,
+              overflow: 'hidden',
+            }}
+          >
+            <View
+              style={{
+                width: `${goalPct}%`,
+                height: '100%',
+                borderRadius: 999,
+                backgroundColor: goalMet ? COLORS.mint : COLORS.coral,
+              }}
+            />
+          </View>
+
+          {/* Expandable 3-Quest Micro-Checklist */}
+          {questsExpanded && (
+            <View style={{ flexDirection: 'row', gap: 6, marginTop: 2 }}>
+              {dailyQuests.map((q) => (
+                <View
+                  key={q.id}
+                  style={{
+                    flex: 1,
+                    backgroundColor: q.done ? '#DCFCE7' : COLORS.paper,
+                    borderRadius: 12,
+                    borderCurve: 'continuous',
+                    borderWidth: 1,
+                    borderColor: q.done ? '#86EFAC' : COLORS.cardBorder,
+                    paddingHorizontal: 8,
+                    paddingVertical: 7,
+                    gap: 3,
+                  }}
+                >
+                  <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <Ionicons
+                      name={q.done ? 'checkmark-circle' : q.icon}
+                      size={13}
+                      color={q.done ? '#16A34A' : COLORS.coral}
+                    />
                     <Text
-                      numberOfLines={2}
                       style={{
-                        fontSize: 10.5,
-                        fontWeight: '700',
-                        color: q.done ? '#166534' : COLORS.ink,
-                        lineHeight: 13,
+                        fontSize: 10,
+                        fontWeight: '800',
+                        color: q.done ? '#15803D' : COLORS.inkMuted,
+                        fontVariant: ['tabular-nums'],
                       }}
                     >
-                      {q.title}
+                      {q.progress}/{q.target}
                     </Text>
                   </View>
-                ))}
-              </View>
-
-              {unopenedFoilPacks > 0 && (
-                <Pressable
-                  onPress={() => {
-                    hapticTap();
-                    setFoilModalOpen(true);
-                  }}
-                  style={({ pressed }) => ({
-                    marginTop: 2,
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: 8,
-                    backgroundColor: '#7E22CE',
-                    borderRadius: 14,
-                    borderCurve: 'continuous',
-                    borderWidth: 1.5,
-                    borderColor: '#FDE68A',
-                    paddingVertical: 10,
-                    paddingHorizontal: 14,
-                    opacity: pressed ? 0.85 : 1,
-                  })}
-                >
-                  <Text style={{ fontSize: 14 }}>✨</Text>
-                  <Text style={{ fontSize: 13, fontWeight: '900', color: '#FEF3C7' }}>
-                    Rip Open Foil Pack ({unopenedFoilPacks} ready!)
+                  <Text
+                    numberOfLines={2}
+                    style={{
+                      fontSize: 10.5,
+                      fontWeight: '700',
+                      color: q.done ? '#166534' : COLORS.ink,
+                      lineHeight: 13,
+                    }}
+                  >
+                    {q.title}
                   </Text>
-                </Pressable>
-              )}
+                </View>
+              ))}
             </View>
-          );
-        })()}
+          )}
 
-        {/* FSRS Smart Review Banner (appears when words are due) */}
+          {unopenedFoilPacks > 0 && (
+            <Pressable
+              onPress={() => {
+                hapticTap();
+                setFoilModalOpen(true);
+              }}
+              style={({ pressed }) => ({
+                marginTop: 2,
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 8,
+                backgroundColor: '#7E22CE',
+                borderRadius: 12,
+                borderCurve: 'continuous',
+                borderWidth: 1.5,
+                borderColor: '#FDE68A',
+                paddingVertical: 9,
+                paddingHorizontal: 14,
+                opacity: pressed ? 0.85 : 1,
+              })}
+            >
+              <Text style={{ fontSize: 14 }}>✨</Text>
+              <Text style={{ fontSize: 12.5, fontWeight: '900', color: '#FEF3C7' }}>
+                Rip Open Foil Pack ({unopenedFoilPacks} ready!)
+              </Text>
+            </Pressable>
+          )}
+        </View>
+
+        {/* FSRS Smart Review Pill (only when words are due) */}
         {dueWordIds.length > 0 && (
           <View
             style={{
               backgroundColor: COLORS.indigoSoft,
-              borderRadius: 22,
+              borderRadius: 18,
               borderCurve: 'continuous',
               borderWidth: 1.5,
               borderColor: '#C7D2FE',
-              padding: 16,
+              padding: 12,
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'space-between',
               gap: 10,
             }}
           >
-            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                <Ionicons name="sparkles" size={18} color={COLORS.indigo} />
-                <Text style={{ fontSize: 15, fontWeight: '900', color: COLORS.ink }}>
-                  FSRS Smart Review
-                </Text>
-              </View>
-              <View
-                style={{
-                  backgroundColor: COLORS.indigo,
-                  paddingHorizontal: 9,
-                  paddingVertical: 3,
-                  borderRadius: 999,
-                }}
-              >
-                <Text style={{ fontSize: 11, fontWeight: '800', color: '#FFFFFF', fontVariant: ['tabular-nums'] }}>
-                  {dueWordIds.length} due
-                </Text>
-              </View>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flex: 1 }}>
+              <Ionicons name="sparkles" size={16} color={COLORS.indigo} />
+              <Text style={{ fontSize: 13, fontWeight: '900', color: COLORS.ink }}>
+                {dueWordIds.length} FSRS Due
+              </Text>
             </View>
-
-            <View style={{ flexDirection: 'row', gap: 8 }}>
+            <View style={{ flexDirection: 'row', gap: 6 }}>
               <Pressable
                 onPress={() => {
                   hapticTap();
                   router.push('/pick/__due__');
                 }}
                 style={{
-                  flex: 1,
                   backgroundColor: COLORS.indigo,
-                  borderRadius: 12,
-                  paddingVertical: 10,
-                  alignItems: 'center',
+                  borderRadius: 10,
+                  paddingHorizontal: 11,
+                  paddingVertical: 7,
                 }}
               >
-                <Text style={{ fontSize: 13, fontWeight: '800', color: '#FFFFFF' }}>
-                  Quick Pick Review
+                <Text style={{ fontSize: 12, fontWeight: '800', color: '#FFFFFF' }}>
+                  Quick Pick
                 </Text>
               </Pressable>
               <Pressable
@@ -597,350 +591,368 @@ export default function HomeScreen() {
                   router.push('/spell/__due__');
                 }}
                 style={{
-                  flex: 1,
                   backgroundColor: COLORS.card,
-                  borderRadius: 12,
-                  paddingVertical: 10,
-                  alignItems: 'center',
+                  borderRadius: 10,
+                  paddingHorizontal: 11,
+                  paddingVertical: 7,
                 }}
               >
-                <Text style={{ fontSize: 13, fontWeight: '800', color: COLORS.indigo }}>
-                  Spell Review
+                <Text style={{ fontSize: 12, fontWeight: '800', color: COLORS.indigo }}>
+                  Spell
                 </Text>
               </Pressable>
             </View>
           </View>
         )}
 
-        {/* Jump Back In Hero Card */}
-        <Pressable
-          onPress={() => openPlay(jumpBackPack.id)}
-          style={({ pressed }) => ({
-            backgroundColor: COLORS.ink,
-            borderRadius: 24,
-            borderCurve: 'continuous',
-            padding: 18,
+        {/* Primary Mode Switch: Sticker Journey | All Packs */}
+        <View
+          style={{
             flexDirection: 'row',
-            alignItems: 'center',
-            gap: 14,
-            opacity: pressed ? 0.9 : 1,
-            boxShadow: '0 8px 22px rgba(30, 36, 48, 0.16)',
-          })}
+            backgroundColor: '#EFECE6',
+            borderRadius: 16,
+            borderCurve: 'continuous',
+            padding: 4,
+            gap: 4,
+          }}
         >
-          <View style={{ flex: 1, gap: 4 }}>
-            <Text style={{ fontSize: 11, fontWeight: '800', color: '#FBBF24', letterSpacing: 0.9 }}>
-              {lastPlayedPackId ? 'JUMP BACK IN' : 'QUICK START'}
-            </Text>
-            <Text style={{ fontSize: 20, fontWeight: '900', color: '#FFFFFF' }}>
-              {jumpBackPack.title}
-            </Text>
-            <Text style={{ fontSize: 12, color: '#D1D5DB' }}>
-              Tap to launch the sticker pile right away
-            </Text>
-          </View>
-
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            {jumpBackPack.words.slice(0, 2).map((w, i) => (
-              <Image
-                key={w.id}
-                source={w.image}
-                contentFit="contain"
-                style={{
-                  width: 52,
-                  height: 52,
-                  marginLeft: i === 0 ? 0 : -18,
-                  transform: [{ rotate: i === 0 ? '-12deg' : '12deg' }],
+          {(
+            [
+              { id: 'journey', label: '🗺️ Sticker Journey' },
+              { id: 'packs', label: '📦 All Packs' },
+            ] as const
+          ).map((tab) => {
+            const active = homeMode === tab.id;
+            return (
+              <Pressable
+                key={tab.id}
+                onPress={() => {
+                  hapticTap();
+                  setHomeMode(tab.id);
                 }}
-              />
-            ))}
-          </View>
-        </Pressable>
-
-        {/* Unlockable Art Style Picker */}
-        <View style={{ gap: 10 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-            <Text style={{ fontSize: 12, fontWeight: '800', color: COLORS.inkMuted, letterSpacing: 0.8 }}>
-              STICKER ART STYLE
-            </Text>
-            <Text style={{ fontSize: 12, color: COLORS.inkMuted }}>
-              Unlockable themes
-            </Text>
-          </View>
-
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ gap: 10, paddingRight: 8 }}
-          >
-            {ART_STYLES.map((style) => {
-              const isSelected = activeStyle === style.id;
-              return (
-                <Pressable
-                  key={style.id}
-                  onPress={() => handleStylePress(style)}
-                  style={({ pressed }) => ({
-                    width: 142,
-                    backgroundColor: isSelected ? COLORS.ink : COLORS.card,
-                    borderRadius: 18,
-                    borderCurve: 'continuous',
-                    borderWidth: 1.5,
-                    borderColor: isSelected ? COLORS.ink : COLORS.cardBorder,
-                    padding: 12,
-                    gap: 5,
-                    opacity: pressed ? 0.85 : 1,
-                  })}
-                >
-                  <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <View
-                      style={{
-                        width: 10,
-                        height: 10,
-                        borderRadius: 5,
-                        backgroundColor: style.accentColor,
-                      }}
-                    />
-                    <Ionicons
-                      name={style.availableNow ? 'checkmark-circle' : 'lock-closed'}
-                      size={15}
-                      color={isSelected ? '#FFFFFF' : COLORS.inkMuted}
-                    />
-                  </View>
-                  <Text
-                    style={{
-                      fontSize: 14,
-                      fontWeight: '800',
-                      color: isSelected ? '#FFFFFF' : COLORS.ink,
-                    }}
-                  >
-                    {style.name}
-                  </Text>
-                  <Text
-                    style={{
-                      fontSize: 11,
-                      fontWeight: '600',
-                      color: isSelected ? '#D1D5DB' : COLORS.inkMuted,
-                    }}
-                  >
-                    {style.badgeText}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </ScrollView>
-        </View>
-
-        {/* CEFR Level Filter Bar */}
-        <View style={{ gap: 8 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-            <Text style={{ fontSize: 12, fontWeight: '800', color: COLORS.inkMuted, letterSpacing: 0.8 }}>
-              BROWSE BY LEVEL
-            </Text>
-            <Text style={{ fontSize: 12, color: COLORS.inkMuted }}>
-              {allLiveWordIds.length} stickers live
-            </Text>
-          </View>
-          <View style={{ flexDirection: 'row', gap: 8 }}>
-            {(
-              [
-                { id: 'all', label: 'All Packs' },
-                { id: 'A1', label: 'A1 Starter' },
-                { id: 'A2', label: 'A2 Explorer' },
-                { id: 'B1+', label: 'B1+ Bonus' },
-              ] as const
-            ).map((opt) => {
-              const active = levelFilter === opt.id;
-              return (
-                <Pressable
-                  key={opt.id}
-                  onPress={() => {
-                    hapticTap();
-                    setLevelFilter(opt.id);
-                  }}
+                style={{
+                  flex: 1,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  paddingVertical: 10,
+                  borderRadius: 12,
+                  borderCurve: 'continuous',
+                  backgroundColor: active ? COLORS.card : 'transparent',
+                  boxShadow: active ? '0 3px 10px rgba(30, 36, 48, 0.08)' : 'none',
+                }}
+              >
+                <Text
                   style={{
-                    flex: 1,
-                    alignItems: 'center',
-                    paddingVertical: 8,
-                    borderRadius: 12,
-                    borderCurve: 'continuous',
-                    borderWidth: 1.5,
-                    borderColor: active ? COLORS.coral : COLORS.cardBorder,
-                    backgroundColor: active ? COLORS.coralSoft : COLORS.card,
+                    fontFamily: FONTS.bold,
+                    fontSize: 14,
+                    fontWeight: active ? '900' : '700',
+                    color: active ? COLORS.ink : COLORS.inkMuted,
                   }}
                 >
-                  <Text
-                    style={{
-                      fontSize: 12,
-                      fontWeight: active ? '900' : '700',
-                      color: active ? COLORS.coral : COLORS.inkMuted,
-                    }}
-                  >
-                    {opt.label}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
+                  {tab.label}
+                </Text>
+              </Pressable>
+            );
+          })}
         </View>
 
-        {/* 2-Column Visual Category Grid (default) OR Filtered Pack List */}
-        {levelFilter === 'all' ? (
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-            {VOCAB_CATEGORIES.map((category) => {
-              const allCatPacks = getPacksForCategory(category.id);
-              const livePacks = allCatPacks.filter((p) => p.availableNow && !p.isMegaPile);
-              const uniqueLiveWordIds = Array.from(
-                new Set(livePacks.flatMap((p) => p.words.map((w) => w.id))),
-              );
-              const masteredCount = uniqueLiveWordIds.filter((wid) =>
-                livePacks.some((p) =>
-                  (packProgress[p.id]?.masteredWordIds ?? []).includes(wid),
-                ),
-              ).length;
-              const pct =
-                uniqueLiveWordIds.length > 0
-                  ? Math.round((masteredCount / uniqueLiveWordIds.length) * 100)
-                  : 0;
-              const completedPacks = livePacks.filter(
-                (p) =>
-                  (packProgress[p.id]?.bestMedal ?? 'none') !== 'none' ||
-                  (packProgress[p.id]?.stars ?? 0) > 0,
-              ).length;
-              const trophyUnlocked = livePacks.length > 0 && completedPacks >= livePacks.length;
-              const previewStickers = getCategoryPreviewStickers(category.id, 3);
-
-              return (
-                <Pressable
-                  key={category.id}
-                  onPress={() => {
-                    hapticTap();
-                    router.push(`/category/${category.id}`);
-                  }}
-                  style={({ pressed }) => ({
-                    width: '48%',
-                    backgroundColor: COLORS.card,
-                    borderRadius: 22,
-                    borderCurve: 'continuous',
-                    borderWidth: 1.5,
-                    borderColor: trophyUnlocked ? '#F59E0B' : COLORS.cardBorder,
-                    overflow: 'hidden',
-                    transform: [{ scale: pressed ? 0.96 : 1 }],
-                    boxShadow: '0 5px 14px rgba(30, 36, 48, 0.06)',
-                  })}
-                >
-                  {/* Illustrated Fanned Sticker Stage */}
-                  <View
+        {/* MODE 1: LOCKED 6-WORLD STICKER JOURNEY */}
+        {homeMode === 'journey' ? (
+          <View style={{ gap: 18 }}>
+            {/* One-Tap Next Stop Hero Card */}
+            {journey.nextStop && (
+              <Pressable
+                onPress={() => {
+                  hapticTap();
+                  handleOpenStop(journey.nextStop!);
+                }}
+                style={({ pressed }) => ({
+                  backgroundColor: COLORS.ink,
+                  borderRadius: 22,
+                  borderCurve: 'continuous',
+                  padding: 16,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 14,
+                  opacity: pressed ? 0.9 : 1,
+                  boxShadow: '0 8px 20px rgba(30, 36, 48, 0.16)',
+                })}
+              >
+                <View style={{ flex: 1, gap: 3 }}>
+                  <Text
                     style={{
-                      height: 92,
-                      backgroundColor: `${category.accentColor}16`,
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      borderBottomWidth: 1,
-                      borderBottomColor: `${category.accentColor}28`,
+                      fontSize: 10.5,
+                      fontWeight: '900',
+                      color: '#FBBF24',
+                      letterSpacing: 0.9,
                     }}
                   >
-                    <View style={{ width: 124, height: 78 }}>
-                      {previewStickers.map((w, idx) => {
-                        const layout = [
-                          { left: 4, top: 14, rot: '-16deg', size: 52 },
-                          { left: 68, top: 14, rot: '16deg', size: 52 },
-                          { left: 34, top: 8, rot: '-3deg', size: 60 },
-                        ][idx];
-                        return (
-                          <Image
-                            key={w.id}
-                            source={resolveStickerImage(w, activeStyle)}
-                            contentFit="contain"
-                            style={{
-                              position: 'absolute',
-                              left: layout.left,
-                              top: layout.top,
-                              width: layout.size,
-                              height: layout.size,
-                              transform: [{ rotate: layout.rot }],
-                              filter: 'drop-shadow(0px 4px 4px rgba(30, 36, 48, 0.16))',
-                            }}
-                          />
-                        );
-                      })}
-                    </View>
+                    {journey.nextStop.isBoss ? '🔥 NEXT BOSS STOP' : '▶ CONTINUE JOURNEY'}
+                  </Text>
+                  <Text
+                    style={{
+                      fontFamily: FONTS.display,
+                      fontSize: 19,
+                      fontWeight: '900',
+                      color: '#FFFFFF',
+                    }}
+                  >
+                    {journey.nextStop.pack.title}
+                  </Text>
+                  <Text numberOfLines={1} style={{ fontSize: 12, color: '#D1D5DB' }}>
+                    {journey.nextStop.pack.subtitle}
+                  </Text>
+                </View>
 
-                    {trophyUnlocked && (
-                      <View
-                        style={{
-                          position: 'absolute',
-                          top: 8,
-                          right: 8,
-                          backgroundColor: '#FEF3C7',
-                          borderWidth: 1,
-                          borderColor: '#F59E0B',
-                          borderRadius: 999,
-                          paddingHorizontal: 6,
-                          paddingVertical: 2,
-                        }}
-                      >
-                        <Text style={{ fontSize: 10, fontWeight: '900', color: '#B45309' }}>
-                          🏆
-                        </Text>
-                      </View>
-                    )}
-                  </View>
-
-                  {/* Tile Metadata & Mastery Bar */}
-                  <View style={{ padding: 12, gap: 6 }}>
-                    <Text
-                      numberOfLines={1}
-                      style={{ fontFamily: FONTS.bold, fontSize: 15, fontWeight: '900', color: COLORS.ink }}
-                    >
-                      {category.title}
-                    </Text>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <Text style={{ fontSize: 11, fontWeight: '700', color: COLORS.inkMuted }}>
-                        {livePacks.length} packs • {uniqueLiveWordIds.length}w
-                      </Text>
-                      <Text
-                        style={{
-                          fontSize: 11,
-                          fontWeight: '900',
-                          color: category.accentColor,
-                          fontVariant: ['tabular-nums'],
-                        }}
-                      >
-                        {pct}%
-                      </Text>
-                    </View>
-                    <View
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                  {journey.nextStop.pack.words.slice(0, 2).map((w, i) => (
+                    <Image
+                      key={w.id}
+                      source={resolveStickerImage(w, activeStyle)}
+                      contentFit="contain"
                       style={{
-                        height: 5,
-                        borderRadius: 999,
-                        backgroundColor: COLORS.paper,
-                        overflow: 'hidden',
+                        width: 48,
+                        height: 48,
+                        marginLeft: i === 0 ? 0 : -16,
+                        transform: [{ rotate: i === 0 ? '-12deg' : '12deg' }],
                       }}
-                    >
-                      <View
-                        style={{
-                          width: `${pct}%`,
-                          height: '100%',
-                          borderRadius: 999,
-                          backgroundColor: category.accentColor,
-                        }}
-                      />
-                    </View>
-                  </View>
-                </Pressable>
-              );
-            })}
+                    />
+                  ))}
+                </View>
+              </Pressable>
+            )}
+
+            {/* Winding 6-World Path */}
+            <JourneyPath
+              stopsByWorld={journey.stopsByWorld}
+              activeStyle={activeStyle}
+              fastTrackOffer={fastTrackOffer}
+              onOpenStop={handleOpenStop}
+              onAcceptFastTrack={(targetIdx) => {
+                unlockWorldViaFastTrack(targetIdx);
+                hapticSuccess();
+              }}
+              onDismissFastTrack={(targetIdx) => {
+                dismissFastTrackOffer(targetIdx);
+              }}
+              onRequestJumpWorld={(world) => setJumpWorld(world)}
+            />
           </View>
         ) : (
-          <View style={{ gap: 12 }}>
-            {VOCAB_CATEGORIES.flatMap((category) => {
-              const allCatPacks = getPacksForCategory(category.id);
-              const packs = allCatPacks.filter((p) => {
-                if (levelFilter === 'A1') return p.level === 'A1';
-                if (levelFilter === 'A2') return p.level === 'A2';
-                return p.level === 'B1' || p.level === 'B2' || p.isBonusAdvanced || p.isMegaPile;
-              });
-              return packs.map(renderPackCard);
-            })}
+          /* MODE 2: ALL PACKS & CATEGORIES BROWSER */
+          <View style={{ gap: 16 }}>
+            {/* CEFR Level Filter Bar */}
+            <View style={{ gap: 8 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 12, fontWeight: '800', color: COLORS.inkMuted, letterSpacing: 0.8 }}>
+                  BROWSE BY LEVEL
+                </Text>
+                <Text style={{ fontSize: 12, color: COLORS.inkMuted }}>
+                  {allLiveWordIds.length} stickers live
+                </Text>
+              </View>
+              <View style={{ flexDirection: 'row', gap: 8 }}>
+                {(
+                  [
+                    { id: 'all', label: 'All Packs' },
+                    { id: 'A1', label: 'A1 Starter' },
+                    { id: 'A2', label: 'A2 Explorer' },
+                    { id: 'B1+', label: 'B1+ Bonus' },
+                  ] as const
+                ).map((opt) => {
+                  const active = levelFilter === opt.id;
+                  return (
+                    <Pressable
+                      key={opt.id}
+                      onPress={() => {
+                        hapticTap();
+                        setLevelFilter(opt.id);
+                      }}
+                      style={{
+                        flex: 1,
+                        alignItems: 'center',
+                        paddingVertical: 8,
+                        borderRadius: 12,
+                        borderCurve: 'continuous',
+                        borderWidth: 1.5,
+                        borderColor: active ? COLORS.coral : COLORS.cardBorder,
+                        backgroundColor: active ? COLORS.coralSoft : COLORS.card,
+                      }}
+                    >
+                      <Text
+                        style={{
+                          fontSize: 12,
+                          fontWeight: active ? '900' : '700',
+                          color: active ? COLORS.coral : COLORS.inkMuted,
+                        }}
+                      >
+                        {opt.label}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </View>
+
+            {/* 2-Column Visual Category Grid OR Filtered Pack List */}
+            {levelFilter === 'all' ? (
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+                {VOCAB_CATEGORIES.map((category) => {
+                  const allCatPacks = getPacksForCategory(category.id);
+                  const livePacks = allCatPacks.filter((p) => p.availableNow && !p.isMegaPile);
+                  const uniqueLiveWordIds = Array.from(
+                    new Set(livePacks.flatMap((p) => p.words.map((w) => w.id))),
+                  );
+                  const masteredCount = uniqueLiveWordIds.filter((wid) =>
+                    livePacks.some((p) =>
+                      (packProgress[p.id]?.masteredWordIds ?? []).includes(wid),
+                    ),
+                  ).length;
+                  const pct =
+                    uniqueLiveWordIds.length > 0
+                      ? Math.round((masteredCount / uniqueLiveWordIds.length) * 100)
+                      : 0;
+                  const completedPacks = livePacks.filter(
+                    (p) =>
+                      (packProgress[p.id]?.bestMedal ?? 'none') !== 'none' ||
+                      (packProgress[p.id]?.stars ?? 0) > 0,
+                  ).length;
+                  const trophyUnlocked = livePacks.length > 0 && completedPacks >= livePacks.length;
+                  const previewStickers = getCategoryPreviewStickers(category.id, 3);
+
+                  return (
+                    <Pressable
+                      key={category.id}
+                      onPress={() => {
+                        hapticTap();
+                        router.push(`/category/${category.id}`);
+                      }}
+                      style={({ pressed }) => ({
+                        width: '48%',
+                        backgroundColor: COLORS.card,
+                        borderRadius: 22,
+                        borderCurve: 'continuous',
+                        borderWidth: 1.5,
+                        borderColor: trophyUnlocked ? '#F59E0B' : COLORS.cardBorder,
+                        overflow: 'hidden',
+                        transform: [{ scale: pressed ? 0.96 : 1 }],
+                        boxShadow: '0 5px 14px rgba(30, 36, 48, 0.06)',
+                      })}
+                    >
+                      <View
+                        style={{
+                          height: 92,
+                          backgroundColor: `${category.accentColor}16`,
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          borderBottomWidth: 1,
+                          borderBottomColor: `${category.accentColor}28`,
+                        }}
+                      >
+                        <View style={{ width: 124, height: 78 }}>
+                          {previewStickers.map((w, idx) => {
+                            const layout = [
+                              { left: 4, top: 14, rot: '-16deg', size: 52 },
+                              { left: 68, top: 14, rot: '16deg', size: 52 },
+                              { left: 34, top: 8, rot: '-3deg', size: 60 },
+                            ][idx];
+                            return (
+                              <Image
+                                key={w.id}
+                                source={resolveStickerImage(w, activeStyle)}
+                                contentFit="contain"
+                                style={{
+                                  position: 'absolute',
+                                  left: layout.left,
+                                  top: layout.top,
+                                  width: layout.size,
+                                  height: layout.size,
+                                  transform: [{ rotate: layout.rot }],
+                                  filter: 'drop-shadow(0px 4px 4px rgba(30, 36, 48, 0.16))',
+                                }}
+                              />
+                            );
+                          })}
+                        </View>
+
+                        {trophyUnlocked && (
+                          <View
+                            style={{
+                              position: 'absolute',
+                              top: 8,
+                              right: 8,
+                              backgroundColor: '#FEF3C7',
+                              borderWidth: 1,
+                              borderColor: '#F59E0B',
+                              borderRadius: 999,
+                              paddingHorizontal: 6,
+                              paddingVertical: 2,
+                            }}
+                          >
+                            <Text style={{ fontSize: 10, fontWeight: '900', color: '#B45309' }}>
+                              🏆
+                            </Text>
+                          </View>
+                        )}
+                      </View>
+
+                      <View style={{ padding: 12, gap: 6 }}>
+                        <Text
+                          numberOfLines={1}
+                          style={{ fontFamily: FONTS.bold, fontSize: 15, fontWeight: '900', color: COLORS.ink }}
+                        >
+                          {category.title}
+                        </Text>
+                        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                          <Text style={{ fontSize: 11, fontWeight: '700', color: COLORS.inkMuted }}>
+                            {livePacks.length} packs • {uniqueLiveWordIds.length}w
+                          </Text>
+                          <Text
+                            style={{
+                              fontSize: 11,
+                              fontWeight: '900',
+                              color: category.accentColor,
+                              fontVariant: ['tabular-nums'],
+                            }}
+                          >
+                            {pct}%
+                          </Text>
+                        </View>
+                        <View
+                          style={{
+                            height: 5,
+                            borderRadius: 999,
+                            backgroundColor: COLORS.paper,
+                            overflow: 'hidden',
+                          }}
+                        >
+                          <View
+                            style={{
+                              width: `${pct}%`,
+                              height: '100%',
+                              borderRadius: 999,
+                              backgroundColor: category.accentColor,
+                            }}
+                          />
+                        </View>
+                      </View>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            ) : (
+              <View style={{ gap: 12 }}>
+                {VOCAB_CATEGORIES.flatMap((category) => {
+                  const allCatPacks = getPacksForCategory(category.id);
+                  const packs = allCatPacks.filter((p) => {
+                    if (levelFilter === 'A1') return p.level === 'A1';
+                    if (levelFilter === 'A2') return p.level === 'A2';
+                    return p.level === 'B1' || p.level === 'B2' || p.isBonusAdvanced || p.isMegaPile;
+                  });
+                  return packs.map(renderPackCard);
+                })}
+              </View>
+            )}
           </View>
         )}
       </ScrollView>
@@ -953,6 +965,14 @@ export default function HomeScreen() {
       <FoilPackModal
         visible={foilModalOpen}
         onClose={() => setFoilModalOpen(false)}
+      />
+
+      <WorldJumpModal
+        world={jumpWorld}
+        onClose={() => setJumpWorld(null)}
+        onUnlocked={(worldIndex) => {
+          unlockWorldViaFastTrack(worldIndex);
+        }}
       />
     </SafeAreaView>
   );

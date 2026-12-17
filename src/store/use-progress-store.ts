@@ -79,6 +79,10 @@ interface ProgressState {
   lastPlayedPackId: string | null;
   hasCompletedOnboarding: boolean;
 
+  // Sticker Journey progression & adaptive Fast-Track
+  unlockedWorldIndex: number;
+  dismissedFastTrackWorld: number;
+
   // FSRS spaced repetition state per wordId
   srsCards: Record<string, CardSRSState>;
 
@@ -86,6 +90,8 @@ interface ProgressState {
   setActiveBoard: (board: BoardThemeId) => void;
   setLastPlayedPack: (packId: string) => void;
   setOnboardingCompleted: (done: boolean) => void;
+  unlockWorldViaFastTrack: (targetWorldIndex: number) => void;
+  dismissFastTrackOffer: (targetWorldIndex: number) => void;
   toggleSound: () => void;
   setVoiceChoice: (choice: VoiceChoice) => void;
   setSfxLevel: (level: FeedbackLevel) => void;
@@ -149,12 +155,25 @@ export const useProgressStore = create<ProgressState>()(
       stickerBookItems: [],
       lastPlayedPackId: null,
       hasCompletedOnboarding: false,
+      unlockedWorldIndex: 0,
+      dismissedFastTrackWorld: -1,
       srsCards: {},
 
       setActiveStyle: (style) => set({ activeStyle: style }),
       setActiveBoard: (board) => set({ activeBoard: board }),
       setLastPlayedPack: (packId) => set({ lastPlayedPackId: packId }),
       setOnboardingCompleted: (hasCompletedOnboarding) => set({ hasCompletedOnboarding }),
+      unlockWorldViaFastTrack: (targetWorldIndex) =>
+        set((state) => ({
+          unlockedWorldIndex: Math.max(state.unlockedWorldIndex ?? 0, targetWorldIndex),
+        })),
+      dismissFastTrackOffer: (targetWorldIndex) =>
+        set((state) => ({
+          dismissedFastTrackWorld: Math.max(
+            state.dismissedFastTrackWorld ?? -1,
+            targetWorldIndex,
+          ),
+        })),
       toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
       setVoiceChoice: (voiceChoice) => set({ voiceChoice }),
       setSfxLevel: (sfxLevel) => set({ sfxLevel }),
@@ -442,6 +461,8 @@ export const useProgressStore = create<ProgressState>()(
           unopenedFoilPacks: 0,
           foilStickers: {},
           stickerBookItems: [],
+          unlockedWorldIndex: 0,
+          dismissedFastTrackWorld: -1,
           srsCards: {},
         }),
 
