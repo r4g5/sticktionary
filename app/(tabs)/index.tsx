@@ -64,6 +64,7 @@ export default function HomeScreen() {
     'body-health': true,
     'garden-space': true,
     actions: true,
+    people: true,
   });
 
   const jumpBackPack = useMemo(() => {

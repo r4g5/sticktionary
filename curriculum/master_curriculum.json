@@ -1,11 +1,11 @@
 {
   "summary": {
-    "categories": 10,
-    "packs": 34,
-    "totalWords": 306,
-    "liveWords": 306,
+    "categories": 11,
+    "packs": 39,
+    "totalWords": 351,
+    "liveWords": 351,
     "queuedWords": 0,
-    "ngslMatchedWords": 71
+    "ngslMatchedWords": 91
   },
   "categories": [
     {
@@ -13,7 +13,7 @@
       "title": "Food & Drink",
       "emoji": "🍎",
       "accentColor": "#FF6B4A",
-      "wordCount": 63,
+      "wordCount": 72,
       "packs": [
         {
           "id": "fruit-and-veg",
@@ -556,6 +556,97 @@
               "cefr": "B1",
               "inNgsl": false,
               "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "desserts-and-sweets",
+          "title": "Desserts & Sweets",
+          "level": "B1",
+          "isBonusAdvanced": false,
+          "status": "live",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "cake",
+              "word": "Cake",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 10.97,
+              "ngslDefinition": "a sweet baked food made from flour, eggs, fat, and sugar",
+              "ngslExample": "She made a chocolate cake."
+            },
+            {
+              "id": "icecream",
+              "word": "Icecream",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "cookie",
+              "word": "Cookie",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 1.61,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "pancake",
+              "word": "Pancake",
+              "cefr": "B2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "waffle",
+              "word": "Waffle",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "chocolate",
+              "word": "Chocolate",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 11.29,
+              "ngslDefinition": "a sweet brown food made from cocoa beans",
+              "ngslExample": "I love dark chocolate."
+            },
+            {
+              "id": "lollipop",
+              "word": "Lollipop",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "honey",
+              "word": "Honey",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 19.03,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "popcorn",
+              "word": "Popcorn",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 9.35,
               "ngslDefinition": null,
               "ngslExample": null
             }
@@ -2815,7 +2906,7 @@
       "title": "Garden, Plants & Space",
       "emoji": "🌻",
       "accentColor": "#10B981",
-      "wordCount": 18,
+      "wordCount": 27,
       "packs": [
         {
           "id": "garden-and-plants",
@@ -2998,6 +3089,97 @@
               "ngslExample": null
             }
           ]
+        },
+        {
+          "id": "dinosaurs-and-prehistoric",
+          "title": "Dinosaurs & Prehistoric",
+          "level": "B1",
+          "isBonusAdvanced": true,
+          "status": "live",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "trex",
+              "word": "Trex",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "triceratops",
+              "word": "Triceratops",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "stegosaurus",
+              "word": "Stegosaurus",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "pterodactyl",
+              "word": "Pterodactyl",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "mammoth",
+              "word": "Mammoth",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "sabertooth",
+              "word": "Sabertooth",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "amber",
+              "word": "Amber",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "footprint",
+              "word": "Footprint",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "skeleton",
+              "word": "Skeleton",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
         }
       ]
     },
@@ -3006,7 +3188,7 @@
       "title": "Visual Action Verbs",
       "emoji": "🏃",
       "accentColor": "#EF4444",
-      "wordCount": 18,
+      "wordCount": 27,
       "packs": [
         {
           "id": "everyday-actions",
@@ -3100,6 +3282,97 @@
           ]
         },
         {
+          "id": "daily-routine-verbs",
+          "title": "Daily Routine Verbs",
+          "level": "A1",
+          "isBonusAdvanced": false,
+          "status": "live",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "brush",
+              "word": "Brush",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 9.03,
+              "ngslDefinition": "thing used to comb your hair or to clean the floor",
+              "ngslExample": "Brush your teeth twice a day."
+            },
+            {
+              "id": "wash",
+              "word": "Wash",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 20.64,
+              "ngslDefinition": "to clean someone or something with soap and water",
+              "ngslExample": "I'm going to have a quick wash before coming to bed."
+            },
+            {
+              "id": "eat",
+              "word": "Eat",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 209.33,
+              "ngslDefinition": "to put food in your mouth",
+              "ngslExample": "I eat breakfast at 8 am."
+            },
+            {
+              "id": "drink",
+              "word": "Drink",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 41.29,
+              "ngslDefinition": "to put water in your body through your mouth",
+              "ngslExample": "She drinks a lot of water."
+            },
+            {
+              "id": "write",
+              "word": "Write",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 85.8,
+              "ngslDefinition": "to make letters and words on paper or a screen",
+              "ngslExample": "Write your name here."
+            },
+            {
+              "id": "draw",
+              "word": "Draw",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 26.13,
+              "ngslDefinition": "to create an image using pen or pencil and paper",
+              "ngslExample": "He can draw really well."
+            },
+            {
+              "id": "laugh",
+              "word": "Laugh",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 22.9,
+              "ngslDefinition": "to make a happy sound when something is funny",
+              "ngslExample": "His deep laughs boomed through the room."
+            },
+            {
+              "id": "cry",
+              "word": "Cry",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 8.71,
+              "ngslDefinition": "to produce tears and sounds because of pain",
+              "ngslExample": "After we broke up, I retreated to my room for a good cry."
+            },
+            {
+              "id": "wave",
+              "word": "Wave",
+              "cefr": "A2",
+              "inNgsl": true,
+              "spokenPerMillion": 10.32,
+              "ngslDefinition": "to move your hand or arm to say hello or goodbye",
+              "ngslExample": "The flag waved in the gentle breeze."
+            }
+          ]
+        },
+        {
           "id": "outdoor-actions",
           "title": "Active Verbs",
           "level": "B1",
@@ -3187,6 +3460,197 @@
               "spokenPerMillion": 71.61,
               "ngslDefinition": "yard; ground outside your house to grow plants",
               "ngslExample": "The children play in the garden."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "title": "People, Jobs & Feelings",
+      "emoji": "🧑‍⚕️",
+      "accentColor": "#F59E0B",
+      "wordCount": 18,
+      "packs": [
+        {
+          "id": "jobs-and-uniforms",
+          "title": "Jobs & Uniforms",
+          "level": "A2",
+          "isBonusAdvanced": false,
+          "status": "live",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "chef",
+              "word": "Chef",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 1.61,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "doctor",
+              "word": "Doctor",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 84.83,
+              "ngslDefinition": "a professional who is trained and licensed to treat sick or injured people; a person who has the highest degree given by a university",
+              "ngslExample": "I went to the doctor this morning."
+            },
+            {
+              "id": "firefighter",
+              "word": "Firefighter",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "pilot",
+              "word": "Pilot",
+              "cefr": "A2",
+              "inNgsl": true,
+              "spokenPerMillion": 14.19,
+              "ngslDefinition": "a person who controls an airplane, spacecraft, or boat",
+              "ngslExample": "The pilot landed the plane safely."
+            },
+            {
+              "id": "detective",
+              "word": "Detective",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "farmer",
+              "word": "Farmer",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 7.42,
+              "ngslDefinition": "someone who owns or looks after farm, a place for growing crops and keeping animals",
+              "ngslExample": "The farmer grows vegetables."
+            },
+            {
+              "id": "teacher",
+              "word": "Teacher",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 101.6,
+              "ngslDefinition": "person who teaches others, especially in a school",
+              "ngslExample": "My teacher is very kind."
+            },
+            {
+              "id": "police",
+              "word": "Police",
+              "cefr": "A2",
+              "inNgsl": true,
+              "spokenPerMillion": 67.41,
+              "ngslDefinition": "people, often in uniforms, who solve crimes",
+              "ngslExample": "Call the police!"
+            },
+            {
+              "id": "mechanic",
+              "word": "Mechanic",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 10.32,
+              "ngslDefinition": null,
+              "ngslExample": null
+            }
+          ]
+        },
+        {
+          "id": "emotions-and-feelings",
+          "title": "Emotions & Feelings",
+          "level": "A2",
+          "isBonusAdvanced": false,
+          "status": "live",
+          "wordCount": 9,
+          "words": [
+            {
+              "id": "happy",
+              "word": "Happy",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 106.12,
+              "ngslDefinition": "feeling pleasure or joy; glad",
+              "ngslExample": "She looks very happy today."
+            },
+            {
+              "id": "sad",
+              "word": "Sad",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 89.35,
+              "ngslDefinition": "feeling unhappy; wishing something hadn't happened",
+              "ngslExample": "She was sad when her friend left."
+            },
+            {
+              "id": "angry",
+              "word": "Angry",
+              "cefr": "A1",
+              "inNgsl": true,
+              "spokenPerMillion": 15.16,
+              "ngslDefinition": "having a strong feeling about something that you dislike very much",
+              "ngslExample": "She was angry when she heard the news."
+            },
+            {
+              "id": "surprised",
+              "word": "Surprised",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 76.44,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "scared",
+              "word": "Scared",
+              "cefr": "B1",
+              "inNgsl": false,
+              "spokenPerMillion": 41.29,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "sleepy",
+              "word": "Sleepy",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 0.0,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "proud",
+              "word": "Proud",
+              "cefr": "B1",
+              "inNgsl": true,
+              "spokenPerMillion": 13.87,
+              "ngslDefinition": "pleased because of something you have done",
+              "ngslExample": "Her parents were proud of her exam results."
+            },
+            {
+              "id": "confused",
+              "word": "Confused",
+              "cefr": "A2",
+              "inNgsl": false,
+              "spokenPerMillion": 8.06,
+              "ngslDefinition": null,
+              "ngslExample": null
+            },
+            {
+              "id": "excited",
+              "word": "Excited",
+              "cefr": "A1",
+              "inNgsl": false,
+              "spokenPerMillion": 28.38,
+              "ngslDefinition": null,
+              "ngslExample": null
             }
           ]
         }

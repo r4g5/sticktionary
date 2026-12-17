@@ -6,6 +6,7 @@ import { FOOD_PACKS } from '@/data/categories/food';
 import { GARDEN_SPACE_PACKS } from '@/data/categories/garden-space';
 import { HOBBIES_PACKS } from '@/data/categories/hobbies';
 import { HOME_PACKS } from '@/data/categories/home';
+import { PEOPLE_PACKS } from '@/data/categories/people';
 import { SCHOOL_PACKS } from '@/data/categories/school';
 import { TRAVEL_PACKS } from '@/data/categories/travel';
 import type { VocabCategory, VocabPack } from '@/types/vocab';
@@ -21,13 +22,14 @@ export const VOCAB_PACKS: VocabPack[] = [
   ...BODY_HEALTH_PACKS,
   ...GARDEN_SPACE_PACKS,
   ...ACTIONS_PACKS,
+  ...PEOPLE_PACKS,
 ];
 
 export const VOCAB_CATEGORIES: VocabCategory[] = [
   {
     id: 'food',
     title: 'Food & Drink',
-    description: '63 stickers • 6 packs + Exotic Fruit Bonus + Mega Pile',
+    description: '72 stickers • 7 packs + Exotic Fruit Bonus + Mega Pile',
     emoji: '🍎',
     accentColor: '#FF6B4A',
     packIds: FOOD_PACKS.map((p) => p.id),
@@ -90,19 +92,27 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
   },
   {
     id: 'garden-space',
-    title: 'Garden, Plants & Space',
-    description: '18 stickers • Garden & Flowers + Space & Cosmos Bonus + Mega Pile',
-    emoji: '🌻',
+    title: 'Nature, Space & Dinosaurs',
+    description: '27 stickers • Garden, Space & Dinosaurs + Mega Pile',
+    emoji: '🦕',
     accentColor: '#10B981',
     packIds: GARDEN_SPACE_PACKS.map((p) => p.id),
   },
   {
     id: 'actions',
     title: 'Visual Action Verbs',
-    description: '18 stickers • Everyday Actions + Active Verbs Bonus + Mega Pile',
+    description: '27 stickers • Everyday, Daily Routine & Active Verbs + Mega Pile',
     emoji: '🏃',
     accentColor: '#EF4444',
     packIds: ACTIONS_PACKS.map((p) => p.id),
+  },
+  {
+    id: 'people',
+    title: 'People, Jobs & Feelings',
+    description: '18 stickers • Jobs & Uniforms + Emotions & Feelings + Mega Pile',
+    emoji: '🧑‍⚕️',
+    accentColor: '#F59E0B',
+    packIds: PEOPLE_PACKS.map((p) => p.id),
   },
 ];
 

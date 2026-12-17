@@ -1,6 +1,7 @@
 import { buildWord, type ManifestMap } from '@/data/build-word';
 import type { VocabPack, VocabWord } from '@/types/vocab';
 import cafeBakeryManifestRaw from '../../../assets/stickers/indie-vinyl/cafe-and-bakery/manifest.json';
+import dessertsManifestRaw from '../../../assets/stickers/indie-vinyl/desserts-and-sweets/manifest.json';
 import exoticFruitManifestRaw from '../../../assets/stickers/indie-vinyl/exotic-fruit/manifest.json';
 import fruitVegManifestRaw from '../../../assets/stickers/indie-vinyl/fruit-and-veg/manifest.json';
 import fruitVeg2ManifestRaw from '../../../assets/stickers/indie-vinyl/fruit-and-veg-2/manifest.json';
@@ -14,6 +15,7 @@ const fruitVeg3Manifest = fruitVeg3ManifestRaw as ManifestMap;
 const cafeBakeryManifest = cafeBakeryManifestRaw as ManifestMap;
 const mealsManifest = mealsManifestRaw as ManifestMap;
 const kitchenGearManifest = kitchenGearManifestRaw as ManifestMap;
+const dessertsManifest = dessertsManifestRaw as ManifestMap;
 const exoticFruitManifest = exoticFruitManifestRaw as ManifestMap;
 
 const FRUIT_VEG_WORDS: VocabWord[] = [
@@ -86,6 +88,18 @@ const KITCHEN_GEAR_WORDS: VocabWord[] = [
   buildWord(kitchenGearManifest, 'blender', 'Blender', '/ˈblen.dər/', 'Toss fruit and yogurt into the blender.', require('../../../assets/stickers/indie-vinyl/kitchen-gear/blender.png')),
   buildWord(kitchenGearManifest, 'kettle', 'Kettle', '/ˈket.əl/', 'The kettle whistled when the water boiled.', require('../../../assets/stickers/indie-vinyl/kitchen-gear/kettle.png')),
   buildWord(kitchenGearManifest, 'whisk', 'Whisk', '/wɪsk/', 'Beat the eggs quickly with a metal whisk.', require('../../../assets/stickers/indie-vinyl/kitchen-gear/whisk.png')),
+];
+
+const DESSERTS_SWEETS_WORDS: VocabWord[] = [
+  buildWord(dessertsManifest, 'cake', 'Cake', '/keɪk/', 'Make a wish before blowing out the birthday cake candle.', require('../../../assets/stickers/indie-vinyl/desserts-and-sweets/cake.png')),
+  buildWord(dessertsManifest, 'icecream', 'Ice Cream', '/ˈaɪs kriːm/', 'We shared a double scoop of ice cream at the beach.', require('../../../assets/stickers/indie-vinyl/desserts-and-sweets/icecream.png')),
+  buildWord(dessertsManifest, 'cookie', 'Cookie', '/ˈkʊk.i/', 'A warm chocolate chip cookie smells amazing out of the oven.', require('../../../assets/stickers/indie-vinyl/desserts-and-sweets/cookie.png')),
+  buildWord(dessertsManifest, 'pancake', 'Pancake', '/ˈpæn.keɪk/', 'Pour golden maple syrup over the warm pancake stack.', require('../../../assets/stickers/indie-vinyl/desserts-and-sweets/pancake.png')),
+  buildWord(dessertsManifest, 'waffle', 'Waffle', '/ˈwɒf.əl/', 'She topped her crisp Belgian waffle with fresh blueberries.', require('../../../assets/stickers/indie-vinyl/desserts-and-sweets/waffle.png')),
+  buildWord(dessertsManifest, 'chocolate', 'Chocolate', '/ˈtʃɒk.lət/', 'Break off two squares of dark chocolate for dessert.', require('../../../assets/stickers/indie-vinyl/desserts-and-sweets/chocolate.png')),
+  buildWord(dessertsManifest, 'lollipop', 'Lollipop', '/ˈlɒl.i.pɒp/', 'The candy shop sells colorful rainbow swirl lollipops.', require('../../../assets/stickers/indie-vinyl/desserts-and-sweets/lollipop.png')),
+  buildWord(dessertsManifest, 'honey', 'Honey', '/ˈhʌn.i/', 'Stir a spoonful of sweet golden honey into your tea.', require('../../../assets/stickers/indie-vinyl/desserts-and-sweets/honey.png')),
+  buildWord(dessertsManifest, 'popcorn', 'Popcorn', '/ˈpɒp.kɔːn/', 'We bought a big striped box of popcorn at the cinema.', require('../../../assets/stickers/indie-vinyl/desserts-and-sweets/popcorn.png')),
 ];
 
 const EXOTIC_FRUIT_WORDS: VocabWord[] = [
@@ -162,6 +176,16 @@ export const FOOD_PACKS: VocabPack[] = [
     words: KITCHEN_GEAR_WORDS,
   },
   {
+    id: 'desserts-and-sweets',
+    categoryId: 'food',
+    title: 'Desserts & Sweets',
+    subtitle: '9 cakes, treats, breakfast sweets & cinema snacks',
+    level: 'A1',
+    accentColor: '#F43F5E',
+    availableNow: true,
+    words: DESSERTS_SWEETS_WORDS,
+  },
+  {
     id: 'exotic-fruit',
     categoryId: 'food',
     title: 'Exotic Fruit',
@@ -176,7 +200,7 @@ export const FOOD_PACKS: VocabPack[] = [
     id: 'food-mega-pile',
     categoryId: 'food',
     title: 'Food Mega Pile',
-    subtitle: 'Boss Challenge • All 63 food stickers at once!',
+    subtitle: 'Boss Challenge • All 72 food stickers at once!',
     level: 'B1',
     accentColor: '#9333EA',
     availableNow: true,
@@ -188,6 +212,7 @@ export const FOOD_PACKS: VocabPack[] = [
       ...CAFE_BAKERY_WORDS,
       ...MEALS_WORDS,
       ...KITCHEN_GEAR_WORDS,
+      ...DESSERTS_SWEETS_WORDS,
       ...EXOTIC_FRUIT_WORDS,
     ],
   },

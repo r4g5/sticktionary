@@ -2,9 +2,9 @@
 
 Data-enriched visual vocabulary syllabus grounded in **NGSL**, **CEFR-J v1.5**, **Octanove C1-C2**, and **OANC Spoken Frequency**.
 
-**Totals:** 10 Categories • 34 Packs (3×3 sheets) • **306 visual words** (306 live, 0 queued • 71 in NGSL)
+**Totals:** 11 Categories • 39 Packs (3×3 sheets) • **351 visual words** (351 live, 0 queued • 91 in NGSL)
 
-## 🍎 Food & Drink (63 words)
+## 🍎 Food & Drink (72 words)
 
 | Pack | Status | Level | Words (CEFR) |
 | :--- | :--- | :--- | :--- |
@@ -14,6 +14,7 @@ Data-enriched visual vocabulary syllabus grounded in **NGSL**, **CEFR-J v1.5**, 
 | Café & Bakery | ✅ LIVE | A1 | Coffee (A1), Tea (A1), Croissant (B1), Donut (B1), Cupcake (B1), Milk (A1), Juice (A1), Bread (A1), Cheese (A1) |
 | Meals & Street Food | ✅ LIVE | A1 | Pizza (A1), Burger (A1), Sushi (B1), Taco (B1), Noodles (B1), Salad (A1), Sandwich (A1), Soup (A1), Fries (B1) |
 | Kitchen Gear | ✅ LIVE | A2 | Fork (A2), Spoon (A2), Knife (A1), Mug (A2), Teapot (B1), Pan (A2), Blender (B1), Kettle (B1), Whisk (B1) |
+| Desserts & Sweets | ✅ LIVE | B1 | Cake (A1), Icecream (B1), Cookie (A1), Pancake (B2), Waffle (B1), Chocolate (A1), Lollipop (B1), Honey (A2), Popcorn (B1) |
 | **Exotic Fruit** *(Bonus)* | ✅ LIVE | B1 | Dragonfruit (B1), Pomegranate (B1), Papaya (B2), Kiwi (B1), Mango (B2), Pineapple (B1), Coconut (B2), Fig (B1), Lychee (B1) |
 
 ## 🦊 Animals & Nature (54 words)
@@ -74,16 +75,25 @@ Data-enriched visual vocabulary syllabus grounded in **NGSL**, **CEFR-J v1.5**, 
 | Body & Face | ✅ LIVE | A1 | Eye (A1), Ear (A1), Nose (A1), Hand (A1), Foot (B1), Tooth (A1), Heart (A1), Brain (A1), Bone (A1) |
 | **Doctor & First Aid** *(Bonus)* | ✅ LIVE | B1 | Stethoscope (B1), Bandage (B1), Syringe (B1), Firstaid (B1), Crutch (B1), Wheelchair (A2), Capsule (B1), Ambulance (B1), Mask (B2) |
 
-## 🌻 Garden, Plants & Space (18 words)
+## 🌻 Garden, Plants & Space (27 words)
 
 | Pack | Status | Level | Words (CEFR) |
 | :--- | :--- | :--- | :--- |
 | Garden & Flowers | ✅ LIVE | B1 | Sunflower (A2), Rose (A1), Cactus (B1), Tulip (B2), Daisy (B1), Acorn (B1), Leaf (A1), Pinecone (B1), Clover (B1) |
 | **Space & Cosmos** *(Bonus)* | ✅ LIVE | B1 | Rocket (B2), Astronaut (A2), Satellite (B1), Planet (A2), Asteroid (B1), Ufo (B1), Rover (B1), Nebula (B1), Eclipse (B1) |
+| **Dinosaurs & Prehistoric** *(Bonus)* | ✅ LIVE | B1 | Trex (B1), Triceratops (B1), Stegosaurus (B1), Pterodactyl (B1), Mammoth (B1), Sabertooth (B1), Amber (B1), Footprint (B1), Skeleton (B1) |
 
-## 🏃 Visual Action Verbs (18 words)
+## 🏃 Visual Action Verbs (27 words)
 
 | Pack | Status | Level | Words (CEFR) |
 | :--- | :--- | :--- | :--- |
 | Everyday Actions | ✅ LIVE | A1 | Run (A1), Jump (A1), Swim (A1), Cook (A1), Read (A1), Sleep (A1), Paint (A1), Sing (A1), Dance (A1) |
+| Daily Routine Verbs | ✅ LIVE | A1 | Brush (A1), Wash (A1), Eat (A1), Drink (A1), Write (A1), Draw (A1), Laugh (A1), Cry (A1), Wave (A2) |
 | **Active Verbs** *(Bonus)* | ✅ LIVE | B1 | Climb (A1), Ski (A2), Surf (A1), Juggle (B1), Kayak (B1), Hike (A2), Skate (A2), Knit (B1), Garden (A1) |
+
+## 🧑‍⚕️ People, Jobs & Feelings (18 words)
+
+| Pack | Status | Level | Words (CEFR) |
+| :--- | :--- | :--- | :--- |
+| Jobs & Uniforms | ✅ LIVE | A2 | Chef (A2), Doctor (A1), Firefighter (B1), Pilot (A2), Detective (B1), Farmer (A1), Teacher (A1), Police (A2), Mechanic (B1) |
+| Emotions & Feelings | ✅ LIVE | A2 | Happy (A1), Sad (A1), Angry (A1), Surprised (A2), Scared (B1), Sleepy (A2), Proud (B1), Confused (A2), Excited (A1) |

@@ -1,9 +1,11 @@
 import { buildWord, type ManifestMap } from '@/data/build-word';
 import type { VocabPack, VocabWord } from '@/types/vocab';
+import dailyRoutineManifestRaw from '../../../assets/stickers/indie-vinyl/daily-routine-verbs/manifest.json';
 import everydayManifestRaw from '../../../assets/stickers/indie-vinyl/everyday-actions/manifest.json';
 import outdoorManifestRaw from '../../../assets/stickers/indie-vinyl/outdoor-actions/manifest.json';
 
 const everydayManifest = everydayManifestRaw as ManifestMap;
+const dailyRoutineManifest = dailyRoutineManifestRaw as ManifestMap;
 const outdoorManifest = outdoorManifestRaw as ManifestMap;
 
 const EVERYDAY_ACTIONS_WORDS: VocabWord[] = [
@@ -16,6 +18,18 @@ const EVERYDAY_ACTIONS_WORDS: VocabWord[] = [
   buildWord(everydayManifest, 'paint', 'Paint', '/peɪnt/', 'She used bright colors to paint a sunset on canvas.', require('../../../assets/stickers/indie-vinyl/everyday-actions/paint.png')),
   buildWord(everydayManifest, 'sing', 'Sing', '/sɪŋ/', 'Everyone stood up to sing the chorus together.', require('../../../assets/stickers/indie-vinyl/everyday-actions/sing.png')),
   buildWord(everydayManifest, 'dance', 'Dance', '/dɑːns/', 'They began to dance as soon as the music started.', require('../../../assets/stickers/indie-vinyl/everyday-actions/dance.png')),
+];
+
+const DAILY_ROUTINE_WORDS: VocabWord[] = [
+  buildWord(dailyRoutineManifest, 'brush', 'Brush', '/brʌʃ/', 'Remember to brush your teeth every morning and night.', require('../../../assets/stickers/indie-vinyl/daily-routine-verbs/brush.png')),
+  buildWord(dailyRoutineManifest, 'wash', 'Wash', '/wɒʃ/', 'Always wash your hands with soap before dinner.', require('../../../assets/stickers/indie-vinyl/daily-routine-verbs/wash.png')),
+  buildWord(dailyRoutineManifest, 'eat', 'Eat', '/iːt/', 'We sit down together to eat pasta at seven.', require('../../../assets/stickers/indie-vinyl/daily-routine-verbs/eat.png')),
+  buildWord(dailyRoutineManifest, 'drink', 'Drink', '/drɪŋk/', 'She likes to drink fresh orange juice with breakfast.', require('../../../assets/stickers/indie-vinyl/daily-routine-verbs/drink.png')),
+  buildWord(dailyRoutineManifest, 'write', 'Write', '/raɪt/', 'Use a pencil to write the new words in your notebook.', require('../../../assets/stickers/indie-vinyl/daily-routine-verbs/write.png')),
+  buildWord(dailyRoutineManifest, 'draw', 'Draw', '/drɔː/', 'He loves to draw colorful stars and shapes with crayons.', require('../../../assets/stickers/indie-vinyl/daily-routine-verbs/draw.png')),
+  buildWord(dailyRoutineManifest, 'laugh', 'Laugh', '/lɑːf/', 'Her funny joke made the whole classroom laugh.', require('../../../assets/stickers/indie-vinyl/daily-routine-verbs/laugh.png')),
+  buildWord(dailyRoutineManifest, 'cry', 'Cry', '/kraɪ/', 'Sad movies sometimes make people cry.', require('../../../assets/stickers/indie-vinyl/daily-routine-verbs/cry.png')),
+  buildWord(dailyRoutineManifest, 'wave', 'Wave', '/weɪv/', 'Turn around and wave goodbye to your friends.', require('../../../assets/stickers/indie-vinyl/daily-routine-verbs/wave.png')),
 ];
 
 const OUTDOOR_ACTIONS_WORDS: VocabWord[] = [
@@ -42,6 +56,16 @@ export const ACTIONS_PACKS: VocabPack[] = [
     words: EVERYDAY_ACTIONS_WORDS,
   },
   {
+    id: 'daily-routine-verbs',
+    categoryId: 'actions',
+    title: 'Daily Routine Verbs',
+    subtitle: '9 essential morning, study & social verbs',
+    level: 'A1',
+    accentColor: '#3B82F6',
+    availableNow: true,
+    words: DAILY_ROUTINE_WORDS,
+  },
+  {
     id: 'outdoor-actions',
     categoryId: 'actions',
     title: 'Active Verbs',
@@ -56,13 +80,14 @@ export const ACTIONS_PACKS: VocabPack[] = [
     id: 'actions-mega-pile',
     categoryId: 'actions',
     title: 'Action Verbs Mega Pile',
-    subtitle: 'Boss Challenge • All 18 action verb stickers!',
+    subtitle: 'Boss Challenge • All 27 action verb stickers!',
     level: 'B1',
     accentColor: '#9333EA',
     availableNow: true,
     isMegaPile: true,
     words: [
       ...EVERYDAY_ACTIONS_WORDS,
+      ...DAILY_ROUTINE_WORDS,
       ...OUTDOOR_ACTIONS_WORDS,
     ],
   },

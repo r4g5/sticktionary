@@ -83,6 +83,10 @@ function getLiveWords() {
             dna: 'DNA',
             ufo: 'UFO',
             firstaid: 'First aid kit',
+            icecream: 'Ice cream',
+            police: 'Police officer',
+            trex: 'T-Rex',
+            sabertooth: 'Saber-tooth',
           };
           const spoken = SPOKEN_OVERRIDES[w.id] ?? w.word;
           words.push({ id: w.id, text: spoken });

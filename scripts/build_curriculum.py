@@ -58,7 +58,12 @@ LIVE_PACKS = {
     "garden-and-plants",
     "space-and-cosmos",
     "everyday-actions",
+    "daily-routine-verbs",
     "outdoor-actions",
+    "desserts-and-sweets",
+    "dinosaurs-and-prehistoric",
+    "jobs-and-uniforms",
+    "emotions-and-feelings",
 }
 
 # Curated, 100% visually distinct, silhouette-safe ESL categories.
@@ -99,6 +104,11 @@ CATEGORIES_SPEC = [
                 "id": "kitchen-gear",
                 "title": "Kitchen Gear",
                 "words": ["fork", "spoon", "knife", "mug", "teapot", "pan", "blender", "kettle", "whisk"],
+            },
+            {
+                "id": "desserts-and-sweets",
+                "title": "Desserts & Sweets",
+                "words": ["cake", "icecream", "cookie", "pancake", "waffle", "chocolate", "lollipop", "honey", "popcorn"],
             },
             {
                 "id": "exotic-fruit",
@@ -303,6 +313,12 @@ CATEGORIES_SPEC = [
                 "isBonusAdvanced": True,
                 "words": ["rocket", "astronaut", "satellite", "planet", "asteroid", "ufo", "rover", "nebula", "eclipse"],
             },
+            {
+                "id": "dinosaurs-and-prehistoric",
+                "title": "Dinosaurs & Prehistoric",
+                "isBonusAdvanced": True,
+                "words": ["trex", "triceratops", "stegosaurus", "pterodactyl", "mammoth", "sabertooth", "amber", "footprint", "skeleton"],
+            },
         ],
     },
     {
@@ -317,10 +333,33 @@ CATEGORIES_SPEC = [
                 "words": ["run", "jump", "swim", "cook", "read", "sleep", "paint", "sing", "dance"],
             },
             {
+                "id": "daily-routine-verbs",
+                "title": "Daily Routine Verbs",
+                "words": ["brush", "wash", "eat", "drink", "write", "draw", "laugh", "cry", "wave"],
+            },
+            {
                 "id": "outdoor-actions",
                 "title": "Active Verbs",
                 "isBonusAdvanced": True,
                 "words": ["climb", "ski", "surf", "juggle", "kayak", "hike", "skate", "knit", "garden"],
+            },
+        ],
+    },
+    {
+        "id": "people",
+        "title": "People, Jobs & Feelings",
+        "emoji": "🧑‍⚕️",
+        "accentColor": "#F59E0B",
+        "packs": [
+            {
+                "id": "jobs-and-uniforms",
+                "title": "Jobs & Uniforms",
+                "words": ["chef", "doctor", "firefighter", "pilot", "detective", "farmer", "teacher", "police", "mechanic"],
+            },
+            {
+                "id": "emotions-and-feelings",
+                "title": "Emotions & Feelings",
+                "words": ["happy", "sad", "angry", "surprised", "scared", "sleepy", "proud", "confused", "excited"],
             },
         ],
     },

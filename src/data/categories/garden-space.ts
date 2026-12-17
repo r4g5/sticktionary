@@ -1,10 +1,12 @@
 import { buildWord, type ManifestMap } from '@/data/build-word';
 import type { VocabPack, VocabWord } from '@/types/vocab';
+import dinoManifestRaw from '../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/manifest.json';
 import gardenManifestRaw from '../../../assets/stickers/indie-vinyl/garden-and-plants/manifest.json';
 import spaceManifestRaw from '../../../assets/stickers/indie-vinyl/space-and-cosmos/manifest.json';
 
 const gardenManifest = gardenManifestRaw as ManifestMap;
 const spaceManifest = spaceManifestRaw as ManifestMap;
+const dinoManifest = dinoManifestRaw as ManifestMap;
 
 const GARDEN_PLANTS_WORDS: VocabWord[] = [
   buildWord(gardenManifest, 'sunflower', 'Sunflower', '/ˈsʌn.flaʊ.ər/', 'The tall yellow sunflower turned toward the morning sun.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/sunflower.png')),
@@ -30,6 +32,18 @@ const SPACE_COSMOS_WORDS: VocabWord[] = [
   buildWord(spaceManifest, 'eclipse', 'Eclipse', '/ɪˈklɪps/', 'Everyone watched the golden ring of the solar eclipse.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/eclipse.png')),
 ];
 
+const DINOSAURS_PREHISTORIC_WORDS: VocabWord[] = [
+  buildWord(dinoManifest, 'trex', 'T-Rex', '/ˌtiːˈreks/', 'The giant green T-Rex was a famous prehistoric predator.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/trex.png')),
+  buildWord(dinoManifest, 'triceratops', 'Triceratops', '/traɪˈser.ə.tɒps/', 'A Triceratops had three sharp horns and a wide frill.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/triceratops.png')),
+  buildWord(dinoManifest, 'stegosaurus', 'Stegosaurus', '/ˌsteɡ.əˈsɔː.rəs/', 'The Stegosaurus had rows of bony plates along its back.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/stegosaurus.png')),
+  buildWord(dinoManifest, 'pterodactyl', 'Pterodactyl', '/ˌter.əˈdæk.tɪl/', 'A winged Pterodactyl glided high above ancient cliffs.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/pterodactyl.png')),
+  buildWord(dinoManifest, 'mammoth', 'Mammoth', '/ˈmæm.əθ/', 'The woolly mammoth had thick fur and huge curved tusks.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/mammoth.png')),
+  buildWord(dinoManifest, 'sabertooth', 'Saber-tooth', '/ˈseɪ.bə.tuːθ/', 'A prehistoric saber-tooth cat hunted during the Ice Age.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/sabertooth.png')),
+  buildWord(dinoManifest, 'amber', 'Amber', '/ˈæm.bər/', 'An ancient insect was preserved inside glowing golden amber.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/amber.png')),
+  buildWord(dinoManifest, 'footprint', 'Footprint', '/ˈfʊt.prɪnt/', 'Scientists discovered a three-toed dinosaur footprint in rock.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/footprint.png')),
+  buildWord(dinoManifest, 'skeleton', 'Skeleton', '/ˈskel.ɪ.tən/', 'A huge dinosaur skeleton stood in the museum hall.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/skeleton.png')),
+];
+
 export const GARDEN_SPACE_PACKS: VocabPack[] = [
   {
     id: 'garden-and-plants',
@@ -53,10 +67,21 @@ export const GARDEN_SPACE_PACKS: VocabPack[] = [
     words: SPACE_COSMOS_WORDS,
   },
   {
+    id: 'dinosaurs-and-prehistoric',
+    categoryId: 'garden-space',
+    title: 'Dinosaurs & Prehistoric',
+    subtitle: '9 dinosaurs, Ice Age giants & museum fossils',
+    level: 'B1',
+    accentColor: '#16A34A',
+    availableNow: true,
+    isBonusAdvanced: true,
+    words: DINOSAURS_PREHISTORIC_WORDS,
+  },
+  {
     id: 'garden-space-mega-pile',
     categoryId: 'garden-space',
-    title: 'Garden & Space Mega Pile',
-    subtitle: 'Boss Challenge • All 18 plant & cosmos stickers!',
+    title: 'Nature, Space & Dinos Mega Pile',
+    subtitle: 'Boss Challenge • All 27 plant, space & dino stickers!',
     level: 'B1',
     accentColor: '#9333EA',
     availableNow: true,
@@ -64,6 +89,7 @@ export const GARDEN_SPACE_PACKS: VocabPack[] = [
     words: [
       ...GARDEN_PLANTS_WORDS,
       ...SPACE_COSMOS_WORDS,
+      ...DINOSAURS_PREHISTORIC_WORDS,
     ],
   },
 ];
