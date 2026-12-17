@@ -61,6 +61,9 @@ export default function HomeScreen() {
     'school-office': true,
     travel: true,
     hobbies: true,
+    'body-health': true,
+    'garden-space': true,
+    actions: true,
   });
 
   const jumpBackPack = useMemo(() => {

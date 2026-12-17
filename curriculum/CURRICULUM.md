@@ -2,7 +2,7 @@
 
 Data-enriched visual vocabulary syllabus grounded in **NGSL**, **CEFR-J v1.5**, **Octanove C1-C2**, and **OANC Spoken Frequency**.
 
-**Totals:** 10 Categories • 34 Packs (3×3 sheets) • **306 visual words** (252 live, 54 queued • 71 in NGSL)
+**Totals:** 10 Categories • 34 Packs (3×3 sheets) • **306 visual words** (306 live, 0 queued • 71 in NGSL)
 
 ## 🍎 Food & Drink (63 words)
 
@@ -71,19 +71,19 @@ Data-enriched visual vocabulary syllabus grounded in **NGSL**, **CEFR-J v1.5**, 
 
 | Pack | Status | Level | Words (CEFR) |
 | :--- | :--- | :--- | :--- |
-| Body & Face | ⏳ Queued | A1 | Eye (A1), Ear (A1), Nose (A1), Hand (A1), Foot (B1), Tooth (A1), Heart (A1), Brain (A1), Bone (A1) |
-| **Doctor & First Aid** *(Bonus)* | ⏳ Queued | B1 | Stethoscope (B1), Bandage (B1), Syringe (B1), Thermometer (B2), Crutch (B1), Wheelchair (A2), Capsule (B1), Ambulance (B1), Mask (B2) |
+| Body & Face | ✅ LIVE | A1 | Eye (A1), Ear (A1), Nose (A1), Hand (A1), Foot (B1), Tooth (A1), Heart (A1), Brain (A1), Bone (A1) |
+| **Doctor & First Aid** *(Bonus)* | ✅ LIVE | B1 | Stethoscope (B1), Bandage (B1), Syringe (B1), Firstaid (B1), Crutch (B1), Wheelchair (A2), Capsule (B1), Ambulance (B1), Mask (B2) |
 
 ## 🌻 Garden, Plants & Space (18 words)
 
 | Pack | Status | Level | Words (CEFR) |
 | :--- | :--- | :--- | :--- |
-| Garden & Flowers | ⏳ Queued | B1 | Sunflower (A2), Rose (A1), Cactus (B1), Tulip (B2), Mushroom (A2), Acorn (B1), Leaf (A1), Pinecone (B1), Clover (B1) |
-| **Space & Cosmos** *(Bonus)* | ⏳ Queued | B1 | Rocket (B2), Astronaut (A2), Satellite (B1), Planet (A2), Asteroid (B1), Ufo (B1), Rover (B1), Nebula (B1), Eclipse (B1) |
+| Garden & Flowers | ✅ LIVE | B1 | Sunflower (A2), Rose (A1), Cactus (B1), Tulip (B2), Daisy (B1), Acorn (B1), Leaf (A1), Pinecone (B1), Clover (B1) |
+| **Space & Cosmos** *(Bonus)* | ✅ LIVE | B1 | Rocket (B2), Astronaut (A2), Satellite (B1), Planet (A2), Asteroid (B1), Ufo (B1), Rover (B1), Nebula (B1), Eclipse (B1) |
 
 ## 🏃 Visual Action Verbs (18 words)
 
 | Pack | Status | Level | Words (CEFR) |
 | :--- | :--- | :--- | :--- |
-| Everyday Actions | ⏳ Queued | A1 | Run (A1), Jump (A1), Swim (A1), Cook (A1), Read (A1), Sleep (A1), Paint (A1), Sing (A1), Dance (A1) |
-| **Active Verbs** *(Bonus)* | ⏳ Queued | B1 | Climb (A1), Ski (A2), Surf (A1), Juggle (B1), Kayak (B1), Hike (A2), Skate (A2), Knit (B1), Garden (A1) |
+| Everyday Actions | ✅ LIVE | A1 | Run (A1), Jump (A1), Swim (A1), Cook (A1), Read (A1), Sleep (A1), Paint (A1), Sing (A1), Dance (A1) |
+| **Active Verbs** *(Bonus)* | ✅ LIVE | B1 | Climb (A1), Ski (A2), Surf (A1), Juggle (B1), Kayak (B1), Hike (A2), Skate (A2), Knit (B1), Garden (A1) |

@@ -53,6 +53,12 @@ LIVE_PACKS = {
     "sports-gear",
     "music-and-art",
     "rare-instruments",
+    "body-and-face",
+    "health-and-medical",
+    "garden-and-plants",
+    "space-and-cosmos",
+    "everyday-actions",
+    "outdoor-actions",
 }
 
 # Curated, 100% visually distinct, silhouette-safe ESL categories.
@@ -276,7 +282,7 @@ CATEGORIES_SPEC = [
                 "id": "health-and-medical",
                 "title": "Doctor & First Aid",
                 "isBonusAdvanced": True,
-                "words": ["stethoscope", "bandage", "syringe", "thermometer", "crutch", "wheelchair", "capsule", "ambulance", "mask"],
+                "words": ["stethoscope", "bandage", "syringe", "firstaid", "crutch", "wheelchair", "capsule", "ambulance", "mask"],
             },
         ],
     },
@@ -289,7 +295,7 @@ CATEGORIES_SPEC = [
             {
                 "id": "garden-and-plants",
                 "title": "Garden & Flowers",
-                "words": ["sunflower", "rose", "cactus", "tulip", "mushroom", "acorn", "leaf", "pinecone", "clover"],
+                "words": ["sunflower", "rose", "cactus", "tulip", "daisy", "acorn", "leaf", "pinecone", "clover"],
             },
             {
                 "id": "space-and-cosmos",

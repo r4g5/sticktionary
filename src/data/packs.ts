@@ -1,24 +1,14 @@
+import { ACTIONS_PACKS } from '@/data/categories/actions';
 import { ANIMALS_PACKS } from '@/data/categories/animals';
+import { BODY_HEALTH_PACKS } from '@/data/categories/body-health';
 import { CLOTHES_PACKS } from '@/data/categories/clothes';
 import { FOOD_PACKS } from '@/data/categories/food';
+import { GARDEN_SPACE_PACKS } from '@/data/categories/garden-space';
 import { HOBBIES_PACKS } from '@/data/categories/hobbies';
 import { HOME_PACKS } from '@/data/categories/home';
 import { SCHOOL_PACKS } from '@/data/categories/school';
 import { TRAVEL_PACKS } from '@/data/categories/travel';
 import type { VocabCategory, VocabPack } from '@/types/vocab';
-
-const UPCOMING_PACKS: VocabPack[] = [
-  {
-    id: 'action-verbs',
-    categoryId: 'actions',
-    title: 'Everyday Actions',
-    subtitle: 'Run, swim, cook, read, sleep, paint & climb',
-    level: 'A2',
-    accentColor: '#EF4444',
-    availableNow: false,
-    words: [],
-  },
-];
 
 export const VOCAB_PACKS: VocabPack[] = [
   ...FOOD_PACKS,
@@ -28,7 +18,9 @@ export const VOCAB_PACKS: VocabPack[] = [
   ...SCHOOL_PACKS,
   ...TRAVEL_PACKS,
   ...HOBBIES_PACKS,
-  ...UPCOMING_PACKS,
+  ...BODY_HEALTH_PACKS,
+  ...GARDEN_SPACE_PACKS,
+  ...ACTIONS_PACKS,
 ];
 
 export const VOCAB_CATEGORIES: VocabCategory[] = [
@@ -89,12 +81,28 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
     packIds: HOBBIES_PACKS.map((p) => p.id),
   },
   {
+    id: 'body-health',
+    title: 'Body & Health',
+    description: '18 stickers • Body & Face + Doctor & First Aid Bonus + Mega Pile',
+    emoji: '🩺',
+    accentColor: '#EC4899',
+    packIds: BODY_HEALTH_PACKS.map((p) => p.id),
+  },
+  {
+    id: 'garden-space',
+    title: 'Garden, Plants & Space',
+    description: '18 stickers • Garden & Flowers + Space & Cosmos Bonus + Mega Pile',
+    emoji: '🌻',
+    accentColor: '#10B981',
+    packIds: GARDEN_SPACE_PACKS.map((p) => p.id),
+  },
+  {
     id: 'actions',
     title: 'Visual Action Verbs',
-    description: 'Clear single-character pose stickers for everyday verbs',
+    description: '18 stickers • Everyday Actions + Active Verbs Bonus + Mega Pile',
     emoji: '🏃',
     accentColor: '#EF4444',
-    packIds: ['action-verbs'],
+    packIds: ACTIONS_PACKS.map((p) => p.id),
   },
 ];
 

@@ -1,0 +1,69 @@
+import { buildWord, type ManifestMap } from '@/data/build-word';
+import type { VocabPack, VocabWord } from '@/types/vocab';
+import gardenManifestRaw from '../../../assets/stickers/indie-vinyl/garden-and-plants/manifest.json';
+import spaceManifestRaw from '../../../assets/stickers/indie-vinyl/space-and-cosmos/manifest.json';
+
+const gardenManifest = gardenManifestRaw as ManifestMap;
+const spaceManifest = spaceManifestRaw as ManifestMap;
+
+const GARDEN_PLANTS_WORDS: VocabWord[] = [
+  buildWord(gardenManifest, 'sunflower', 'Sunflower', '/ˈsʌn.flaʊ.ər/', 'The tall yellow sunflower turned toward the morning sun.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/sunflower.png')),
+  buildWord(gardenManifest, 'rose', 'Rose', '/rəʊz/', 'A fragrant red rose bloomed beside the garden gate.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/rose.png')),
+  buildWord(gardenManifest, 'cactus', 'Cactus', '/ˈkæk.təs/', 'A spiky green cactus needs very little water to grow.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/cactus.png')),
+  buildWord(gardenManifest, 'tulip', 'Tulip', '/ˈtjuː.lɪp/', 'Bright pink tulips appear in the park every spring.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/tulip.png')),
+  buildWord(gardenManifest, 'daisy', 'Daisy', '/ˈdeɪ.zi/', 'She picked a cheerful white daisy from the meadow.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/daisy.png')),
+  buildWord(gardenManifest, 'acorn', 'Acorn', '/ˈeɪ.kɔːn/', 'A brown oak acorn fell onto the mossy forest floor.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/acorn.png')),
+  buildWord(gardenManifest, 'leaf', 'Leaf', '/liːf/', 'An orange maple leaf drifted gently down in autumn.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/leaf.png')),
+  buildWord(gardenManifest, 'pinecone', 'Pinecone', '/ˈpaɪn.kəʊn/', 'We collected smooth brown pinecones along the mountain trail.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/pinecone.png')),
+  buildWord(gardenManifest, 'clover', 'Clover', '/ˈkləʊ.vər/', 'Finding a green four-leaf clover is a sign of good luck.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/clover.png')),
+];
+
+const SPACE_COSMOS_WORDS: VocabWord[] = [
+  buildWord(spaceManifest, 'rocket', 'Rocket', '/ˈrɒk.ɪt/', 'The silver rocket blasted off into the starry sky.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/rocket.png')),
+  buildWord(spaceManifest, 'astronaut', 'Astronaut', '/ˈæs.trə.nɔːt/', 'An astronaut waved from outside the space station.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/astronaut.png')),
+  buildWord(spaceManifest, 'satellite', 'Satellite', '/ˈsæt.əl.aɪt/', 'The solar-powered satellite orbits high above Earth.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/satellite.png')),
+  buildWord(spaceManifest, 'planet', 'Planet', '/ˈplæn.ɪt/', 'Saturn is a golden gas planet with wide icy rings.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/planet.png')),
+  buildWord(spaceManifest, 'asteroid', 'Asteroid', '/ˈæs.tər.ɔɪd/', 'A cratered rocky asteroid drifted quietly through space.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/asteroid.png')),
+  buildWord(spaceManifest, 'ufo', 'UFO', '/ˌjuː.efˈəʊ/', 'The glowing green UFO hovered silently in the sci-fi movie.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/ufo.png')),
+  buildWord(spaceManifest, 'rover', 'Rover', '/ˈrəʊ.vər/', 'The robotic rover rolled slowly across the red Martian dust.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/rover.png')),
+  buildWord(spaceManifest, 'nebula', 'Nebula', '/ˈneb.jʊ.lə/', 'New stars are born inside a swirling purple nebula.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/nebula.png')),
+  buildWord(spaceManifest, 'eclipse', 'Eclipse', '/ɪˈklɪps/', 'Everyone watched the golden ring of the solar eclipse.', require('../../../assets/stickers/indie-vinyl/space-and-cosmos/eclipse.png')),
+];
+
+export const GARDEN_SPACE_PACKS: VocabPack[] = [
+  {
+    id: 'garden-and-plants',
+    categoryId: 'garden-space',
+    title: 'Garden & Flowers',
+    subtitle: '9 bright blooms, leaves & woodland plants',
+    level: 'A2',
+    accentColor: '#10B981',
+    availableNow: true,
+    words: GARDEN_PLANTS_WORDS,
+  },
+  {
+    id: 'space-and-cosmos',
+    categoryId: 'garden-space',
+    title: 'Space & Cosmos',
+    subtitle: '9 rockets, planets & deep-space wonders',
+    level: 'B1',
+    accentColor: '#6366F1',
+    availableNow: true,
+    isBonusAdvanced: true,
+    words: SPACE_COSMOS_WORDS,
+  },
+  {
+    id: 'garden-space-mega-pile',
+    categoryId: 'garden-space',
+    title: 'Garden & Space Mega Pile',
+    subtitle: 'Boss Challenge • All 18 plant & cosmos stickers!',
+    level: 'B1',
+    accentColor: '#9333EA',
+    availableNow: true,
+    isMegaPile: true,
+    words: [
+      ...GARDEN_PLANTS_WORDS,
+      ...SPACE_COSMOS_WORDS,
+    ],
+  },
+];

@@ -3,8 +3,8 @@
     "categories": 10,
     "packs": 34,
     "totalWords": 306,
-    "liveWords": 252,
-    "queuedWords": 54,
+    "liveWords": 306,
+    "queuedWords": 0,
     "ngslMatchedWords": 71
   },
   "categories": [
@@ -2631,7 +2631,7 @@
           "title": "Body & Face",
           "level": "A1",
           "isBonusAdvanced": false,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {
@@ -2722,7 +2722,7 @@
           "title": "Doctor & First Aid",
           "level": "B1",
           "isBonusAdvanced": true,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {
@@ -2753,9 +2753,9 @@
               "ngslExample": null
             },
             {
-              "id": "thermometer",
-              "word": "Thermometer",
-              "cefr": "B2",
+              "id": "firstaid",
+              "word": "Firstaid",
+              "cefr": "B1",
               "inNgsl": false,
               "spokenPerMillion": 0.0,
               "ngslDefinition": null,
@@ -2822,7 +2822,7 @@
           "title": "Garden & Flowers",
           "level": "B1",
           "isBonusAdvanced": false,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {
@@ -2862,11 +2862,11 @@
               "ngslExample": null
             },
             {
-              "id": "mushroom",
-              "word": "Mushroom",
-              "cefr": "A2",
+              "id": "daisy",
+              "word": "Daisy",
+              "cefr": "B1",
               "inNgsl": false,
-              "spokenPerMillion": 1.94,
+              "spokenPerMillion": 1.61,
               "ngslDefinition": null,
               "ngslExample": null
             },
@@ -2913,7 +2913,7 @@
           "title": "Space & Cosmos",
           "level": "B1",
           "isBonusAdvanced": true,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {
@@ -3013,7 +3013,7 @@
           "title": "Everyday Actions",
           "level": "A1",
           "isBonusAdvanced": false,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {
@@ -3104,7 +3104,7 @@
           "title": "Active Verbs",
           "level": "B1",
           "isBonusAdvanced": true,
-          "status": "queued",
+          "status": "live",
           "wordCount": 9,
           "words": [
             {

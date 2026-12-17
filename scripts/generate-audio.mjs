@@ -82,6 +82,7 @@ function getLiveWords() {
             paintroller: 'Paint roller',
             dna: 'DNA',
             ufo: 'UFO',
+            firstaid: 'First aid kit',
           };
           const spoken = SPOKEN_OVERRIDES[w.id] ?? w.word;
           words.push({ id: w.id, text: spoken });
