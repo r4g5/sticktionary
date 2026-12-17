@@ -108,6 +108,7 @@ function ensureNativeAudioMode(): Promise<void> {
       playsInSilentMode: true,
       allowsRecording: false,
       shouldPlayInBackground: false,
+      interruptionMode: 'mixWithOthers',
     }).catch(() => {});
   }
   return audioModeReady;

@@ -12,10 +12,12 @@ import Animated, {
 } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getPackById } from '@/data/packs';
-import { playPeel, playStick } from '@/services/sounds';
+import { resolveStickerImage } from '@/data/style-skins';
+import { playPeel } from '@/services/sounds';
 import { hapticSuccess, hapticTap, speakWord, stopSpeaking } from '@/services/speech';
 import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
+import { FONTS } from '@/theme/typography';
 
 export default function PreTeachScreen() {
   const { packId, words: wordsParam } = useLocalSearchParams<{
@@ -23,6 +25,7 @@ export default function PreTeachScreen() {
     words?: string;
   }>();
   const router = useRouter();
+  const activeStyle = useProgressStore((s) => s.activeStyle);
   const markPreTeachDone = useProgressStore((s) => s.markPreTeachDone);
   const pack = getPackById(packId ?? '');
 
@@ -46,8 +49,11 @@ export default function PreTeachScreen() {
     if (!currentWord) return;
     stickerScale.value = 0.72;
     stickerScale.value = withSpring(1, { damping: 12, stiffness: 180 });
-    speakWord(currentWord.word);
+    const timer = setTimeout(() => {
+      speakWord(currentWord.word, 0.92, true);
+    }, 150);
     return () => {
+      clearTimeout(timer);
       stopSpeaking();
     };
   }, [index, currentWord?.id]);
@@ -70,7 +76,7 @@ export default function PreTeachScreen() {
       withTiming(1.12, { duration: 100 }),
       withSpring(1, { damping: 10, stiffness: 200 }),
     );
-    speakWord(currentWord.word);
+    speakWord(currentWord.word, 0.92, true);
   };
 
   const handleNext = () => {
@@ -81,7 +87,6 @@ export default function PreTeachScreen() {
       router.replace(`/play/${pack.id}`);
       return;
     }
-    playStick();
     hapticTap();
     setIndex((i) => i + 1);
   };
@@ -163,7 +168,7 @@ export default function PreTeachScreen() {
               ]}
             >
               <Image
-                source={currentWord.image}
+                source={resolveStickerImage(currentWord, activeStyle)}
                 contentFit="contain"
                 style={{
                   width: 210,
@@ -174,17 +179,27 @@ export default function PreTeachScreen() {
             </Animated.View>
           </Pressable>
 
-          <View style={{ alignItems: 'center', gap: 4 }}>
-            <Text
-              selectable
-              style={{ fontSize: 34, fontWeight: '900', color: COLORS.ink, letterSpacing: -0.5 }}
-            >
-              {currentWord.word}
-            </Text>
+          <Pressable
+            onPress={handleTapSticker}
+            style={({ pressed }) => ({
+              alignItems: 'center',
+              gap: 4,
+              opacity: pressed ? 0.75 : 1,
+            })}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <Text
+                selectable
+                style={{ fontFamily: FONTS.display, fontSize: 34, fontWeight: '900', color: COLORS.ink, letterSpacing: -0.5 }}
+              >
+                {currentWord.word}
+              </Text>
+              <Ionicons name="volume-high" size={22} color={COLORS.coral} />
+            </View>
             <Text style={{ fontSize: 15, color: COLORS.inkMuted, fontWeight: '600' }}>
               {currentWord.phonetic} • {currentWord.partOfSpeech}
             </Text>
-          </View>
+          </Pressable>
 
           <Pressable
             onPress={() => {

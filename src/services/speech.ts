@@ -27,6 +27,7 @@ function ensureVoiceAudioMode(): Promise<void> {
       playsInSilentMode: true,
       allowsRecording: false,
       shouldPlayInBackground: false,
+      interruptionMode: 'mixWithOthers',
     }).catch(() => {});
   }
   return audioModePromise;
@@ -93,10 +94,25 @@ async function playBundledAudio(asset: number, playbackRate = 1.0): Promise<void
       }
     };
 
+    let startedPlaying = false;
     const sub = player.addListener('playbackStatusUpdate', (status) => {
+      if (status.playing) {
+        startedPlaying = true;
+      }
       if (status.didJustFinish) {
         sub.remove();
         release();
+        return;
+      }
+      // On Android ExoPlayer, calling play() before isLoaded can occasionally be ignored.
+      // Re-trigger once as soon as the bundled asset finishes loading.
+      if (status.isLoaded && !status.playing && !startedPlaying && mySeq === voicePlaySeq) {
+        startedPlaying = true;
+        try {
+          player.play();
+        } catch {
+          // ignore
+        }
       }
     });
 
@@ -112,8 +128,14 @@ async function playBundledAudio(asset: number, playbackRate = 1.0): Promise<void
   }
 }
 
+const KEY_ALIASES: Record<string, string> = {
+  firstaidkit: 'firstaid',
+  policeofficer: 'police',
+};
+
 function normalizeWordKey(text: string): string {
-  return text.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+  const raw = text.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+  return KEY_ALIASES[raw] ?? raw;
 }
 
 /**
