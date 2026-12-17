@@ -45,6 +45,7 @@ export default function SticktionaryScreen() {
   const addStickerToBook = useProgressStore((s) => s.addStickerToBook);
   const moveStickerInBook = useProgressStore((s) => s.moveStickerInBook);
   const rotateStickerInBook = useProgressStore((s) => s.rotateStickerInBook);
+  const resizeStickerInBook = useProgressStore((s) => s.resizeStickerInBook);
   const removeStickerFromBook = useProgressStore((s) => s.removeStickerFromBook);
   const clearStickerBook = useProgressStore((s) => s.clearStickerBook);
 
@@ -395,11 +396,114 @@ export default function SticktionaryScreen() {
               }}
             >
               {framePreset === 'notebook' && (
-                <BoardSurface
-                  theme={boardTheme}
-                  width={boardSize.width}
-                  height={boardSize.height}
-                />
+                <>
+                  <BoardSurface
+                    theme={boardTheme}
+                    width={boardSize.width}
+                    height={boardSize.height}
+                  />
+                  {/* Tactile Spiral Wire Rings & Red Margin Line */}
+                  <View
+                    pointerEvents="none"
+                    style={{
+                      position: 'absolute',
+                      top: 0,
+                      bottom: 0,
+                      left: 34,
+                      width: 1.5,
+                      backgroundColor: 'rgba(239, 68, 68, 0.28)',
+                    }}
+                  />
+                  <View
+                    pointerEvents="none"
+                    style={{
+                      position: 'absolute',
+                      top: 18,
+                      bottom: 18,
+                      left: 8,
+                      justifyContent: 'space-between',
+                    }}
+                  >
+                    {Array.from({ length: 9 }).map((_, idx) => (
+                      <View
+                        key={idx}
+                        style={{
+                          width: 18,
+                          height: 10,
+                          borderRadius: 5,
+                          backgroundColor: '#CBD5E1',
+                          borderWidth: 1.5,
+                          borderColor: '#64748B',
+                        }}
+                      />
+                    ))}
+                  </View>
+                </>
+              )}
+
+              {framePreset === 'laptop' && (
+                <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' }}>
+                  {/* Brushed Aluminum Bezel & Hinge Seam */}
+                  <View
+                    style={{
+                      position: 'absolute',
+                      top: 10,
+                      width: 44,
+                      height: 5,
+                      borderRadius: 999,
+                      backgroundColor: 'rgba(100, 116, 139, 0.35)',
+                    }}
+                  />
+                  <View
+                    style={{
+                      width: 58,
+                      height: 58,
+                      borderRadius: 29,
+                      backgroundColor: 'rgba(255, 255, 255, 0.35)',
+                      borderWidth: 1.5,
+                      borderColor: 'rgba(148, 163, 184, 0.4)',
+                    }}
+                  />
+                  <View
+                    style={{
+                      position: 'absolute',
+                      bottom: 0,
+                      left: 28,
+                      right: 28,
+                      height: 7,
+                      borderTopLeftRadius: 6,
+                      borderTopRightRadius: 6,
+                      backgroundColor: '#94A3B8',
+                    }}
+                  />
+                </View>
+              )}
+
+              {framePreset === 'bottle' && (
+                <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
+                  {/* Insulated Bottle Cap Collar & Left Gloss Highlight */}
+                  <View
+                    style={{
+                      alignSelf: 'center',
+                      width: '54%',
+                      height: 22,
+                      backgroundColor: '#334155',
+                      borderBottomLeftRadius: 12,
+                      borderBottomRightRadius: 12,
+                    }}
+                  />
+                  <View
+                    style={{
+                      position: 'absolute',
+                      top: 38,
+                      bottom: 38,
+                      left: 20,
+                      width: 14,
+                      borderRadius: 999,
+                      backgroundColor: 'rgba(255, 255, 255, 0.45)',
+                    }}
+                  />
+                </View>
               )}
 
               {/* Selected Sticker Action Bar */}
@@ -426,6 +530,24 @@ export default function SticktionaryScreen() {
                     <Text style={{ color: '#FFFFFF', fontSize: 12, fontWeight: '800', marginRight: 4 }}>
                       {selWord.word}
                     </Text>
+                    <Pressable
+                      onPress={() => {
+                        hapticTap();
+                        resizeStickerInBook(selItem.id, -0.15);
+                      }}
+                      style={{ padding: 5, backgroundColor: 'rgba(255,255,255,0.14)', borderRadius: 999 }}
+                    >
+                      <Ionicons name="remove" size={14} color="#FFFFFF" />
+                    </Pressable>
+                    <Pressable
+                      onPress={() => {
+                        hapticTap();
+                        resizeStickerInBook(selItem.id, 0.15);
+                      }}
+                      style={{ padding: 5, backgroundColor: 'rgba(255,255,255,0.14)', borderRadius: 999 }}
+                    >
+                      <Ionicons name="add" size={14} color="#FFFFFF" />
+                    </Pressable>
                     <Pressable
                       onPress={() => {
                         hapticTap();
@@ -500,6 +622,7 @@ export default function SticktionaryScreen() {
                   if (!w) return null;
                   const isSelected = selectedBookId === item.id;
                   const foil = foilStickers[item.wordId];
+                  const itemScale = item.scale ?? 1;
                   return (
                     <View
                       key={item.id}
@@ -514,7 +637,10 @@ export default function SticktionaryScreen() {
                         borderWidth: isSelected ? 2 : 0,
                         borderStyle: 'dashed',
                         borderColor: COLORS.coral,
-                        transform: [{ rotate: `${item.rotation}deg` }, { scale: isSelected ? 1.06 : 1 }],
+                        transform: [
+                          { rotate: `${item.rotation}deg` },
+                          { scale: itemScale * (isSelected ? 1.06 : 1) },
+                        ],
                       }}
                     >
                       <Image

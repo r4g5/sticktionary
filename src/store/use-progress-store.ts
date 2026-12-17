@@ -42,6 +42,7 @@ export interface StickerBookItem {
   x: number;
   y: number;
   rotation: number;
+  scale?: number;
 }
 
 interface ProgressState {
@@ -111,6 +112,7 @@ interface ProgressState {
   addStickerToBook: (wordId: string) => void;
   moveStickerInBook: (id: string, x: number, y: number) => void;
   rotateStickerInBook: (id: string, deltaDeg: number) => void;
+  resizeStickerInBook: (id: string, deltaScale: number) => void;
   removeStickerFromBook: (id: string) => void;
   clearStickerBook: () => void;
   reviewWordSRS: (wordId: string, grade: ReviewGrade) => void;
@@ -374,6 +376,7 @@ export const useProgressStore = create<ProgressState>()(
               x: 0.22 + Math.random() * 0.56,
               y: 0.22 + Math.random() * 0.56,
               rotation: (Math.random() - 0.5) * 36,
+              scale: 1,
             },
           ],
         })),
@@ -396,6 +399,18 @@ export const useProgressStore = create<ProgressState>()(
           stickerBookItems: state.stickerBookItems.map((item) =>
             item.id === id
               ? { ...item, rotation: item.rotation + deltaDeg }
+              : item,
+          ),
+        })),
+
+      resizeStickerInBook: (id, deltaScale) =>
+        set((state) => ({
+          stickerBookItems: state.stickerBookItems.map((item) =>
+            item.id === id
+              ? {
+                  ...item,
+                  scale: Math.max(0.6, Math.min(1.65, (item.scale ?? 1) + deltaScale)),
+                }
               : item,
           ),
         })),
