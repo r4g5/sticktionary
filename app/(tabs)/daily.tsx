@@ -89,11 +89,18 @@ export default function DailyPileScreen() {
   const [burst, setBurst] = useState<TapBurstEvent | null>(null);
 
   const startTimeRef = useRef<number>(Date.now());
+  const collectedIdsRef = useRef<Set<string>>(new Set());
+  const praiseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const playedToday = lastDailyDate === todayKey;
 
   const startDaily = useCallback(
     (w: number, h: number) => {
       if (w < 100 || h < 100) return;
+      if (praiseTimerRef.current) {
+        clearTimeout(praiseTimerRef.current);
+        praiseTimerRef.current = null;
+      }
+      collectedIdsRef.current.clear();
       const pile = generateStickerPile(dailyWords, w, h, { copiesPerWord: 1 });
       const first = dailyWords[Math.floor(Math.random() * dailyWords.length)];
       setStickers(pile);
@@ -114,7 +121,10 @@ export default function DailyPileScreen() {
   );
 
   useEffect(() => {
-    return () => stopSpeaking();
+    return () => {
+      if (praiseTimerRef.current) clearTimeout(praiseTimerRef.current);
+      stopSpeaking();
+    };
   }, []);
 
   useEffect(() => {
@@ -133,7 +143,7 @@ export default function DailyPileScreen() {
   useEffect(() => {
     if (finished) {
       playWin();
-      setTimeout(() => playPraise(), 420);
+      praiseTimerRef.current = setTimeout(() => playPraise(), 420);
       hapticSuccess();
       const res = recordDailyResult(todayKey, score, bestStreak);
       if (res.usedFreeze) setUsedFreezeNotice(true);
@@ -151,9 +161,10 @@ export default function DailyPileScreen() {
     if (!started || finished || !target) return;
     const { locationX, locationY } = e.nativeEvent;
     const hit = findTopHitSticker(stickers, locationX, locationY);
-    if (!hit) return;
+    if (!hit || collectedIdsRef.current.has(hit.instanceId)) return;
 
     if (hit.wordId === target.id) {
+      collectedIdsRef.current.add(hit.instanceId);
       reviewWordSRS(target.id, 'good');
       incrementDailyStickers(1);
       hapticImpact();
@@ -175,6 +186,7 @@ export default function DailyPileScreen() {
 
       const remaining = stickers.filter((s) => !s.collected && s.instanceId !== hit.instanceId);
       if (remaining.length <= 4) {
+        collectedIdsRef.current.clear();
         const fresh = generateStickerPile(dailyWords, boardSize.width, boardSize.height, {
           copiesPerWord: 1,
         });

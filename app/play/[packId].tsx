@@ -96,11 +96,20 @@ export default function PlayPileScreen() {
     moved: boolean;
   } | null>(null);
   const maxZRef = useRef<number>(100);
+  const collectedIdsRef = useRef<Set<string>>(new Set());
+  const pendingTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const currentTarget = queue[queueIndex] ?? null;
+
+  const clearPendingTimers = useCallback(() => {
+    for (const t of pendingTimersRef.current) clearTimeout(t);
+    pendingTimersRef.current = [];
+  }, []);
 
   const initRound = useCallback(
     (targetMode: GameMode, w: number, h: number) => {
       if (!pack || w < 100 || h < 100) return;
+      clearPendingTimers();
+      collectedIdsRef.current.clear();
 
       // Distinct pile density & layout per mode:
       // - classic: 1 exact sticker per word in a cohesive central mound that shrinks to 0
@@ -164,9 +173,10 @@ export default function PlayPileScreen() {
       initRound(mode, boardSize.width, boardSize.height);
     }
     return () => {
+      clearPendingTimers();
       stopSpeaking();
     };
-  }, [mode, boardSize.width, boardSize.height, initRound]);
+  }, [mode, boardSize.width, boardSize.height, initRound, clearPendingTimers]);
 
   // Timer loop (countdown for Blitz, elapsed stopwatch for Classic/Listen)
   useEffect(() => {
@@ -203,7 +213,8 @@ export default function PlayPileScreen() {
   useEffect(() => {
     if (!roundFinished || !pack) return;
     playWin();
-    setTimeout(() => playPraise(), 420);
+    const praiseTimer = setTimeout(() => playPraise(), 420);
+    pendingTimersRef.current.push(praiseTimer);
     hapticSuccess();
     const finalElapsed = Date.now() - startTimeRef.current;
     setElapsedMs(finalElapsed);
@@ -249,9 +260,10 @@ export default function PlayPileScreen() {
   const handleBoardPressAt = (locationX: number, locationY: number) => {
     if (roundFinished || !currentTarget || !pack) return;
     const hit = findTopHitSticker(stickers, locationX, locationY);
-    if (!hit) return;
+    if (!hit || collectedIdsRef.current.has(hit.instanceId)) return;
 
     if (hit.wordId === currentTarget.id) {
+      collectedIdsRef.current.add(hit.instanceId);
       // Correct hit! Peel off ALL matching copies (or just the tapped copy in Blitz)
       reviewWordSRS(currentTarget.id, missesOnWord > 0 ? 'hard' : 'good');
       incrementDailyStickers(1);
@@ -295,6 +307,7 @@ export default function PlayPileScreen() {
         );
 
         if (remainingActive.length <= 5) {
+          collectedIdsRef.current.clear();
           const freshPile = generateStickerPile(
             pack.words,
             boardSize.width,
@@ -336,12 +349,13 @@ export default function PlayPileScreen() {
           setRoundFinished(true);
         } else {
           setQueueIndex(nextIdx);
-          setTimeout(() => {
+          const nextTimer = setTimeout(() => {
             setRevealedWord(null);
             if (mode !== 'context') {
               speakWord(queue[nextIdx].word);
             }
           }, mode === 'listen' ? 520 : 220);
+          pendingTimersRef.current.push(nextTimer);
         }
       }
     } else {

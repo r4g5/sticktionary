@@ -15,6 +15,8 @@ import {
 } from '@/store/use-progress-store';
 
 let activeVoicePlayer: AudioPlayer | null = null;
+let activeVoiceCleanupTimer: ReturnType<typeof setTimeout> | null = null;
+let voicePlaySeq = 0;
 let audioModePromise: Promise<void> | null = null;
 let mixToggle = false;
 
@@ -39,6 +41,11 @@ function pickGender(override?: VoiceChoice): 'female' | 'male' {
 }
 
 function stopActiveVoicePlayer(): void {
+  voicePlaySeq += 1;
+  if (activeVoiceCleanupTimer) {
+    clearTimeout(activeVoiceCleanupTimer);
+    activeVoiceCleanupTimer = null;
+  }
   if (!activeVoicePlayer) return;
   const old = activeVoicePlayer;
   activeVoicePlayer = null;
@@ -52,8 +59,12 @@ function stopActiveVoicePlayer(): void {
 
 async function playBundledAudio(asset: number, playbackRate = 1.0): Promise<void> {
   stopActiveVoicePlayer();
+  const mySeq = voicePlaySeq;
   try {
     await ensureVoiceAudioMode();
+    // Race guard: another speakWord() or stopSpeaking() arrived while awaiting audio mode
+    if (mySeq !== voicePlaySeq) return;
+
     const player = createAudioPlayer(asset);
     activeVoicePlayer = player;
     if (playbackRate !== 1.0 && typeof player.setPlaybackRate === 'function') {
@@ -63,19 +74,38 @@ async function playBundledAudio(asset: number, playbackRate = 1.0): Promise<void
         // ignore unsupported rate
       }
     }
+
+    let released = false;
+    const release = () => {
+      if (released) return;
+      released = true;
+      if (activeVoicePlayer === player) {
+        activeVoicePlayer = null;
+      }
+      if (activeVoiceCleanupTimer) {
+        clearTimeout(activeVoiceCleanupTimer);
+        activeVoiceCleanupTimer = null;
+      }
+      try {
+        player.remove();
+      } catch {
+        // ignore
+      }
+    };
+
     const sub = player.addListener('playbackStatusUpdate', (status) => {
       if (status.didJustFinish) {
         sub.remove();
-        if (activeVoicePlayer === player) {
-          activeVoicePlayer = null;
-        }
-        try {
-          player.remove();
-        } catch {
-          // ignore
-        }
+        release();
       }
     });
+
+    // Safety fallback so native AudioPlayer can never leak if didJustFinish is missed
+    activeVoiceCleanupTimer = setTimeout(() => {
+      sub.remove();
+      release();
+    }, 10000);
+
     player.play();
   } catch {
     // ignore playback failures
