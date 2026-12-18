@@ -1,3 +1,4 @@
+import { CHECKPOINT_SPECS } from '@/data/checkpoint-specs';
 import { getPackById } from '@/data/packs';
 import type { MedalTier, PackProgress, VocabPack } from '@/types/vocab';
 
@@ -21,6 +22,7 @@ export interface JourneyStop {
   packId: string;
   pack: VocabPack;
   isBoss: boolean;
+  isCheckpoint: boolean;
   unlocked: boolean;
   completed: boolean;
   isGold: boolean;
@@ -182,7 +184,15 @@ export function computeJourneyStops(
 
   for (const world of JOURNEY_WORLDS) {
     const worldStops: JourneyStop[] = [];
-    const orderedIds = [...world.packIds, world.bossPackId];
+    const checkpoint = CHECKPOINT_SPECS.find((c) => c.worldIndex === world.index);
+    const orderedIds: string[] = [];
+    world.packIds.forEach((pid, idx) => {
+      orderedIds.push(pid);
+      if (checkpoint && idx === checkpoint.insertAfterIndex) {
+        orderedIds.push(checkpoint.id);
+      }
+    });
+    orderedIds.push(world.bossPackId);
 
     for (let sIdx = 0; sIdx < orderedIds.length; sIdx++) {
       const packId = orderedIds[sIdx];
@@ -208,6 +218,7 @@ export function computeJourneyStops(
         packId,
         pack,
         isBoss: packId === world.bossPackId,
+        isCheckpoint: Boolean(pack.isCheckpointMix),
         unlocked,
         completed,
         isGold,

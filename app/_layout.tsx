@@ -11,6 +11,7 @@ import React, { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppErrorBoundary } from '@/components/app-error-boundary';
+import { checkAndFetchOtaUpdate } from '@/services/ota-updates';
 import { COLORS } from '@/theme/colors';
 import { FONTS } from '@/theme/typography';
 
@@ -29,6 +30,10 @@ export default function RootLayout() {
     }, fontsLoaded ? 80 : 600);
     return () => clearTimeout(timer);
   }, [fontsLoaded]);
+
+  useEffect(() => {
+    void checkAndFetchOtaUpdate(false);
+  }, []);
 
   return (
     <AppErrorBoundary>

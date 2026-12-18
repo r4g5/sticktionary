@@ -42,6 +42,7 @@ export interface VocabPack {
   availableNow: boolean;
   isMegaPile?: boolean;
   isBonusAdvanced?: boolean;
+  isCheckpointMix?: boolean;
   words: VocabWord[];
 }
 

@@ -96,7 +96,7 @@ export default function HomeScreen() {
 
   const handleOpenStop = (stop: JourneyStop) => {
     setLastPlayedPack(stop.packId);
-    if (stop.isBoss || stop.pack.isMegaPile) {
+    if (stop.isBoss || stop.isCheckpoint || stop.pack.isMegaPile || stop.pack.isCheckpointMix) {
       router.push(`/play/${stop.packId}`);
     } else {
       router.push(`/pack/${stop.packId}`);
@@ -687,7 +687,11 @@ export default function HomeScreen() {
                       letterSpacing: 0.9,
                     }}
                   >
-                    {journey.nextStop.isBoss ? '🔥 NEXT BOSS STOP' : '▶ CONTINUE JOURNEY'}
+                    {journey.nextStop.isBoss
+                      ? '🔥 NEXT BOSS STOP'
+                      : journey.nextStop.isCheckpoint
+                        ? '🔀 MIXED REVIEW CHECKPOINT'
+                        : '▶ CONTINUE JOURNEY'}
                   </Text>
                   <Text
                     style={{

@@ -9,7 +9,8 @@ import { HOME_PACKS } from '@/data/categories/home';
 import { PEOPLE_PACKS } from '@/data/categories/people';
 import { SCHOOL_PACKS } from '@/data/categories/school';
 import { TRAVEL_PACKS } from '@/data/categories/travel';
-import type { VocabCategory, VocabPack } from '@/types/vocab';
+import { CHECKPOINT_SPECS } from '@/data/checkpoint-specs';
+import type { VocabCategory, VocabPack, VocabWord } from '@/types/vocab';
 
 export const VOCAB_PACKS: VocabPack[] = [
   ...FOOD_PACKS,
@@ -116,8 +117,39 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
   },
 ];
 
+export const CHECKPOINT_PACKS: VocabPack[] = CHECKPOINT_SPECS.map((spec) => {
+  const words: VocabWord[] = [];
+  const seen = new Set<string>();
+  for (const pid of spec.sourcePackIds) {
+    const src = VOCAB_PACKS.find((p) => p.id === pid);
+    if (!src) continue;
+    // Take 4 evenly spaced stickers from each of the 3 source packs = 12 mixed stickers
+    const picks = [src.words[0], src.words[2], src.words[5], src.words[8]].filter(Boolean);
+    for (const w of picks) {
+      if (w && !seen.has(w.id)) {
+        seen.add(w.id);
+        words.push(w);
+      }
+    }
+  }
+  return {
+    id: spec.id,
+    categoryId: 'journey-checkpoint',
+    title: spec.title,
+    subtitle: spec.subtitle,
+    level: spec.level,
+    accentColor: spec.accentColor,
+    availableNow: true,
+    isCheckpointMix: true,
+    words,
+  };
+});
+
 export function getPackById(packId: string): VocabPack | undefined {
-  return VOCAB_PACKS.find((p) => p.id === packId);
+  return (
+    VOCAB_PACKS.find((p) => p.id === packId) ??
+    CHECKPOINT_PACKS.find((p) => p.id === packId)
+  );
 }
 
 export function getCategoryById(categoryId: string): VocabCategory | undefined {

@@ -326,25 +326,32 @@ export function JourneyPath({
                   ? getOffsetForStop(sIdx + 1, nextStopInWorld.isBoss)
                   : 0;
                 const heroWord = stop.pack.words[0];
-                const nodeSize = stop.isBoss ? 92 : 80;
+                const checkpointPreview = stop.isCheckpoint
+                  ? [stop.pack.words[0], stop.pack.words[4], stop.pack.words[8]].filter(Boolean)
+                  : [];
+                const nodeSize = stop.isBoss ? 92 : stop.isCheckpoint ? 86 : 80;
 
                 const ringColor = !stop.unlocked
                   ? '#D6CEC0'
                   : stop.isGold
                     ? '#F59E0B'
-                    : stop.completed
-                      ? world.accentColor
-                      : stop.isNext
+                    : stop.isCheckpoint
+                      ? '#4F46E5'
+                      : stop.completed
                         ? world.accentColor
-                        : world.borderColor;
+                        : stop.isNext
+                          ? world.accentColor
+                          : world.borderColor;
 
                 const fillBg = !stop.unlocked
                   ? '#EDE8DE'
                   : stop.isBoss
                     ? '#FAF5FF'
-                    : stop.isGold
-                      ? '#FFFBEB'
-                      : COLORS.card;
+                    : stop.isCheckpoint
+                      ? '#EEF2FF'
+                      : stop.isGold
+                        ? '#FFFBEB'
+                        : COLORS.card;
 
                 return (
                   <React.Fragment key={stop.packId}>
@@ -374,7 +381,11 @@ export function JourneyPath({
                               letterSpacing: 0.7,
                             }}
                           >
-                            {stop.isBoss ? '🔥 WORLD BOSS' : '▶ NEXT STOP'}
+                            {stop.isBoss
+                              ? '🔥 WORLD BOSS'
+                              : stop.isCheckpoint
+                                ? '🔀 MIXED REVIEW'
+                                : '▶ NEXT STOP'}
                           </Text>
                         </View>
                       )}
@@ -412,7 +423,32 @@ export function JourneyPath({
                               : 'none',
                           })}
                         >
-                          {heroWord ? (
+                          {stop.isCheckpoint && checkpointPreview.length >= 2 ? (
+                            <View style={{ width: 64, height: 52, opacity: stop.unlocked ? 1 : 0.35 }}>
+                              {checkpointPreview.map((w, idx) => {
+                                const pos = [
+                                  { left: 0, top: 10, rot: '-16deg' },
+                                  { left: 26, top: 8, rot: '16deg' },
+                                  { left: 13, top: 14, rot: '-3deg' },
+                                ][idx];
+                                return (
+                                  <Image
+                                    key={w.id}
+                                    source={resolveStickerImage(w, activeStyle)}
+                                    contentFit="contain"
+                                    style={{
+                                      position: 'absolute',
+                                      left: pos.left,
+                                      top: pos.top,
+                                      width: 36,
+                                      height: 36,
+                                      transform: [{ rotate: pos.rot }],
+                                    }}
+                                  />
+                                );
+                              })}
+                            </View>
+                          ) : heroWord ? (
                             <Image
                               source={resolveStickerImage(heroWord, activeStyle)}
                               contentFit="contain"
@@ -468,6 +504,26 @@ export function JourneyPath({
                             </View>
                           )}
 
+                          {stop.unlocked && stop.isCheckpoint && stop.bestMedal === 'none' && (
+                            <View
+                              style={{
+                                position: 'absolute',
+                                top: -6,
+                                right: -6,
+                                backgroundColor: '#4F46E5',
+                                borderWidth: 1.5,
+                                borderColor: '#FFFFFF',
+                                borderRadius: 999,
+                                paddingHorizontal: 6,
+                                paddingVertical: 2,
+                              }}
+                            >
+                              <Text style={{ fontSize: 9.5, fontWeight: '900', color: '#FFFFFF' }}>
+                                MIX
+                              </Text>
+                            </View>
+                          )}
+
                           {stop.unlocked && stop.isBoss && stop.bestMedal === 'none' && (
                             <View
                               style={{
@@ -502,7 +558,11 @@ export function JourneyPath({
                             textAlign: 'center',
                           }}
                         >
-                          {stop.isBoss ? `🏆 ${stop.pack.title}` : stop.pack.title}
+                          {stop.isBoss
+                            ? `🏆 ${stop.pack.title}`
+                            : stop.isCheckpoint
+                              ? `🔀 ${stop.pack.title}`
+                              : stop.pack.title}
                         </Text>
 
                         {stop.unlocked && (
