@@ -127,7 +127,12 @@ const KEY_ALIASES: Record<string, string> = {
 };
 
 function normalizeWordKey(text: string): string {
-  const raw = text.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+  const raw = text
+    .trim()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
   return KEY_ALIASES[raw] ?? raw;
 }
 

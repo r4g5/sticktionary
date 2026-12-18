@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "description": "9 new expansion packs (81 unique words) staged for v1.0 launch / OTA drop — zero ID collisions with the existing 351 words.",
+  "packs": [
+    {
+      "id": "shopping-and-money",
+      "categoryId": "travel",
+      "title": "Shopping & Money",
+      "subtitle": "9 everyday store, wallet & checkout essentials",
+      "level": "A1",
+      "words": [
+        { "id": "coin", "word": "Coin", "phonetic": "/kɔɪn/", "example": "She dropped a shiny coin into the vending machine." },
+        { "id": "wallet", "word": "Wallet", "phonetic": "/ˈwɒl.ɪt/", "example": "He kept his cards and cash inside a leather wallet." },
+        { "id": "creditcard", "word": "Credit Card", "phonetic": "/ˈkred.ɪt kɑːd/", "example": "You can tap your credit card at the checkout." },
+        { "id": "receipt", "word": "Receipt", "phonetic": "/rɪˈsiːt/", "example": "Keep your receipt in case you need a refund." },
+        { "id": "shoppingcart", "word": "Shopping Cart", "phonetic": "/ˈʃɒp.ɪŋ kɑːt/", "example": "We pushed a full shopping cart down the aisle." },
+        { "id": "pricetag", "word": "Price Tag", "phonetic": "/ˈpraɪs tæɡ/", "example": "Check the price tag before you buy the jacket." },
+        { "id": "cashregister", "word": "Cash Register", "phonetic": "/ˈkæʃ ˌredʒ.ɪ.stər/", "example": "The clerk scanned our groceries at the cash register." },
+        { "id": "piggybank", "word": "Piggy Bank", "phonetic": "/ˈpɪɡ.i bæŋk/", "example": "She saved all her spare change in a pink piggy bank." },
+        { "id": "coupon", "word": "Coupon", "phonetic": "/ˈkuː.pɒn/", "example": "This coupon gives you twenty percent off coffee." }
+      ]
+    },
+    {
+      "id": "visual-adjectives",
+      "categoryId": "people",
+      "title": "Visual Adjectives",
+      "subtitle": "9 expressive everyday states & opposites",
+      "level": "A1",
+      "words": [
+        { "id": "hot", "word": "Hot", "phonetic": "/hɒt/", "example": "Be careful, the soup is still piping hot." },
+        { "id": "cold", "word": "Cold", "phonetic": "/kəʊld/", "example": "Put on a warm coat because it is freezing cold." },
+        { "id": "heavy", "word": "Heavy", "phonetic": "/ˈhev.i/", "example": "That metal suitcase is too heavy to lift alone." },
+        { "id": "empty", "word": "Empty", "phonetic": "/ˈemp.ti/", "example": "The cookie jar is completely empty now." },
+        { "id": "full", "word": "Full", "phonetic": "/fʊl/", "example": "She poured the glass until it was full." },
+        { "id": "wet", "word": "Wet", "phonetic": "/wet/", "example": "My shoes got soaked and wet in the rain." },
+        { "id": "broken", "word": "Broken", "phonetic": "/ˈbrəʊ.kən/", "example": "He glued the broken mug back together." },
+        { "id": "dirty", "word": "Dirty", "phonetic": "/ˈdɜː.ti/", "example": "Please take off your dirty boots by the door." },
+        { "id": "sharp", "word": "Sharp", "phonetic": "/ʃɑːp/", "example": "Use a sharp knife to slice the tomatoes cleanly." }
+      ]
+    },
+    {
+      "id": "party-and-celebrations",
+      "categoryId": "hobbies",
+      "title": "Party & Celebrations",
+      "subtitle": "9 festive birthday & holiday stickers",
+      "level": "A1",
+      "words": [
+        { "id": "balloon", "word": "Balloon", "phonetic": "/bəˈluːn/", "example": "A bright red balloon floated up to the ceiling." },
+        { "id": "giftbox", "word": "Gift Box", "phonetic": "/ɡɪft bɒks/", "example": "She wrapped the gift box with shiny paper." },
+        { "id": "fireworks", "word": "Fireworks", "phonetic": "/ˈfaɪə.wɜːks/", "example": "Colorful fireworks lit up the midnight sky." },
+        { "id": "partyhat", "word": "Party Hat", "phonetic": "/ˈpɑː.ti hæt/", "example": "Everyone wore a silly striped party hat." },
+        { "id": "confetti", "word": "Confetti", "phonetic": "/kənˈfet.i/", "example": "Golden confetti rained down when they won." },
+        { "id": "sparkler", "word": "Sparkler", "phonetic": "/ˈspɑː.klər/", "example": "She waved a glowing sparkler in the dark." },
+        { "id": "streamer", "word": "Streamer", "phonetic": "/ˈstriː.mər/", "example": "We hung colorful paper streamers across the room." },
+        { "id": "ribbon", "word": "Ribbon", "phonetic": "/ˈrɪb.ən/", "example": "He tied a neat satin ribbon around the present." },
+        { "id": "pinata", "word": "Piñata", "phonetic": "/pɪnˈjɑː.tə/", "example": "Candy spilled out when the piñata broke open." }
+      ]
+    },
+    {
+      "id": "beach-and-summer",
+      "categoryId": "travel",
+      "title": "Beach & Summer",
+      "subtitle": "9 sunny seaside & ocean holiday items",
+      "level": "A1",
+      "words": [
+        { "id": "seashell", "word": "Seashell", "phonetic": "/ˈsiː.ʃel/", "example": "I found a pink spiral seashell on the shore." },
+        { "id": "sandcastle", "word": "Sandcastle", "phonetic": "/ˈsændˌkɑː.səl/", "example": "The kids built a giant sandcastle by the waves." },
+        { "id": "beachball", "word": "Beach Ball", "phonetic": "/ˈbiːtʃ bɔːl/", "example": "They tossed a striped beach ball across the sand." },
+        { "id": "flipflops", "word": "Flip-Flops", "phonetic": "/ˈflɪp.flɒps/", "example": "Kick off your flip-flops before stepping into the water." },
+        { "id": "sunscreen", "word": "Sunscreen", "phonetic": "/ˈsʌn.skriːn/", "example": "Remember to put on sunscreen before sunbathing." },
+        { "id": "beachumbrella", "word": "Beach Umbrella", "phonetic": "/biːtʃ ʌmˈbrel.ə/", "example": "We rested in the shade under a big beach umbrella." },
+        { "id": "palmtree", "word": "Palm Tree", "phonetic": "/ˈpɑːm triː/", "example": "A tall palm tree swayed gently in the ocean breeze." },
+        { "id": "starfish", "word": "Starfish", "phonetic": "/ˈstɑː.fɪʃ/", "example": "We spotted an orange starfish in the tidal pool." },
+        { "id": "lifebuoy", "word": "Lifebuoy", "phonetic": "/ˈlaɪf.bɔɪ/", "example": "A red and white lifebuoy hung beside the dock." }
+      ]
+    },
+    {
+      "id": "shapes-and-patterns",
+      "categoryId": "school-office",
+      "title": "Shapes & Patterns",
+      "subtitle": "9 core geometry shapes & visual patterns",
+      "level": "A1",
+      "words": [
+        { "id": "circle", "word": "Circle", "phonetic": "/ˈsɜː.kəl/", "example": "Draw a neat circle using a round lid." },
+        { "id": "triangle", "word": "Triangle", "phonetic": "/ˈtraɪ.æŋ.ɡəl/", "example": "A triangle always has three straight sides." },
+        { "id": "square", "word": "Square", "phonetic": "/skweər/", "example": "Fold the paper into an exact square." },
+        { "id": "diamond", "word": "Diamond", "phonetic": "/ˈdaɪə.mənd/", "example": "The kite is shaped like a bright diamond." },
+        { "id": "hexagon", "word": "Hexagon", "phonetic": "/ˈhek.sə.ɡən/", "example": "Every cell in a honeycomb is a hexagon." },
+        { "id": "spiral", "word": "Spiral", "phonetic": "/ˈspaɪə.rəl/", "example": "The snail shell curves in a tight spiral." },
+        { "id": "stripes", "word": "Stripes", "phonetic": "/straɪps/", "example": "He wore a navy shirt with bold white stripes." },
+        { "id": "checkered", "word": "Checkered", "phonetic": "/ˈtʃek.əd/", "example": "They waved a black and white checkered flag." },
+        { "id": "zigzag", "word": "Zigzag", "phonetic": "/ˈzɪɡ.zæɡ/", "example": "The mountain path climbed in a sharp zigzag." }
+      ]
+    },
+    {
+      "id": "fantasy-and-fairy-tales",
+      "categoryId": "garden-space",
+      "title": "Fantasy & Fairy Tales",
+      "subtitle": "9 magical creatures, castles & storybook relics",
+      "level": "B1",
+      "isBonusAdvanced": true,
+      "words": [
+        { "id": "dragon", "word": "Dragon", "phonetic": "/ˈdræɡ.ən/", "example": "The friendly green dragon guarded the mountain cave." },
+        { "id": "unicorn", "word": "Unicorn", "phonetic": "/ˈjuː.nɪ.kɔːn/", "example": "A silver unicorn galloped through the enchanted forest." },
+        { "id": "crown", "word": "Crown", "phonetic": "/kraʊn/", "example": "The golden crown sparkled with red rubies." },
+        { "id": "sword", "word": "Sword", "phonetic": "/sɔːd/", "example": "The hero pulled the legendary sword from the stone." },
+        { "id": "shield", "word": "Shield", "phonetic": "/ʃiːld/", "example": "The wooden shield was painted with a golden lion." },
+        { "id": "potion", "word": "Potion", "phonetic": "/ˈpəʊ.ʃən/", "example": "A glowing purple potion bubbled inside the glass bottle." },
+        { "id": "treasurechest", "word": "Treasure Chest", "phonetic": "/ˈtreʒ.ər tʃest/", "example": "They opened the old treasure chest full of gold." },
+        { "id": "magicwand", "word": "Magic Wand", "phonetic": "/ˈmædʒ.ɪk wɒnd/", "example": "She waved her magic wand and stars appeared." },
+        { "id": "knight", "word": "Knight", "phonetic": "/naɪt/", "example": "The brave knight wore shiny silver armor." }
+      ]
+    },
+    {
+      "id": "construction-and-machines",
+      "categoryId": "travel",
+      "title": "Construction & Machines",
+      "subtitle": "9 heavy-duty trucks, cranes & site gear",
+      "level": "A2",
+      "isBonusAdvanced": true,
+      "words": [
+        { "id": "crane", "word": "Crane", "phonetic": "/kreɪn/", "example": "The tall yellow crane lifted steel beams into place." },
+        { "id": "excavator", "word": "Excavator", "phonetic": "/ˈek.skə.veɪ.tər/", "example": "An excavator dug a deep trench along the road." },
+        { "id": "bulldozer", "word": "Bulldozer", "phonetic": "/ˈbʊl.dəʊ.zər/", "example": "The powerful bulldozer pushed a huge pile of dirt." },
+        { "id": "forklift", "word": "Forklift", "phonetic": "/ˈfɔːk.lɪft/", "example": "He drove a forklift to stack boxes in the warehouse." },
+        { "id": "hardhat", "word": "Hard Hat", "phonetic": "/ˈhɑːd hæt/", "example": "Everyone must wear a yellow hard hat on site." },
+        { "id": "trafficcone", "word": "Traffic Cone", "phonetic": "/ˈtræf.ɪk kəʊn/", "example": "Orange traffic cones blocked off the freshly painted lane." },
+        { "id": "cementmixer", "word": "Cement Mixer", "phonetic": "/sɪˈment ˌmɪk.sər/", "example": "The cement mixer rotated slowly as it arrived." },
+        { "id": "dumptruck", "word": "Dump Truck", "phonetic": "/ˈdʌmp trʌk/", "example": "A giant dump truck unloaded gravel at the site." },
+        { "id": "wheelbarrow", "word": "Wheelbarrow", "phonetic": "/ˈwiːlˌbær.əʊ/", "example": "She rolled a wheelbarrow full of soil to the garden." }
+      ]
+    },
+    {
+      "id": "supermarket-and-pantry",
+      "categoryId": "food",
+      "title": "Supermarket & Pantry",
+      "subtitle": "9 everyday fridge, jar & grocery staples",
+      "level": "A1",
+      "words": [
+        { "id": "yogurt", "word": "Yogurt", "phonetic": "/ˈjɒɡ.ət/", "example": "I eat creamy yogurt with berries every morning." },
+        { "id": "soda", "word": "Soda", "phonetic": "/ˈsəʊ.də/", "example": "He poured a cold glass of fizzy orange soda." },
+        { "id": "peanutbutter", "word": "Peanut Butter", "phonetic": "/ˌpiː.nʌt ˈbʌt.ər/", "example": "She spread smooth peanut butter onto warm toast." },
+        { "id": "jam", "word": "Jam", "phonetic": "/dʒæm/", "example": "Homemade strawberry jam tastes great on scones." },
+        { "id": "butter", "word": "Butter", "phonetic": "/ˈbʌt.ər/", "example": "Melt a little butter in the frying pan first." },
+        { "id": "oliveoil", "word": "Olive Oil", "phonetic": "/ˌɒl.ɪv ˈɔɪl/", "example": "Drizzle extra virgin olive oil over the salad." },
+        { "id": "cereal", "word": "Cereal", "phonetic": "/ˈsɪə.ri.əl/", "example": "He poured crunchy cereal into a big bowl." },
+        { "id": "flour", "word": "Flour", "phonetic": "/flaʊər/", "example": "Dust the counter with white flour before rolling dough." },
+        { "id": "ketchup", "word": "Ketchup", "phonetic": "/ˈketʃ.ʌp/", "example": "She squeezed tomato ketchup onto her crispy fries." }
+      ]
+    },
+    {
+      "id": "camping-and-outdoors",
+      "categoryId": "garden-space",
+      "title": "Camping & Outdoors",
+      "subtitle": "9 forest trail, campfire & hiking essentials",
+      "level": "A2",
+      "words": [
+        { "id": "campfire", "word": "Campfire", "phonetic": "/ˈkæmp.faɪər/", "example": "We told stories around the warm crackling campfire." },
+        { "id": "sleepingbag", "word": "Sleeping Bag", "phonetic": "/ˈsliː.pɪŋ bæɡ/", "example": "Zip up your sleeping bag to stay cozy overnight." },
+        { "id": "firewood", "word": "Firewood", "phonetic": "/ˈfaɪə.wʊd/", "example": "They stacked dry firewood beside the cabin." },
+        { "id": "cooler", "word": "Cooler", "phonetic": "/ˈkuː.lər/", "example": "Pack the drinks with ice inside the blue cooler." },
+        { "id": "thermos", "word": "Thermos", "phonetic": "/ˈθɜː.məs/", "example": "Her thermos kept the hot cocoa warm all afternoon." },
+        { "id": "pocketknife", "word": "Pocketknife", "phonetic": "/ˈpɒk.ɪt.naɪf/", "example": "A handy red pocketknife is great for camping trips." },
+        { "id": "marshmallow", "word": "Marshmallow", "phonetic": "/ˌmɑːʃˈmæl.əʊ/", "example": "He toasted a fluffy marshmallow on a stick." },
+        { "id": "hikingboots", "word": "Hiking Boots", "phonetic": "/ˈhaɪ.kɪŋ buːts/", "example": "Sturdy hiking boots protect your ankles on rocky trails." },
+        { "id": "canteen", "word": "Canteen", "phonetic": "/kænˈtiːn/", "example": "Fill your metal canteen with fresh water before hiking." }
+      ]
+    }
+  ]
+}
