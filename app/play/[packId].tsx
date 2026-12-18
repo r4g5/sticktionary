@@ -3,6 +3,7 @@ import { Image } from 'expo-image';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Alert,
   GestureResponderEvent,
   LayoutChangeEvent,
   Pressable,
@@ -56,18 +57,23 @@ function shuffleArray<T>(items: T[]): T[] {
 }
 
 export default function PlayPileScreen() {
-  const { packId } = useLocalSearchParams<{ packId: string }>();
+  const { packId, ghost } = useLocalSearchParams<{ packId: string; ghost?: string }>();
   const router = useRouter();
   const recordRoundResult = useProgressStore((s) => s.recordRoundResult);
   const recordStreakProgress = useProgressStore((s) => s.recordStreakProgress);
   const reviewWordSRS = useProgressStore((s) => s.reviewWordSRS);
   const incrementDailyStickers = useProgressStore((s) => s.incrementDailyStickers);
+  const ghostModeUnlocked = useProgressStore((s) => s.ghostModeUnlocked ?? false);
+  const unlockGhostMode = useProgressStore((s) => s.unlockGhostMode);
+  const recordGhostClear = useProgressStore((s) => s.recordGhostClear);
   const activeStyle = useProgressStore((s) => s.activeStyle);
   const activeBoard = useProgressStore((s) => s.activeBoard);
   const boardTheme = getBoardTheme(activeBoard);
   const pack = getPackById(packId ?? '');
 
   const [mode, setMode] = useState<GameMode>('classic');
+  const [ghostMode, setGhostMode] = useState<boolean>(ghost === '1');
+  const [ghostPeekSeq, setGhostPeekSeq] = useState(0);
   const [showModePicker, setShowModePicker] = useState(false);
   const [boardSize, setBoardSize] = useState({ width: 0, height: 0 });
   const [stickers, setStickers] = useState<PlacedSticker[]>([]);
@@ -249,6 +255,14 @@ export default function PlayPileScreen() {
       streak: bestStreak,
       masteredWordIds: pack.words.map((w) => w.id),
     });
+    if (ghostMode) {
+      recordGhostClear(pack.id);
+    } else if (
+      !ghostModeUnlocked &&
+      (pack.id === 'food-mega-pile' || useProgressStore.getState().getTotalStars() >= 30)
+    ) {
+      unlockGhostMode();
+    }
   }, [roundFinished]);
 
   const earnedStars = useMemo(() => {
@@ -384,6 +398,9 @@ export default function PlayPileScreen() {
       setMissesOnWord(nextMissesOnWord);
       setWrongInstanceId(null);
       requestAnimationFrame(() => setWrongInstanceId(hit.instanceId));
+      if (ghostMode) {
+        setGhostPeekSeq((n) => n + 1);
+      }
       setFeedbackBanner(`That's ${hit.word.word}!`);
       setBurst({
         id: Date.now(),
@@ -464,6 +481,9 @@ export default function PlayPileScreen() {
     hapticTap();
     setHintWordId(null);
     requestAnimationFrame(() => setHintWordId(currentTarget.id));
+    if (ghostMode) {
+      setGhostPeekSeq((n) => n + 1);
+    }
     speakWord(currentTarget.word);
   };
 
@@ -503,7 +523,7 @@ export default function PlayPileScreen() {
             >
               <Ionicons name={activeModeMeta.icon} size={14} color={COLORS.coral} />
               <Text style={{ fontSize: 12, fontWeight: '800', color: COLORS.ink }}>
-                {activeModeMeta.label}
+                {ghostMode ? `👻 ${activeModeMeta.label}` : activeModeMeta.label}
               </Text>
               <Ionicons
                 name={showModePicker ? 'chevron-up' : 'chevron-down'}
@@ -525,57 +545,115 @@ export default function PlayPileScreen() {
               left: 14,
               right: 14,
               zIndex: 900,
-              flexDirection: 'row',
               backgroundColor: '#EFE7D8',
               borderRadius: 16,
               borderCurve: 'continuous',
               borderWidth: 1.5,
               borderColor: COLORS.cardBorder,
-              padding: 4,
-              gap: 4,
+              padding: 6,
+              gap: 6,
               boxShadow: '0 8px 20px rgba(30, 36, 48, 0.16)',
             }}
           >
-            {MODE_LABELS.map((m) => {
-              const active = mode === m.id;
-              return (
-                <Pressable
-                  key={m.id}
-                  onPress={() => {
-                    hapticTap();
-                    setMode(m.id);
-                    setShowModePicker(false);
-                  }}
-                  style={{
-                    flex: 1,
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: 4,
-                    paddingVertical: 8,
-                    borderRadius: 12,
-                    borderCurve: 'continuous',
-                    backgroundColor: active ? COLORS.card : 'transparent',
-                    boxShadow: active ? '0 2px 6px rgba(0,0,0,0.08)' : 'none',
-                  }}
-                >
-                  <Ionicons
-                    name={m.icon}
-                    size={14}
-                    color={active ? COLORS.coral : COLORS.inkMuted}
-                  />
-                  <Text
+            <View style={{ flexDirection: 'row', gap: 4 }}>
+              {MODE_LABELS.map((m) => {
+                const active = mode === m.id;
+                return (
+                  <Pressable
+                    key={m.id}
+                    onPress={() => {
+                      hapticTap();
+                      setMode(m.id);
+                      setShowModePicker(false);
+                    }}
                     style={{
-                      fontSize: 12,
-                      fontWeight: active ? '800' : '600',
-                      color: active ? COLORS.ink : COLORS.inkMuted,
+                      flex: 1,
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: 4,
+                      paddingVertical: 8,
+                      borderRadius: 12,
+                      borderCurve: 'continuous',
+                      backgroundColor: active ? COLORS.card : 'transparent',
+                      boxShadow: active ? '0 2px 6px rgba(0,0,0,0.08)' : 'none',
                     }}
                   >
-                    {m.label}
-                  </Text>
-                </Pressable>
-              );
-            })}
+                    <Ionicons
+                      name={m.icon}
+                      size={14}
+                      color={active ? COLORS.coral : COLORS.inkMuted}
+                    />
+                    <Text
+                      style={{
+                        fontSize: 11.5,
+                        fontWeight: active ? '800' : '600',
+                        color: active ? COLORS.ink : COLORS.inkMuted,
+                      }}
+                    >
+                      {m.label}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+
+            {/* Secret Ghost Mode Toggle Row */}
+            <Pressable
+              onPress={() => {
+                hapticTap();
+                if (!ghostModeUnlocked) {
+                  Alert.alert(
+                    '👻 Secret Ghost Mode',
+                    'Earn 30★ (or clear World 6) to unlock Ghost Mode — stickers fade to pure white vinyl blanks over 3 seconds!',
+                  );
+                  return;
+                }
+                const next = !ghostMode;
+                setGhostMode(next);
+                setShowModePicker(false);
+                if (boardSize.width > 0 && boardSize.height > 0) {
+                  initRound(mode, boardSize.width, boardSize.height);
+                }
+              }}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                backgroundColor: ghostMode ? '#4C1D95' : COLORS.card,
+                borderRadius: 12,
+                paddingHorizontal: 12,
+                paddingVertical: 8,
+                borderWidth: 1.5,
+                borderColor: ghostMode ? '#A78BFA' : COLORS.cardBorder,
+              }}
+            >
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                <Text style={{ fontSize: 14 }}>👻</Text>
+                <Text
+                  style={{
+                    fontSize: 12.5,
+                    fontWeight: '900',
+                    color: ghostMode ? '#F5F3FF' : COLORS.ink,
+                  }}
+                >
+                  {ghostModeUnlocked
+                    ? ghostMode
+                      ? 'Ghost Mode ON (3s White Fade)'
+                      : 'Enable Ghost Mode (3s White Fade)'
+                    : 'Secret Mode: ??? (Unlock at 30★)'}
+                </Text>
+              </View>
+              <Text
+                style={{
+                  fontSize: 11,
+                  fontWeight: '900',
+                  color: ghostMode ? '#DDD6FE' : COLORS.inkMuted,
+                }}
+              >
+                {ghostModeUnlocked ? (ghostMode ? 'ON' : 'OFF') : '🔒'}
+              </Text>
+            </Pressable>
           </View>
         )}
 
@@ -907,6 +985,25 @@ export default function PlayPileScreen() {
               </Text>
             </View>
           )}
+          {ghostMode && !roundFinished && (
+            <View
+              pointerEvents="none"
+              style={{
+                position: 'absolute',
+                top: 10,
+                alignSelf: 'center',
+                backgroundColor: 'rgba(76, 29, 149, 0.86)',
+                paddingHorizontal: 12,
+                paddingVertical: 4,
+                borderRadius: 999,
+                zIndex: 500,
+              }}
+            >
+              <Text style={{ fontSize: 11, fontWeight: '900', color: '#F5F3FF' }}>
+                👻 GHOST MODE • Stickers fade to white in 3s!
+              </Text>
+            </View>
+          )}
           {stickers.map((sticker, idx) => (
             <StickerItem
               key={sticker.instanceId}
@@ -915,6 +1012,8 @@ export default function PlayPileScreen() {
               isWrongFlash={wrongInstanceId === sticker.instanceId}
               isHintPulse={hintWordId === sticker.wordId && !sticker.collected}
               isDragging={draggingInstanceId === sticker.instanceId}
+              ghostMode={ghostMode}
+              ghostPeekSeq={ghostPeekSeq}
             />
           ))}
 
@@ -959,6 +1058,23 @@ export default function PlayPileScreen() {
                     />
                   ))}
                 </View>
+
+                {ghostMode && (
+                  <View
+                    style={{
+                      backgroundColor: '#4C1D95',
+                      borderWidth: 1.5,
+                      borderColor: '#C4B5FD',
+                      paddingHorizontal: 12,
+                      paddingVertical: 5,
+                      borderRadius: 999,
+                    }}
+                  >
+                    <Text style={{ fontSize: 12, fontWeight: '900', color: '#F5F3FF' }}>
+                      👻 PHANTOM CROWN EARNED!
+                    </Text>
+                  </View>
+                )}
 
                 <View style={{ alignItems: 'center', gap: 6 }}>
                   {roundMedalResult.medal !== 'none' && (

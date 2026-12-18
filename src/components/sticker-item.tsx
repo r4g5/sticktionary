@@ -19,6 +19,8 @@ interface StickerItemProps {
   isWrongFlash: boolean;
   isHintPulse: boolean;
   isDragging?: boolean;
+  ghostMode?: boolean;
+  ghostPeekSeq?: number;
 }
 
 export const StickerItem = React.memo(function StickerItem({
@@ -27,12 +29,15 @@ export const StickerItem = React.memo(function StickerItem({
   isWrongFlash,
   isHintPulse,
   isDragging = false,
+  ghostMode = false,
+  ghostPeekSeq = 0,
 }: StickerItemProps) {
   const activeStyle = useProgressStore((s) => s.activeStyle);
   const scale = useSharedValue(0.45);
   const opacity = useSharedValue(0);
   const shakeX = useSharedValue(0);
   const peelY = useSharedValue(-28);
+  const ghostWhiteOpacity = useSharedValue(0);
 
   // Staggered tumble-in deal animation
   useEffect(() => {
@@ -51,6 +56,7 @@ export const StickerItem = React.memo(function StickerItem({
   // Peel-off animation when collected
   useEffect(() => {
     if (sticker.collected) {
+      ghostWhiteOpacity.value = withTiming(0, { duration: 80 });
       scale.value = withSequence(
         withTiming(1.24, { duration: 105, easing: Easing.out(Easing.quad) }),
         withTiming(0.2, { duration: 195, easing: Easing.in(Easing.back(1.5)) }),
@@ -59,6 +65,28 @@ export const StickerItem = React.memo(function StickerItem({
       opacity.value = withTiming(0, { duration: 240 });
     }
   }, [sticker.collected]);
+
+  // Secret Ghost Mode: show normal sticker briefly, then bleach to pure white vinyl over 3s
+  useEffect(() => {
+    if (!ghostMode || sticker.collected) {
+      ghostWhiteOpacity.value = withTiming(0, { duration: 220 });
+      return;
+    }
+    ghostWhiteOpacity.value = 0;
+    ghostWhiteOpacity.value = withDelay(
+      850,
+      withTiming(0.97, { duration: 3000, easing: Easing.inOut(Easing.quad) }),
+    );
+  }, [ghostMode, sticker.collected]);
+
+  // Brief color flash peek on miss or Hint so Ghost Mode stays fair & fun
+  useEffect(() => {
+    if (!ghostMode || ghostPeekSeq <= 0 || sticker.collected) return;
+    ghostWhiteOpacity.value = withSequence(
+      withTiming(0.12, { duration: 120 }),
+      withDelay(340, withTiming(0.97, { duration: 580, easing: Easing.inOut(Easing.quad) })),
+    );
+  }, [ghostPeekSeq, ghostMode, sticker.collected]);
 
   // Wrong-tap wiggle
   useEffect(() => {
@@ -91,6 +119,12 @@ export const StickerItem = React.memo(function StickerItem({
     ],
   }));
 
+  const ghostOverlayStyle = useAnimatedStyle(() => ({
+    opacity: ghostWhiteOpacity.value,
+  }));
+
+  const stickerSource = resolveStickerImage(sticker.word, activeStyle);
+
   return (
     <Animated.View
       pointerEvents="none"
@@ -107,7 +141,7 @@ export const StickerItem = React.memo(function StickerItem({
       ]}
     >
       <Image
-        source={resolveStickerImage(sticker.word, activeStyle)}
+        source={stickerSource}
         contentFit="contain"
         style={{
           width: '100%',
@@ -117,6 +151,28 @@ export const StickerItem = React.memo(function StickerItem({
             : 'drop-shadow(0px 5px 5px rgba(20, 18, 25, 0.22))',
         }}
       />
+      {ghostMode && (
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            {
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+            },
+            ghostOverlayStyle,
+          ]}
+        >
+          <Image
+            source={stickerSource}
+            tintColor="#FFFFFF"
+            contentFit="contain"
+            style={{ width: '100%', height: '100%' }}
+          />
+        </Animated.View>
+      )}
     </Animated.View>
   );
 });

@@ -53,8 +53,13 @@ export default function HomeScreen() {
   const dismissedFastTrackWorld = useProgressStore((s) => s.dismissedFastTrackWorld ?? -1);
   const unlockWorldViaFastTrack = useProgressStore((s) => s.unlockWorldViaFastTrack);
   const dismissFastTrackOffer = useProgressStore((s) => s.dismissFastTrackOffer);
+  const ghostModeUnlocked = useProgressStore((s) => s.ghostModeUnlocked ?? false);
+  const ghostClearedPackIds = useProgressStore((s) => s.ghostClearedPackIds ?? []);
+  const unlockGhostMode = useProgressStore((s) => s.unlockGhostMode);
 
   const [homeMode, setHomeMode] = useState<'journey' | 'packs'>('journey');
+  const [ghostJourney, setGhostJourney] = useState(false);
+  const [foxTapCount, setFoxTapCount] = useState(0);
   const [questsExpanded, setQuestsExpanded] = useState(false);
   const [foilModalOpen, setFoilModalOpen] = useState(false);
   const [jumpWorld, setJumpWorld] = useState<JourneyWorld | null>(null);
@@ -96,10 +101,35 @@ export default function HomeScreen() {
 
   const handleOpenStop = (stop: JourneyStop) => {
     setLastPlayedPack(stop.packId);
+    if (ghostJourney) {
+      router.push(`/play/${stop.packId}?ghost=1`);
+      return;
+    }
     if (stop.isBoss || stop.isCheckpoint || stop.pack.isMegaPile || stop.pack.isCheckpointMix) {
       router.push(`/play/${stop.packId}`);
     } else {
       router.push(`/pack/${stop.packId}`);
+    }
+  };
+
+  const handleFoxMascotTap = () => {
+    hapticTap();
+    if (ghostModeUnlocked) {
+      setGhostJourney((v) => !v);
+      return;
+    }
+    const next = foxTapCount + 1;
+    if (next >= 5) {
+      setFoxTapCount(0);
+      unlockGhostMode();
+      setGhostJourney(true);
+      hapticSuccess();
+      Alert.alert(
+        '👻 Secret Mode Unlocked!',
+        'You discovered Ghost Mode! Stickers appear normal at the start of each round, then fade to pure white vinyl blanks over 3 seconds. Replay any stop to collect Phantom Crowns!',
+      );
+    } else {
+      setFoxTapCount(next);
     }
   };
 
@@ -306,15 +336,17 @@ export default function HomeScreen() {
         {/* Brand Header */}
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-            <Image
-              source={require('../../assets/stickers/indie-vinyl/wild-and-forest/fox.webp')}
-              contentFit="contain"
-              style={{
-                width: 42,
-                height: 42,
-                transform: [{ rotate: '-6deg' }],
-              }}
-            />
+            <Pressable onPress={handleFoxMascotTap} accessibilityLabel="Sticktionary Fox Mascot">
+              <Image
+                source={require('../../assets/stickers/indie-vinyl/wild-and-forest/fox.webp')}
+                contentFit="contain"
+                style={{
+                  width: 42,
+                  height: 42,
+                  transform: [{ rotate: '-6deg' }],
+                }}
+              />
+            </Pressable>
             <View>
               <Text
                 style={{
@@ -659,6 +691,72 @@ export default function HomeScreen() {
         {/* MODE 1: LOCKED 6-WORLD STICKER JOURNEY */}
         {homeMode === 'journey' ? (
           <View style={{ gap: 18 }}>
+            {/* Secret New Game+ Ghost Journey Toggle (visible once unlocked) */}
+            {ghostModeUnlocked && (
+              <Pressable
+                onPress={() => {
+                  hapticTap();
+                  setGhostJourney((v) => !v);
+                }}
+                style={({ pressed }) => ({
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  backgroundColor: ghostJourney ? '#4C1D95' : '#F5F3FF',
+                  borderRadius: 18,
+                  borderCurve: 'continuous',
+                  borderWidth: 1.5,
+                  borderColor: ghostJourney ? '#C4B5FD' : '#DDD6FE',
+                  paddingHorizontal: 14,
+                  paddingVertical: 11,
+                  opacity: pressed ? 0.9 : 1,
+                })}
+              >
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1 }}>
+                  <Text style={{ fontSize: 18 }}>👻</Text>
+                  <View style={{ flex: 1 }}>
+                    <Text
+                      style={{
+                        fontFamily: FONTS.bold,
+                        fontSize: 13.5,
+                        fontWeight: '900',
+                        color: ghostJourney ? '#FFFFFF' : '#4C1D95',
+                      }}
+                    >
+                      {ghostJourney ? 'Ghost Journey Active (New Game+)' : 'Switch to Ghost Journey (New Game+)'}
+                    </Text>
+                    <Text
+                      style={{
+                        fontSize: 11.5,
+                        fontWeight: '600',
+                        color: ghostJourney ? '#DDD6FE' : '#6D28D9',
+                      }}
+                    >
+                      Stickers fade to white in 3s • {ghostClearedPackIds.length}/{journey.totalCount} Phantom Crowns
+                    </Text>
+                  </View>
+                </View>
+                <View
+                  style={{
+                    backgroundColor: ghostJourney ? '#A78BFA' : '#EDE9FE',
+                    paddingHorizontal: 10,
+                    paddingVertical: 4,
+                    borderRadius: 999,
+                  }}
+                >
+                  <Text
+                    style={{
+                      fontSize: 11,
+                      fontWeight: '900',
+                      color: ghostJourney ? '#1E1B4B' : '#5B21B6',
+                    }}
+                  >
+                    {ghostJourney ? 'ON' : 'OFF'}
+                  </Text>
+                </View>
+              </Pressable>
+            )}
+
             {/* One-Tap Next Stop Hero Card */}
             {journey.nextStop && (
               <Pressable
@@ -731,6 +829,8 @@ export default function HomeScreen() {
               stopsByWorld={journey.stopsByWorld}
               activeStyle={activeStyle}
               fastTrackOffer={fastTrackOffer}
+              ghostJourneyActive={ghostJourney}
+              ghostClearedPackIds={ghostClearedPackIds}
               onOpenStop={handleOpenStop}
               onAcceptFastTrack={(targetIdx) => {
                 unlockWorldViaFastTrack(targetIdx);

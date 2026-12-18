@@ -83,6 +83,10 @@ interface ProgressState {
   unlockedWorldIndex: number;
   dismissedFastTrackWorld: number;
 
+  // Secret New Game+ Ghost Mode (white-vinyl fade challenge)
+  ghostModeUnlocked: boolean;
+  ghostClearedPackIds: string[];
+
   // FSRS spaced repetition state per wordId
   srsCards: Record<string, CardSRSState>;
 
@@ -92,6 +96,8 @@ interface ProgressState {
   setOnboardingCompleted: (done: boolean) => void;
   unlockWorldViaFastTrack: (targetWorldIndex: number) => void;
   dismissFastTrackOffer: (targetWorldIndex: number) => void;
+  unlockGhostMode: () => void;
+  recordGhostClear: (packId: string) => void;
   toggleSound: () => void;
   setVoiceChoice: (choice: VoiceChoice) => void;
   setSfxLevel: (level: FeedbackLevel) => void;
@@ -157,6 +163,8 @@ export const useProgressStore = create<ProgressState>()(
       hasCompletedOnboarding: false,
       unlockedWorldIndex: 0,
       dismissedFastTrackWorld: -1,
+      ghostModeUnlocked: false,
+      ghostClearedPackIds: [],
       srsCards: {},
 
       setActiveStyle: (style) => set({ activeStyle: style }),
@@ -174,6 +182,16 @@ export const useProgressStore = create<ProgressState>()(
             targetWorldIndex,
           ),
         })),
+      unlockGhostMode: () => set({ ghostModeUnlocked: true }),
+      recordGhostClear: (packId) =>
+        set((state) => {
+          const prev = state.ghostClearedPackIds ?? [];
+          if (prev.includes(packId)) return { ghostModeUnlocked: true };
+          return {
+            ghostModeUnlocked: true,
+            ghostClearedPackIds: [...prev, packId],
+          };
+        }),
       toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
       setVoiceChoice: (voiceChoice) => set({ voiceChoice }),
       setSfxLevel: (sfxLevel) => set({ sfxLevel }),
@@ -463,6 +481,8 @@ export const useProgressStore = create<ProgressState>()(
           stickerBookItems: [],
           unlockedWorldIndex: 0,
           dismissedFastTrackWorld: -1,
+          ghostModeUnlocked: false,
+          ghostClearedPackIds: [],
           srsCards: {},
         }),
 

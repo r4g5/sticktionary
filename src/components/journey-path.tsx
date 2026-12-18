@@ -19,6 +19,8 @@ interface JourneyPathProps {
   stopsByWorld: JourneyStop[][];
   activeStyle: ArtStyleId;
   fastTrackOffer: FastTrackOffer | null;
+  ghostJourneyActive?: boolean;
+  ghostClearedPackIds?: string[];
   onOpenStop: (stop: JourneyStop) => void;
   onAcceptFastTrack: (targetWorldIndex: number) => void;
   onDismissFastTrack: (targetWorldIndex: number) => void;
@@ -120,11 +122,14 @@ export function JourneyPath({
   stopsByWorld,
   activeStyle,
   fastTrackOffer,
+  ghostJourneyActive = false,
+  ghostClearedPackIds = [],
   onOpenStop,
   onAcceptFastTrack,
   onDismissFastTrack,
   onRequestJumpWorld,
 }: JourneyPathProps) {
+  const ghostSet = new Set(ghostClearedPackIds);
   return (
     <View style={{ gap: 22 }}>
       {/* Smart Auto Fast-Track Offer Card */}
@@ -325,6 +330,7 @@ export function JourneyPath({
                 const nextXOffset = nextStopInWorld
                   ? getOffsetForStop(sIdx + 1, nextStopInWorld.isBoss)
                   : 0;
+                const isGhostCleared = ghostSet.has(stop.packId);
                 const heroWord = stop.pack.words[0];
                 const checkpointPreview = stop.isCheckpoint
                   ? [stop.pack.words[0], stop.pack.words[4], stop.pack.words[8]].filter(Boolean)
@@ -333,25 +339,33 @@ export function JourneyPath({
 
                 const ringColor = !stop.unlocked
                   ? '#D6CEC0'
-                  : stop.isGold
-                    ? '#F59E0B'
-                    : stop.isCheckpoint
-                      ? '#4F46E5'
-                      : stop.completed
-                        ? world.accentColor
-                        : stop.isNext
+                  : ghostJourneyActive
+                    ? isGhostCleared
+                      ? '#7C3AED'
+                      : '#A78BFA'
+                    : stop.isGold
+                      ? '#F59E0B'
+                      : stop.isCheckpoint
+                        ? '#4F46E5'
+                        : stop.completed
                           ? world.accentColor
-                          : world.borderColor;
+                          : stop.isNext
+                            ? world.accentColor
+                            : world.borderColor;
 
                 const fillBg = !stop.unlocked
                   ? '#EDE8DE'
-                  : stop.isBoss
-                    ? '#FAF5FF'
-                    : stop.isCheckpoint
-                      ? '#EEF2FF'
-                      : stop.isGold
-                        ? '#FFFBEB'
-                        : COLORS.card;
+                  : ghostJourneyActive
+                    ? isGhostCleared
+                      ? '#EDE9FE'
+                      : '#F5F3FF'
+                    : stop.isBoss
+                      ? '#FAF5FF'
+                      : stop.isCheckpoint
+                        ? '#EEF2FF'
+                        : stop.isGold
+                          ? '#FFFBEB'
+                          : COLORS.card;
 
                 return (
                   <React.Fragment key={stop.packId}>
@@ -480,6 +494,25 @@ export function JourneyPath({
                               }}
                             >
                               <Ionicons name="lock-closed" size={13} color="#FFFFFF" />
+                            </View>
+                          )}
+
+                          {/* Phantom Crown Badge (Ghost Mode Cleared) */}
+                          {stop.unlocked && isGhostCleared && (
+                            <View
+                              style={{
+                                position: 'absolute',
+                                top: -6,
+                                left: -6,
+                                backgroundColor: '#4C1D95',
+                                borderWidth: 1.5,
+                                borderColor: '#FFFFFF',
+                                borderRadius: 999,
+                                paddingHorizontal: 5,
+                                paddingVertical: 2,
+                              }}
+                            >
+                              <Text style={{ fontSize: 11 }}>👻</Text>
                             </View>
                           )}
 
