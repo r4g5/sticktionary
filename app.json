@@ -29,7 +29,13 @@
         }
       ],
       "expo-audio",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "defaultChannel": "sticktionary-reminders"
+        }
+      ]
     ],
     "ios": {
       "supportsTablet": true,

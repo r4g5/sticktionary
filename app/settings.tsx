@@ -14,6 +14,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { TrafficLightRow } from '@/components/traffic-light-row';
+import { syncStudyReminders } from '@/services/notifications';
 import { playPeel } from '@/services/sounds';
 import { hapticImpact, hapticSuccess, hapticTap, playPraise } from '@/services/speech';
 import {
@@ -282,6 +283,18 @@ export default function SettingsScreen() {
             onValueChange={(lvl) => {
               hapticTap();
               setNotificationsCadence(lvl);
+              void syncStudyReminders({
+                cadence: lvl,
+                hour: notificationsHour,
+                requestPermission: lvl > 0,
+              }).then(({ granted }) => {
+                if (lvl > 0 && !granted) {
+                  Alert.alert(
+                    'Notifications Disabled',
+                    'Please allow notifications for Sticktionary in your device Settings to receive study reminders.',
+                  );
+                }
+              });
             }}
             leftLabel="Off"
             rightLabel="Daily"
@@ -302,6 +315,11 @@ export default function SettingsScreen() {
                       onPress={() => {
                         hapticTap();
                         setNotificationsHour(h);
+                        void syncStudyReminders({
+                          cadence: notificationsCadence,
+                          hour: h,
+                          requestPermission: true,
+                        });
                       }}
                       style={{
                         paddingHorizontal: 12,

@@ -11,7 +11,9 @@ import React, { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppErrorBoundary } from '@/components/app-error-boundary';
+import { syncStudyReminders } from '@/services/notifications';
 import { checkAndFetchOtaUpdate } from '@/services/ota-updates';
+import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
 import { FONTS } from '@/theme/typography';
 
@@ -33,6 +35,13 @@ export default function RootLayout() {
 
   useEffect(() => {
     void checkAndFetchOtaUpdate(false);
+    // Silently top up the shuffled local notification queue if permission is already granted
+    const { notificationsCadence, notificationsHour } = useProgressStore.getState();
+    void syncStudyReminders({
+      cadence: notificationsCadence,
+      hour: notificationsHour,
+      requestPermission: false,
+    });
   }, []);
 
   return (
