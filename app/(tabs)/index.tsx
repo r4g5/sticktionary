@@ -23,7 +23,7 @@ import {
 import { resolveStickerImage } from '@/data/style-skins';
 import { getDailyQuests } from '@/engine/daily-quests';
 import { MEDAL_META } from '@/engine/medals';
-import { hapticSuccess, hapticTap } from '@/services/speech';
+import { hapticSuccess, hapticTap, playCallout } from '@/services/speech';
 import { getDueWordIds, todayDateKey } from '@/services/srs';
 import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
@@ -102,10 +102,15 @@ export default function HomeScreen() {
   const handleOpenStop = (stop: JourneyStop) => {
     setLastPlayedPack(stop.packId);
     if (ghostJourney) {
+      playCallout('ghost_start');
       router.push(`/play/${stop.packId}?ghost=1`);
       return;
     }
-    if (stop.isBoss || stop.isCheckpoint || stop.pack.isMegaPile || stop.pack.isCheckpointMix) {
+    if (stop.isBoss || stop.pack.isMegaPile) {
+      playCallout('boss_start');
+      router.push(`/play/${stop.packId}`);
+    } else if (stop.isCheckpoint || stop.pack.isCheckpointMix) {
+      playCallout('checkpoint_start');
       router.push(`/play/${stop.packId}`);
     } else {
       router.push(`/pack/${stop.packId}`);
@@ -124,6 +129,7 @@ export default function HomeScreen() {
       unlockGhostMode();
       setGhostJourney(true);
       hapticSuccess();
+      playCallout('ghost_start');
       Alert.alert(
         '👻 Secret Mode Unlocked!',
         'You discovered Ghost Mode! Stickers appear normal at the start of each round, then fade to pure white vinyl blanks over 3 seconds. Replay any stop to collect Phantom Crowns!',
@@ -835,6 +841,7 @@ export default function HomeScreen() {
               onAcceptFastTrack={(targetIdx) => {
                 unlockWorldViaFastTrack(targetIdx);
                 hapticSuccess();
+                playCallout('fast_track');
               }}
               onDismissFastTrack={(targetIdx) => {
                 dismissFastTrackOffer(targetIdx);

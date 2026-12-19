@@ -27,7 +27,7 @@ import {
   hapticImpact,
   hapticSuccess,
   hapticTap,
-  playPraise,
+  playCallout,
   speakWord,
   stopSpeaking,
 } from '@/services/speech';
@@ -146,7 +146,7 @@ export default function DailyPileScreen() {
   useEffect(() => {
     if (finished) {
       playWin();
-      praiseTimerRef.current = setTimeout(() => playPraise(), 420);
+      praiseTimerRef.current = setTimeout(() => playCallout('daily_win'), 420);
       hapticSuccess();
       const res = recordDailyResult(todayKey, score, bestStreak);
       if (res.usedFreeze) setUsedFreezeNotice(true);

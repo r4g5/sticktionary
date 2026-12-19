@@ -9,6 +9,11 @@ import {
   WORD_AUDIO_MALE,
 } from '@/data/audio-registry';
 import {
+  CALLOUT_AUDIO_FEMALE,
+  CALLOUT_AUDIO_MALE,
+  type CalloutId,
+} from '@/data/callout-audio-registry';
+import {
   EXAMPLE_AUDIO_FEMALE,
   EXAMPLE_AUDIO_MALE,
 } from '@/data/example-audio-registry';
@@ -216,6 +221,15 @@ export function playPraise(voiceOverride?: VoiceChoice): void {
   const gender = pickGender(voiceOverride);
   const list = PRAISE_AUDIO[gender];
   const clip = list[Math.floor(Math.random() * list.length)];
+  if (clip) {
+    void playBundledAudio(clip, 1.0);
+  }
+}
+
+export function playCallout(id: CalloutId, voiceOverride?: VoiceChoice): void {
+  if (!useProgressStore.getState().soundEnabled) return;
+  const gender = pickGender(voiceOverride);
+  const clip = gender === 'female' ? CALLOUT_AUDIO_FEMALE[id] : CALLOUT_AUDIO_MALE[id];
   if (clip) {
     void playBundledAudio(clip, 1.0);
   }

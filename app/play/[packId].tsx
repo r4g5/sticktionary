@@ -28,6 +28,7 @@ import {
   hapticImpact,
   hapticSuccess,
   hapticTap,
+  playCallout,
   playPraise,
   speakWord,
   stopSpeaking,
@@ -231,7 +232,10 @@ export default function PlayPileScreen() {
   useEffect(() => {
     if (!roundFinished || !pack) return;
     playWin();
-    const praiseTimer = setTimeout(() => playPraise(), 420);
+    const praiseTimer = setTimeout(
+      () => (ghostMode ? playCallout('ghost_win') : playPraise()),
+      420,
+    );
     pendingTimersRef.current.push(praiseTimer);
     hapticSuccess();
     const finalElapsed = Date.now() - startTimeRef.current;
@@ -612,6 +616,9 @@ export default function PlayPileScreen() {
                 const next = !ghostMode;
                 setGhostMode(next);
                 setShowModePicker(false);
+                if (next) {
+                  playCallout('ghost_start');
+                }
                 if (boardSize.width > 0 && boardSize.height > 0) {
                   initRound(mode, boardSize.width, boardSize.height);
                 }

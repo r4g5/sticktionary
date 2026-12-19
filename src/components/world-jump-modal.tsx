@@ -6,7 +6,7 @@ import type { JourneyWorld } from '@/data/journey';
 import { getPackById } from '@/data/packs';
 import { resolveStickerImage } from '@/data/style-skins';
 import { playCombo, playMiss, playWin } from '@/services/sounds';
-import { hapticError, hapticSuccess, hapticTap, speakWord } from '@/services/speech';
+import { hapticError, hapticSuccess, hapticTap, playCallout, speakWord } from '@/services/speech';
 import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
 import { FONTS } from '@/theme/typography';
@@ -122,6 +122,7 @@ export function WorldJumpModal({ world, onClose, onUnlocked }: WorldJumpModalPro
         if (nextScore >= PASS_SCORE) {
           playWin();
           hapticSuccess();
+          setTimeout(() => playCallout('world_unlocked'), 380);
         }
       } else {
         setQIndex((i) => i + 1);

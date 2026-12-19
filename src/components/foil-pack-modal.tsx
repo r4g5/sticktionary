@@ -7,7 +7,7 @@ import { getAllLiveWords } from '@/data/packs';
 import { resolveStickerImage } from '@/data/style-skins';
 import type { FoilTier } from '@/engine/daily-quests';
 import { playCombo, playPeel, playStick, playWin } from '@/services/sounds';
-import { hapticImpact, hapticSuccess, hapticTap, playPraise, speakWord } from '@/services/speech';
+import { hapticImpact, hapticSuccess, hapticTap, playCallout, speakWord } from '@/services/speech';
 import { useProgressStore } from '@/store/use-progress-store';
 import { COLORS } from '@/theme/colors';
 import { FONTS } from '@/theme/typography';
@@ -72,7 +72,7 @@ export function FoilPackModal({ visible, onClose }: FoilPackModalProps) {
     const w = wordById.get(result.wordId);
     if (w) {
       setTimeout(() => speakWord(w.word), 320);
-      setTimeout(() => playPraise(), 950);
+      setTimeout(() => playCallout('foil_rip'), 950);
     }
   };
 
