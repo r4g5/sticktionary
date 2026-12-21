@@ -20,7 +20,7 @@ import { getPackById } from '@/data/packs';
 import { resolveStickerImage } from '@/data/style-skins';
 import { findTopHitSticker } from '@/engine/hitmask';
 import { computeRoundMedal, getMedalTargets, MEDAL_META } from '@/engine/medals';
-import { generateStickerPile } from '@/engine/pile-layout';
+import { clampPileToBoard, generateStickerPile } from '@/engine/pile-layout';
 import { maskWordInSentence } from '@/engine/sentence-cloze';
 import { playCombo, playMiss, playPeel, playPickup, playWin } from '@/services/sounds';
 import {
@@ -95,6 +95,7 @@ export default function PlayPileScreen() {
   const [wrongInstanceId, setWrongInstanceId] = useState<string | null>(null);
   const [draggingInstanceId, setDraggingInstanceId] = useState<string | null>(null);
   const [hintWordId, setHintWordId] = useState<string | null>(null);
+  const [canSkip, setCanSkip] = useState(false);
   const [feedbackBanner, setFeedbackBanner] = useState<string | null>(null);
   const [burst, setBurst] = useState<TapBurstEvent | null>(null);
 
@@ -280,10 +281,53 @@ export default function PlayPileScreen() {
     return 1;
   }, [mode, blitzScore, mistakes]);
 
+  // Reveal safety Skip button after 5s on the same target so players can never get stuck
+  useEffect(() => {
+    setCanSkip(false);
+    if (roundFinished || !currentTarget) return;
+    const t = setTimeout(() => setCanSkip(true), 5000);
+    return () => clearTimeout(t);
+  }, [roundFinished, currentTarget, queueIndex]);
+
+  const handleSkipWord = () => {
+    if (!currentTarget || roundFinished) return;
+    hapticTap();
+    setMissesOnWord(0);
+    if (mode === 'blitz') {
+      const remaining = stickers.filter((s) => !s.collected && s.wordId !== currentTarget.id);
+      if (remaining.length > 0) {
+        const nextWord = remaining[Math.floor(Math.random() * remaining.length)].word;
+        setQueue([nextWord]);
+        setQueueIndex(0);
+        speakWord(nextWord.word);
+      }
+      return;
+    }
+    const remainingQueue = queue.slice(queueIndex + 1);
+    if (remainingQueue.length > 0) {
+      const updated = [...queue.slice(0, queueIndex), ...remainingQueue, currentTarget];
+      setQueue(updated);
+      setRevealedWord(null);
+      if (mode !== 'context') {
+        speakWord(updated[queueIndex].word);
+      }
+    } else {
+      maxZRef.current += 1;
+      const topZ = maxZRef.current;
+      setStickers((prev) =>
+        prev.map((s) => (s.wordId === currentTarget.id && !s.collected ? { ...s, zIndex: topZ } : s)),
+      );
+      setHintWordId(null);
+      requestAnimationFrame(() => setHintWordId(currentTarget.id));
+      speakWord(currentTarget.word);
+    }
+  };
+
   const handleBoardLayout = (e: LayoutChangeEvent) => {
     const { width, height } = e.nativeEvent.layout;
     if (Math.abs(width - boardSize.width) > 4 || Math.abs(height - boardSize.height) > 4) {
       setBoardSize({ width, height });
+      setStickers((prev) => (prev.length > 0 ? clampPileToBoard(prev, width, height) : prev));
     }
   };
 
@@ -934,6 +978,28 @@ export default function PlayPileScreen() {
               >
                 {currentTarget ? currentTarget.word.toUpperCase() : 'ALL DONE!'}
               </Text>
+            )}
+
+            {canSkip && !roundFinished && (
+              <Pressable
+                onPress={(e) => {
+                  e.stopPropagation();
+                  handleSkipWord();
+                }}
+                style={({ pressed }) => ({
+                  backgroundColor: '#FEF3C7',
+                  borderWidth: 1,
+                  borderColor: '#F59E0B',
+                  paddingHorizontal: 10,
+                  paddingVertical: 5,
+                  borderRadius: 999,
+                  opacity: pressed ? 0.75 : 1,
+                })}
+              >
+                <Text style={{ fontSize: 11.5, fontWeight: '900', color: '#B45309' }}>
+                  Skip ⏭
+                </Text>
+              </Pressable>
             )}
           </Pressable>
 

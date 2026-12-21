@@ -1,23 +1,62 @@
 import type { PlacedSticker, VocabWord } from '@/types/vocab';
 
+const EDGE_SAFE_PAD = 10;
+
 /**
- * Generates an organic, overlapping sticker pile inside a board of (boardWidth x boardHeight).
- * Uses jittered golden-angle spiral + minimum center-distance enforcement so stickers
- * overlap naturally like a real vinyl sticker pile without completely burying any target.
+ * Computes the axis-aligned half-width and half-height of a rotated rectangle
+ * so stickers stay 100% inside the visible board with zero edge clipping.
+ */
+function rotatedHalfExtents(w: number, h: number, deg: number): { hx: number; hy: number } {
+  const rad = (Math.abs(deg) * Math.PI) / 180;
+  const c = Math.cos(rad);
+  const s = Math.sin(rad);
+  return {
+    hx: (w * c + h * s) / 2,
+    hy: (w * s + h * c) / 2,
+  };
+}
+
+/**
+ * Clamps an existing pile into updated board dimensions (e.g. when a HUD bar mounts
+ * and shrinks the board height) so no sticker can ever sit off-screen.
+ */
+export function clampPileToBoard(
+  pile: PlacedSticker[],
+  boardWidth: number,
+  boardHeight: number,
+): PlacedSticker[] {
+  if (boardWidth <= 0 || boardHeight <= 0) return pile;
+  return pile.map((s) => {
+    const { hx, hy } = rotatedHalfExtents(s.renderWidth, s.renderHeight, s.rotation);
+    const minX = Math.min(boardWidth / 2, hx + EDGE_SAFE_PAD);
+    const maxX = Math.max(boardWidth / 2, boardWidth - hx - EDGE_SAFE_PAD);
+    const minY = Math.min(boardHeight / 2, hy + EDGE_SAFE_PAD);
+    const maxY = Math.max(boardHeight / 2, boardHeight - hy - EDGE_SAFE_PAD);
+    const cx = Math.max(minX, Math.min(maxX, s.cx));
+    const cy = Math.max(minY, Math.min(maxY, s.cy));
+    if (cx === s.cx && cy === s.cy) return s;
+    return { ...s, cx, cy };
+  });
+}
+
+/**
+ * Generates an organic, overlapping sticker pile strictly inside (boardWidth x boardHeight).
+ * Uses jittered golden-angle spiral + minimum center-distance enforcement + per-sticker
+ * rotated bounding-box clamping so every sticker is 100% visible and tappable.
  */
 export function generateStickerPile(
   words: VocabWord[],
   boardWidth: number,
   boardHeight: number,
   options?: {
-    /** Extra distractor copies mixed into the pile (0 = 1 of each word, 1 = 2 of each word, etc.) */
+    /** Extra distractor copies mixed into the pile (1 = 1 of each word, 2 = 2 of each word, etc.) */
     copiesPerWord?: number;
     seed?: number;
   },
 ): PlacedSticker[] {
   const copiesPerWord = options?.copiesPerWord ?? 2;
-  const safeW = Math.max(boardWidth, 300);
-  const safeH = Math.max(boardHeight, 360);
+  const safeW = boardWidth > 0 ? boardWidth : 300;
+  const safeH = boardHeight > 0 ? boardHeight : 360;
 
   // Build shuffled deck of sticker instances
   const deck: { word: VocabWord; copyIndex: number }[] = [];
@@ -33,31 +72,35 @@ export function generateStickerPile(
     [deck[i], deck[j]] = [deck[j], deck[i]];
   }
 
-  // Compute responsive target sticker size based on board area and sticker count
+  // Compute responsive target sticker size based on actual board area and sticker count
   const boardArea = safeW * safeH;
   const idealMaxDim = Math.max(
-    84,
-    Math.min(132, Math.sqrt(boardArea / (deck.length * 1.18))),
+    76,
+    Math.min(126, Math.sqrt(boardArea / (Math.max(1, deck.length) * 1.24))),
   );
 
-  const marginX = idealMaxDim * 0.56;
-  const marginY = idealMaxDim * 0.56;
-  const usableW = Math.max(80, safeW - marginX * 2);
-  const usableH = Math.max(80, safeH - marginY * 2);
-
   // Minimum distance between any two sticker centers so none are 100% buried
-  const minCenterDist = idealMaxDim * 0.58;
+  const minCenterDist = idealMaxDim * 0.56;
 
   const placed: PlacedSticker[] = [];
   const cxBoard = safeW / 2;
   const cyBoard = safeH / 2;
 
   deck.forEach(({ word, copyIndex }, idx) => {
-    const scaleFactor = 0.88 + Math.random() * 0.22;
+    const scaleFactor = 0.88 + Math.random() * 0.18;
     const targetMax = idealMaxDim * scaleFactor;
     const aspect = word.width / word.height;
     const renderWidth = aspect >= 1 ? targetMax : targetMax * aspect;
     const renderHeight = aspect >= 1 ? targetMax / aspect : targetMax;
+    const rotation = (Math.random() - 0.5) * 56; // -28° to +28°
+
+    const { hx, hy } = rotatedHalfExtents(renderWidth, renderHeight, rotation);
+    const minX = Math.min(cxBoard, hx + EDGE_SAFE_PAD);
+    const maxX = Math.max(cxBoard, safeW - hx - EDGE_SAFE_PAD);
+    const minY = Math.min(cyBoard, hy + EDGE_SAFE_PAD);
+    const maxY = Math.max(cyBoard, safeH - hy - EDGE_SAFE_PAD);
+    const usableW = Math.max(10, maxX - minX);
+    const usableH = Math.max(10, maxY - minY);
 
     let bestX = cxBoard;
     let bestY = cyBoard;
@@ -73,18 +116,18 @@ export function generateStickerPile(
         // Golden-angle spiral biased toward a cohesive pile in the middle
         const angle = (idx + a * 0.37) * 2.39996 + (Math.random() - 0.5) * 0.6;
         const t = Math.sqrt((idx + 0.5) / deck.length);
-        const rx = (usableW * 0.5) * (0.2 + 0.82 * t);
-        const ry = (usableH * 0.5) * (0.2 + 0.82 * t);
-        candX = cxBoard + Math.cos(angle) * rx + (Math.random() - 0.5) * 34;
-        candY = cyBoard + Math.sin(angle) * ry + (Math.random() - 0.5) * 34;
+        const rx = (usableW * 0.5) * (0.2 + 0.78 * t);
+        const ry = (usableH * 0.5) * (0.2 + 0.78 * t);
+        candX = cxBoard + Math.cos(angle) * rx + (Math.random() - 0.5) * 28;
+        candY = cyBoard + Math.sin(angle) * ry + (Math.random() - 0.5) * 28;
       } else {
-        // Uniform fallback across the board
-        candX = marginX + Math.random() * usableW;
-        candY = marginY + Math.random() * usableH;
+        // Uniform fallback strictly inside safe bounds
+        candX = minX + Math.random() * usableW;
+        candY = minY + Math.random() * usableH;
       }
 
-      candX = Math.max(marginX, Math.min(safeW - marginX, candX));
-      candY = Math.max(marginY, Math.min(safeH - marginY, candY));
+      candX = Math.max(minX, Math.min(maxX, candX));
+      candY = Math.max(minY, Math.min(maxY, candY));
 
       let nearest = Infinity;
       for (const other of placed) {
@@ -103,8 +146,6 @@ export function generateStickerPile(
         bestY = candY;
       }
     }
-
-    const rotation = (Math.random() - 0.5) * 64; // -32° to +32°
 
     placed.push({
       instanceId: `${word.id}_${copyIndex}_${idx}`,

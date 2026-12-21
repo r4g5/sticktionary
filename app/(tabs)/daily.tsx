@@ -20,7 +20,7 @@ import { getAllLiveWords } from '@/data/packs';
 import { resolveStickerImage } from '@/data/style-skins';
 import { buildDailyShareText } from '@/engine/daily-quests';
 import { findTopHitSticker } from '@/engine/hitmask';
-import { generateStickerPile } from '@/engine/pile-layout';
+import { clampPileToBoard, generateStickerPile } from '@/engine/pile-layout';
 import { playCombo, playMiss, playPeel, playWin } from '@/services/sounds';
 import {
   hapticError,
@@ -89,6 +89,7 @@ export default function DailyPileScreen() {
   const [foilModalOpen, setFoilModalOpen] = useState(false);
   const [timeLeft, setTimeLeft] = useState(DAILY_DURATION_SEC);
   const [wrongId, setWrongId] = useState<string | null>(null);
+  const [canSkip, setCanSkip] = useState(false);
   const [burst, setBurst] = useState<TapBurstEvent | null>(null);
 
   const startTimeRef = useRef<number>(Date.now());
@@ -153,10 +154,40 @@ export default function DailyPileScreen() {
     }
   }, [finished]);
 
+  // Reveal safety Skip button after 5 seconds on the same word so player never gets stuck
+  useEffect(() => {
+    setCanSkip(false);
+    if (!started || finished || !target) return;
+    const t = setTimeout(() => setCanSkip(true), 5000);
+    return () => clearTimeout(t);
+  }, [started, finished, target]);
+
+  const handleSkipTarget = () => {
+    if (!started || finished || !target) return;
+    hapticTap();
+    const remaining = stickers.filter((s) => !s.collected && s.wordId !== target.id);
+    if (remaining.length > 0) {
+      const nextSticker = remaining[Math.floor(Math.random() * remaining.length)];
+      setTarget(nextSticker.word);
+      speakWord(nextSticker.word.word);
+    } else {
+      collectedIdsRef.current.clear();
+      const fresh = generateStickerPile(dailyWords, boardSize.width, boardSize.height, {
+        copiesPerWord: 1,
+      });
+      setStickers(fresh);
+      const next = dailyWords[Math.floor(Math.random() * dailyWords.length)];
+      setTarget(next);
+      if (next) speakWord(next.word);
+    }
+  };
+
   const handleLayout = (e: LayoutChangeEvent) => {
     const { width, height } = e.nativeEvent.layout;
     if (Math.abs(width - boardSize.width) > 4 || Math.abs(height - boardSize.height) > 4) {
       setBoardSize({ width, height });
+      // Re-clamp active pile whenever the board resizes (e.g. prompt bar mounts) so no sticker clips off-screen
+      setStickers((prev) => (prev.length > 0 ? clampPileToBoard(prev, width, height) : prev));
     }
   };
 
@@ -319,9 +350,29 @@ export default function DailyPileScreen() {
                 </Text>
               </Pressable>
 
-              <Text style={{ fontSize: 15, fontWeight: '800', color: COLORS.mint, fontVariant: ['tabular-nums'] }}>
-                {score} pts
-              </Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                {canSkip && !finished && (
+                  <Pressable
+                    onPress={handleSkipTarget}
+                    style={({ pressed }) => ({
+                      backgroundColor: '#FEF3C7',
+                      borderWidth: 1,
+                      borderColor: '#F59E0B',
+                      paddingHorizontal: 9,
+                      paddingVertical: 5,
+                      borderRadius: 999,
+                      opacity: pressed ? 0.75 : 1,
+                    })}
+                  >
+                    <Text style={{ fontSize: 11.5, fontWeight: '900', color: '#B45309' }}>
+                      Skip ⏭
+                    </Text>
+                  </Pressable>
+                )}
+                <Text style={{ fontSize: 15, fontWeight: '800', color: COLORS.mint, fontVariant: ['tabular-nums'] }}>
+                  {score} pts
+                </Text>
+              </View>
             </View>
             <CountdownBar remainingSec={timeLeft} totalSec={DAILY_DURATION_SEC} />
           </View>
