@@ -2,9 +2,11 @@ import { buildWord, type ManifestMap } from '@/data/build-word';
 import type { VocabPack, VocabWord } from '@/types/vocab';
 import emotionsManifestRaw from '../../../assets/stickers/indie-vinyl/emotions-and-feelings/manifest.json';
 import jobsManifestRaw from '../../../assets/stickers/indie-vinyl/jobs-and-uniforms/manifest.json';
+import adjectivesManifestRaw from '../../../assets/stickers/indie-vinyl/visual-adjectives/manifest.json';
 
 const jobsManifest = jobsManifestRaw as ManifestMap;
 const emotionsManifest = emotionsManifestRaw as ManifestMap;
+const adjectivesManifest = adjectivesManifestRaw as ManifestMap;
 
 const JOBS_UNIFORMS_WORDS: VocabWord[] = [
   buildWord(jobsManifest, 'chef', 'Chef', '/ʃef/', 'The smiling chef tasted the sauce with a wooden spoon.', require('../../../assets/stickers/indie-vinyl/jobs-and-uniforms/chef.webp')),
@@ -30,6 +32,18 @@ const EMOTIONS_FEELINGS_WORDS: VocabWord[] = [
   buildWord(emotionsManifest, 'excited', 'Excited', '/ɪkˈsaɪ.tɪd/', 'The kids were excited to open their holiday gifts.', require('../../../assets/stickers/indie-vinyl/emotions-and-feelings/excited.webp')),
 ];
 
+const VISUAL_ADJECTIVES_WORDS: VocabWord[] = [
+  buildWord(adjectivesManifest, 'hot', 'Hot', '/hɒt/', 'Be careful, the soup is still piping hot.', require('../../../assets/stickers/indie-vinyl/visual-adjectives/hot.webp'), 'adjective'),
+  buildWord(adjectivesManifest, 'cold', 'Cold', '/kəʊld/', 'Put on a warm coat because it is freezing cold.', require('../../../assets/stickers/indie-vinyl/visual-adjectives/cold.webp'), 'adjective'),
+  buildWord(adjectivesManifest, 'heavy', 'Heavy', '/ˈhev.i/', 'That metal suitcase is too heavy to lift alone.', require('../../../assets/stickers/indie-vinyl/visual-adjectives/heavy.webp'), 'adjective'),
+  buildWord(adjectivesManifest, 'empty', 'Empty', '/ˈemp.ti/', 'The cookie jar is completely empty now.', require('../../../assets/stickers/indie-vinyl/visual-adjectives/empty.webp'), 'adjective'),
+  buildWord(adjectivesManifest, 'full', 'Full', '/fʊl/', 'She poured the glass until it was full.', require('../../../assets/stickers/indie-vinyl/visual-adjectives/full.webp'), 'adjective'),
+  buildWord(adjectivesManifest, 'wet', 'Wet', '/wet/', 'My shoes got soaked and wet in the rain.', require('../../../assets/stickers/indie-vinyl/visual-adjectives/wet.webp'), 'adjective'),
+  buildWord(adjectivesManifest, 'broken', 'Broken', '/ˈbrəʊ.kən/', 'He glued the broken mug back together.', require('../../../assets/stickers/indie-vinyl/visual-adjectives/broken.webp'), 'adjective'),
+  buildWord(adjectivesManifest, 'dirty', 'Dirty', '/ˈdɜː.ti/', 'Please take off your dirty boots by the door.', require('../../../assets/stickers/indie-vinyl/visual-adjectives/dirty.webp'), 'adjective'),
+  buildWord(adjectivesManifest, 'sharp', 'Sharp', '/ʃɑːp/', 'Use a sharp knife to slice the tomatoes cleanly.', require('../../../assets/stickers/indie-vinyl/visual-adjectives/sharp.webp'), 'adjective'),
+];
+
 export const PEOPLE_PACKS: VocabPack[] = [
   {
     id: 'jobs-and-uniforms',
@@ -52,10 +66,20 @@ export const PEOPLE_PACKS: VocabPack[] = [
     words: EMOTIONS_FEELINGS_WORDS,
   },
   {
+    id: 'visual-adjectives',
+    categoryId: 'people',
+    title: 'Visual Adjectives',
+    subtitle: '9 expressive everyday states & opposites',
+    level: 'A1',
+    accentColor: '#EF4444',
+    availableNow: true,
+    words: VISUAL_ADJECTIVES_WORDS,
+  },
+  {
     id: 'people-mega-pile',
     categoryId: 'people',
     title: 'People & Feelings Mega Pile',
-    subtitle: 'Boss Challenge • All 18 jobs & emotions stickers!',
+    subtitle: 'Boss Challenge • All 27 jobs, feelings & states stickers!',
     level: 'A2',
     accentColor: '#9333EA',
     availableNow: true,
@@ -63,6 +87,7 @@ export const PEOPLE_PACKS: VocabPack[] = [
     words: [
       ...JOBS_UNIFORMS_WORDS,
       ...EMOTIONS_FEELINGS_WORDS,
+      ...VISUAL_ADJECTIVES_WORDS,
     ],
   },
 ];

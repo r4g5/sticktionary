@@ -3,10 +3,12 @@ import type { VocabPack, VocabWord } from '@/types/vocab';
 import deskSchoolManifestRaw from '../../../assets/stickers/indie-vinyl/desk-and-school/manifest.json';
 import gadgetsTechManifestRaw from '../../../assets/stickers/indie-vinyl/gadgets-and-tech/manifest.json';
 import scienceLabManifestRaw from '../../../assets/stickers/indie-vinyl/science-lab/manifest.json';
+import shapesManifestRaw from '../../../assets/stickers/indie-vinyl/shapes-and-patterns/manifest.json';
 
 const deskManifest = deskSchoolManifestRaw as ManifestMap;
 const gadgetsManifest = gadgetsTechManifestRaw as ManifestMap;
 const scienceManifest = scienceLabManifestRaw as ManifestMap;
+const shapesManifest = shapesManifestRaw as ManifestMap;
 
 const DESK_SCHOOL_WORDS: VocabWord[] = [
   buildWord(deskManifest, 'pencil', 'Pencil', '/ˈpen.səl/', 'Sharpen your yellow pencil before the math test.', require('../../../assets/stickers/indie-vinyl/desk-and-school/pencil.webp')),
@@ -44,6 +46,18 @@ const SCIENCE_LAB_WORDS: VocabWord[] = [
   buildWord(scienceManifest, 'dna', 'DNA', '/ˌdiː.enˈeɪ/', 'Every living cell carries genetic instructions in its DNA.', require('../../../assets/stickers/indie-vinyl/science-lab/dna.webp')),
 ];
 
+const SHAPES_PATTERNS_WORDS: VocabWord[] = [
+  buildWord(shapesManifest, 'circle', 'Circle', '/ˈsɜː.kəl/', 'Draw a neat circle using a round lid.', require('../../../assets/stickers/indie-vinyl/shapes-and-patterns/circle.webp')),
+  buildWord(shapesManifest, 'triangle', 'Triangle', '/ˈtraɪ.æŋ.ɡəl/', 'A triangle always has three straight sides.', require('../../../assets/stickers/indie-vinyl/shapes-and-patterns/triangle.webp')),
+  buildWord(shapesManifest, 'square', 'Square', '/skweər/', 'Fold the paper into an exact square.', require('../../../assets/stickers/indie-vinyl/shapes-and-patterns/square.webp')),
+  buildWord(shapesManifest, 'diamond', 'Diamond', '/ˈdaɪə.mənd/', 'The kite is shaped like a bright diamond.', require('../../../assets/stickers/indie-vinyl/shapes-and-patterns/diamond.webp')),
+  buildWord(shapesManifest, 'hexagon', 'Hexagon', '/ˈhek.sə.ɡən/', 'Every cell in a honeycomb is a hexagon.', require('../../../assets/stickers/indie-vinyl/shapes-and-patterns/hexagon.webp')),
+  buildWord(shapesManifest, 'spiral', 'Spiral', '/ˈspaɪə.rəl/', 'The snail shell curves in a tight spiral.', require('../../../assets/stickers/indie-vinyl/shapes-and-patterns/spiral.webp')),
+  buildWord(shapesManifest, 'stripes', 'Stripes', '/straɪps/', 'He wore a navy shirt with bold white stripes.', require('../../../assets/stickers/indie-vinyl/shapes-and-patterns/stripes.webp')),
+  buildWord(shapesManifest, 'checkered', 'Checkered', '/ˈtʃek.əd/', 'They waved a black and white checkered flag.', require('../../../assets/stickers/indie-vinyl/shapes-and-patterns/checkered.webp'), 'adjective'),
+  buildWord(shapesManifest, 'zigzag', 'Zigzag', '/ˈzɪɡ.zæɡ/', 'The mountain path climbed in a sharp zigzag.', require('../../../assets/stickers/indie-vinyl/shapes-and-patterns/zigzag.webp')),
+];
+
 export const SCHOOL_PACKS: VocabPack[] = [
   {
     id: 'desk-and-school',
@@ -77,16 +91,27 @@ export const SCHOOL_PACKS: VocabPack[] = [
     words: SCIENCE_LAB_WORDS,
   },
   {
+    id: 'shapes-and-patterns',
+    categoryId: 'school-office',
+    title: 'Shapes & Patterns',
+    subtitle: '9 core geometry shapes & visual patterns',
+    level: 'A1',
+    accentColor: '#0EA5E9',
+    availableNow: true,
+    words: SHAPES_PATTERNS_WORDS,
+  },
+  {
     id: 'school-mega-pile',
     categoryId: 'school-office',
     title: 'School & Tech Mega Pile',
-    subtitle: 'Boss Challenge • All 27 school & tech stickers at once!',
+    subtitle: 'Boss Challenge • All 36 school, shapes & tech stickers!',
     level: 'B1',
     accentColor: '#9333EA',
     availableNow: true,
     isMegaPile: true,
     words: [
       ...DESK_SCHOOL_WORDS,
+      ...SHAPES_PATTERNS_WORDS,
       ...GADGETS_TECH_WORDS,
       ...SCIENCE_LAB_WORDS,
     ],

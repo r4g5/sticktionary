@@ -8,6 +8,7 @@ import fruitVeg2ManifestRaw from '../../../assets/stickers/indie-vinyl/fruit-and
 import fruitVeg3ManifestRaw from '../../../assets/stickers/indie-vinyl/fruit-and-veg-3/manifest.json';
 import kitchenGearManifestRaw from '../../../assets/stickers/indie-vinyl/kitchen-gear/manifest.json';
 import mealsManifestRaw from '../../../assets/stickers/indie-vinyl/meals-and-street-food/manifest.json';
+import pantryManifestRaw from '../../../assets/stickers/indie-vinyl/supermarket-and-pantry/manifest.json';
 
 const fruitVegManifest = fruitVegManifestRaw as ManifestMap;
 const fruitVeg2Manifest = fruitVeg2ManifestRaw as ManifestMap;
@@ -17,6 +18,7 @@ const mealsManifest = mealsManifestRaw as ManifestMap;
 const kitchenGearManifest = kitchenGearManifestRaw as ManifestMap;
 const dessertsManifest = dessertsManifestRaw as ManifestMap;
 const exoticFruitManifest = exoticFruitManifestRaw as ManifestMap;
+const pantryManifest = pantryManifestRaw as ManifestMap;
 
 const FRUIT_VEG_WORDS: VocabWord[] = [
   buildWord(fruitVegManifest, 'apple', 'Apple', '/ˈæp.əl/', 'She packed a crisp red apple for lunch.', require('../../../assets/stickers/indie-vinyl/fruit-and-veg/apple.webp')),
@@ -114,6 +116,18 @@ const EXOTIC_FRUIT_WORDS: VocabWord[] = [
   buildWord(exoticFruitManifest, 'lychee', 'Lychee', '/ˈliː.tʃiː/', 'Peel the bumpy red shell to reach the sweet lychee.', require('../../../assets/stickers/indie-vinyl/exotic-fruit/lychee.webp')),
 ];
 
+const PANTRY_WORDS: VocabWord[] = [
+  buildWord(pantryManifest, 'yogurt', 'Yogurt', '/ˈjɒɡ.ət/', 'I eat creamy yogurt with berries every morning.', require('../../../assets/stickers/indie-vinyl/supermarket-and-pantry/yogurt.webp')),
+  buildWord(pantryManifest, 'soda', 'Soda', '/ˈsəʊ.də/', 'He poured a cold glass of fizzy orange soda.', require('../../../assets/stickers/indie-vinyl/supermarket-and-pantry/soda.webp')),
+  buildWord(pantryManifest, 'peanutbutter', 'Peanut Butter', '/ˌpiː.nʌt ˈbʌt.ər/', 'She spread smooth peanut butter onto warm toast.', require('../../../assets/stickers/indie-vinyl/supermarket-and-pantry/peanutbutter.webp')),
+  buildWord(pantryManifest, 'jam', 'Jam', '/dʒæm/', 'Homemade strawberry jam tastes great on scones.', require('../../../assets/stickers/indie-vinyl/supermarket-and-pantry/jam.webp')),
+  buildWord(pantryManifest, 'butter', 'Butter', '/ˈbʌt.ər/', 'Melt a little butter in the frying pan first.', require('../../../assets/stickers/indie-vinyl/supermarket-and-pantry/butter.webp')),
+  buildWord(pantryManifest, 'oliveoil', 'Olive Oil', '/ˌɒl.ɪv ˈɔɪl/', 'Drizzle extra virgin olive oil over the salad.', require('../../../assets/stickers/indie-vinyl/supermarket-and-pantry/oliveoil.webp')),
+  buildWord(pantryManifest, 'cereal', 'Cereal', '/ˈsɪə.ri.əl/', 'He poured crunchy cereal into a big bowl.', require('../../../assets/stickers/indie-vinyl/supermarket-and-pantry/cereal.webp')),
+  buildWord(pantryManifest, 'flour', 'Flour', '/flaʊər/', 'Dust the counter with white flour before rolling dough.', require('../../../assets/stickers/indie-vinyl/supermarket-and-pantry/flour.webp')),
+  buildWord(pantryManifest, 'ketchup', 'Ketchup', '/ˈketʃ.ʌp/', 'She squeezed tomato ketchup onto her crispy fries.', require('../../../assets/stickers/indie-vinyl/supermarket-and-pantry/ketchup.webp')),
+];
+
 export const FOOD_PACKS: VocabPack[] = [
   {
     id: 'fruit-and-veg',
@@ -186,6 +200,16 @@ export const FOOD_PACKS: VocabPack[] = [
     words: DESSERTS_SWEETS_WORDS,
   },
   {
+    id: 'supermarket-and-pantry',
+    categoryId: 'food',
+    title: 'Supermarket & Pantry',
+    subtitle: '9 everyday fridge, jar & grocery staples',
+    level: 'A1',
+    accentColor: '#EA580C',
+    availableNow: true,
+    words: PANTRY_WORDS,
+  },
+  {
     id: 'exotic-fruit',
     categoryId: 'food',
     title: 'Exotic Fruit',
@@ -200,7 +224,7 @@ export const FOOD_PACKS: VocabPack[] = [
     id: 'food-mega-pile',
     categoryId: 'food',
     title: 'Food Mega Pile',
-    subtitle: 'Boss Challenge • All 72 food stickers at once!',
+    subtitle: 'Boss Challenge • All 81 food stickers at once!',
     level: 'B1',
     accentColor: '#9333EA',
     availableNow: true,
@@ -213,6 +237,7 @@ export const FOOD_PACKS: VocabPack[] = [
       ...MEALS_WORDS,
       ...KITCHEN_GEAR_WORDS,
       ...DESSERTS_SWEETS_WORDS,
+      ...PANTRY_WORDS,
       ...EXOTIC_FRUIT_WORDS,
     ],
   },

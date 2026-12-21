@@ -1,0 +1,56 @@
+{
+  "coin": {
+    "width": 240,
+    "height": 242,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000001ff000007ffe0001ffff8003ffffc007ffffe00ffffff01ffffff81ffffff83ffffffc3ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc3ffffffc1ffffff81ffffff00ffffff007ffffe003ffffc001ffff80007ffe00001ff00000000000"
+  },
+  "wallet": {
+    "width": 257,
+    "height": 264,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000038000000fc000003ff800007ffc0001fffc0007fffc01ffffff03ffffff87ffffffc7ffffffc7ffffffc7ffffffc7ffffffc7ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc7ffffffc7ffffffc7ffffffc7ffffffc7ffffff83ffffff01fffffe000000000"
+  },
+  "creditcard": {
+    "width": 276,
+    "height": 229,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000003c000001fe00000ffe00003fff0001ffff000fffff003fffff01ffffff83ffffff87ffffff87ffffff87ffffffc7ffffffc7ffffffc7ffffffc3ffffffe3ffffffe3ffffffe3ffffffe1ffffffe1ffffffe1ffffffc1ffffff80fffffc00ffffe000ffff8000fffc00007fe000007f0000003c0000000000000"
+  },
+  "receipt": {
+    "width": 271,
+    "height": 269,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000003f000007ff80007fffc003ffffe007ffffe007fffff007fffff007fffff007fffff007fffff0021ffff0001ffff8001ffff8001ffff8001ffff8001ffff8001ffff8000ffff8000ffffc000ffffc400fffffe00fffffe00fffffe00fffffe007ffffc007ffffc003ffff8003fffc0001ffc00000fc00000000000"
+  },
+  "shoppingcart": {
+    "width": 288,
+    "height": 297,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000001e000003ff00007fff80007fff80007ffff0007ffffe003fffffe00ffffffc0ffffffe0ffffffe07fffffe07fffffe07fffffe07fffffc03fffffc03fffffc03fffffc03fffffc01fffff803ffffc003ffff8007fffff007fffff803fffff807fffff807fffff803e0fff801c07ef000007e0000003c0000000000"
+  },
+  "pricetag": {
+    "width": 235,
+    "height": 295,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000003f8000007fc00000ffe00001ffe00003ffe00003ffc0003fff8001fffe0007fff0000ffff8000ffff8001ffffc001ffffc003ffffc007ffffe007ffffe00fffffc00fffffc01fffff801fffff003fffff003ffffe007ffffe007ffffc007ffffc003ffff8000ffff80001fff000003fe000000fe00000000000"
+  },
+  "cashregister": {
+    "width": 280,
+    "height": 274,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000fe000003ff000003ff000007ff00000fff0000ffff8001ffffc003ffffc007ffffc007ffffe007ffffe007fffff007fffff807fffffc07fffffe07ffffff07ffffff07ffffff07ffffff87ffffffc7ffffffe7ffffffe3ffffffe0ffffffe07fffffe03fffffc00fffff0007fff80003ffc000001e00000000000"
+  },
+  "piggybank": {
+    "width": 274,
+    "height": 253,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000078000000fc000001ff8001e7ffe003fffffb03ffffffc3ffffffe3ffffffe3ffffffe1ffffffe3ffffffc3ffffff83ffffff83ffffff87ffffff87ffffff87ffffff87ffffff87ffffff07ffffff03ffffff01fffffe00fffffe00fffffe007ffffc007ffffc007ffffc003ffe780008fc0000007800000000000"
+  },
+  "coupon": {
+    "width": 275,
+    "height": 216,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000000038000001f8000007ff00003fff0000ffff8003ffff801fffff807fffff81ffffff83ffffff83ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffe3ffffffc3ffffffc1ffffffc1ffffff81fffffe01fffff801ffffc000ffff0000fff80000ffe000001f8000001c0000000000000"
+  }
+}

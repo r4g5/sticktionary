@@ -1,12 +1,16 @@
 import { buildWord, type ManifestMap } from '@/data/build-word';
 import type { VocabPack, VocabWord } from '@/types/vocab';
+import campingManifestRaw from '../../../assets/stickers/indie-vinyl/camping-and-outdoors/manifest.json';
 import dinoManifestRaw from '../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/manifest.json';
+import fantasyManifestRaw from '../../../assets/stickers/indie-vinyl/fantasy-and-fairy-tales/manifest.json';
 import gardenManifestRaw from '../../../assets/stickers/indie-vinyl/garden-and-plants/manifest.json';
 import spaceManifestRaw from '../../../assets/stickers/indie-vinyl/space-and-cosmos/manifest.json';
 
 const gardenManifest = gardenManifestRaw as ManifestMap;
 const spaceManifest = spaceManifestRaw as ManifestMap;
 const dinoManifest = dinoManifestRaw as ManifestMap;
+const campingManifest = campingManifestRaw as ManifestMap;
+const fantasyManifest = fantasyManifestRaw as ManifestMap;
 
 const GARDEN_PLANTS_WORDS: VocabWord[] = [
   buildWord(gardenManifest, 'sunflower', 'Sunflower', '/ˈsʌn.flaʊ.ər/', 'The tall yellow sunflower turned toward the morning sun.', require('../../../assets/stickers/indie-vinyl/garden-and-plants/sunflower.webp')),
@@ -44,6 +48,30 @@ const DINOSAURS_PREHISTORIC_WORDS: VocabWord[] = [
   buildWord(dinoManifest, 'skeleton', 'Skeleton', '/ˈskel.ɪ.tən/', 'A huge dinosaur skeleton stood in the museum hall.', require('../../../assets/stickers/indie-vinyl/dinosaurs-and-prehistoric/skeleton.webp')),
 ];
 
+const CAMPING_OUTDOORS_WORDS: VocabWord[] = [
+  buildWord(campingManifest, 'campfire', 'Campfire', '/ˈkæmp.faɪər/', 'We told stories around the warm crackling campfire.', require('../../../assets/stickers/indie-vinyl/camping-and-outdoors/campfire.webp')),
+  buildWord(campingManifest, 'sleepingbag', 'Sleeping Bag', '/ˈsliː.pɪŋ bæɡ/', 'Zip up your sleeping bag to stay cozy overnight.', require('../../../assets/stickers/indie-vinyl/camping-and-outdoors/sleepingbag.webp')),
+  buildWord(campingManifest, 'firewood', 'Firewood', '/ˈfaɪə.wʊd/', 'They stacked dry firewood beside the cabin.', require('../../../assets/stickers/indie-vinyl/camping-and-outdoors/firewood.webp')),
+  buildWord(campingManifest, 'cooler', 'Cooler', '/ˈkuː.lər/', 'Pack the drinks with ice inside the blue cooler.', require('../../../assets/stickers/indie-vinyl/camping-and-outdoors/cooler.webp')),
+  buildWord(campingManifest, 'thermos', 'Thermos', '/ˈθɜː.məs/', 'Her thermos kept the hot cocoa warm all afternoon.', require('../../../assets/stickers/indie-vinyl/camping-and-outdoors/thermos.webp')),
+  buildWord(campingManifest, 'pocketknife', 'Pocketknife', '/ˈpɒk.ɪt.naɪf/', 'A handy red pocketknife is great for camping trips.', require('../../../assets/stickers/indie-vinyl/camping-and-outdoors/pocketknife.webp')),
+  buildWord(campingManifest, 'marshmallow', 'Marshmallow', '/ˌmɑːʃˈmæl.əʊ/', 'He toasted a fluffy marshmallow on a stick.', require('../../../assets/stickers/indie-vinyl/camping-and-outdoors/marshmallow.webp')),
+  buildWord(campingManifest, 'hikingboots', 'Hiking Boots', '/ˈhaɪ.kɪŋ buːts/', 'Sturdy hiking boots protect your ankles on rocky trails.', require('../../../assets/stickers/indie-vinyl/camping-and-outdoors/hikingboots.webp')),
+  buildWord(campingManifest, 'canteen', 'Canteen', '/kænˈtiːn/', 'Fill your metal canteen with fresh water before hiking.', require('../../../assets/stickers/indie-vinyl/camping-and-outdoors/canteen.webp')),
+];
+
+const FANTASY_WORDS: VocabWord[] = [
+  buildWord(fantasyManifest, 'dragon', 'Dragon', '/ˈdræɡ.ən/', 'The friendly green dragon guarded the mountain cave.', require('../../../assets/stickers/indie-vinyl/fantasy-and-fairy-tales/dragon.webp')),
+  buildWord(fantasyManifest, 'unicorn', 'Unicorn', '/ˈjuː.nɪ.kɔːn/', 'A silver unicorn galloped through the enchanted forest.', require('../../../assets/stickers/indie-vinyl/fantasy-and-fairy-tales/unicorn.webp')),
+  buildWord(fantasyManifest, 'crown', 'Crown', '/kraʊn/', 'The golden crown sparkled with red rubies.', require('../../../assets/stickers/indie-vinyl/fantasy-and-fairy-tales/crown.webp')),
+  buildWord(fantasyManifest, 'sword', 'Sword', '/sɔːd/', 'The hero pulled the legendary sword from the stone.', require('../../../assets/stickers/indie-vinyl/fantasy-and-fairy-tales/sword.webp')),
+  buildWord(fantasyManifest, 'shield', 'Shield', '/ʃiːld/', 'The wooden shield was painted with a golden lion.', require('../../../assets/stickers/indie-vinyl/fantasy-and-fairy-tales/shield.webp')),
+  buildWord(fantasyManifest, 'potion', 'Potion', '/ˈpəʊ.ʃən/', 'A glowing purple potion bubbled inside the glass bottle.', require('../../../assets/stickers/indie-vinyl/fantasy-and-fairy-tales/potion.webp')),
+  buildWord(fantasyManifest, 'treasurechest', 'Treasure Chest', '/ˈtreʒ.ər tʃest/', 'They opened the old treasure chest full of gold.', require('../../../assets/stickers/indie-vinyl/fantasy-and-fairy-tales/treasurechest.webp')),
+  buildWord(fantasyManifest, 'magicwand', 'Magic Wand', '/ˈmædʒ.ɪk wɒnd/', 'She waved her magic wand and stars appeared.', require('../../../assets/stickers/indie-vinyl/fantasy-and-fairy-tales/magicwand.webp')),
+  buildWord(fantasyManifest, 'knight', 'Knight', '/naɪt/', 'The brave knight wore shiny silver armor.', require('../../../assets/stickers/indie-vinyl/fantasy-and-fairy-tales/knight.webp')),
+];
+
 export const GARDEN_SPACE_PACKS: VocabPack[] = [
   {
     id: 'garden-and-plants',
@@ -78,18 +106,41 @@ export const GARDEN_SPACE_PACKS: VocabPack[] = [
     words: DINOSAURS_PREHISTORIC_WORDS,
   },
   {
+    id: 'camping-and-outdoors',
+    categoryId: 'garden-space',
+    title: 'Camping & Outdoors',
+    subtitle: '9 forest trail, campfire & hiking essentials',
+    level: 'A2',
+    accentColor: '#059669',
+    availableNow: true,
+    words: CAMPING_OUTDOORS_WORDS,
+  },
+  {
+    id: 'fantasy-and-fairy-tales',
+    categoryId: 'garden-space',
+    title: 'Fantasy & Fairy Tales',
+    subtitle: '9 magical creatures, castles & storybook relics',
+    level: 'B1',
+    accentColor: '#7C3AED',
+    availableNow: true,
+    isBonusAdvanced: true,
+    words: FANTASY_WORDS,
+  },
+  {
     id: 'garden-space-mega-pile',
     categoryId: 'garden-space',
     title: 'Nature, Space & Dinos Mega Pile',
-    subtitle: 'Boss Challenge • All 27 plant, space & dino stickers!',
+    subtitle: 'Boss Challenge • All 45 nature, camping, space & fantasy stickers!',
     level: 'B1',
     accentColor: '#9333EA',
     availableNow: true,
     isMegaPile: true,
     words: [
       ...GARDEN_PLANTS_WORDS,
+      ...CAMPING_OUTDOORS_WORDS,
       ...SPACE_COSMOS_WORDS,
       ...DINOSAURS_PREHISTORIC_WORDS,
+      ...FANTASY_WORDS,
     ],
   },
 ];

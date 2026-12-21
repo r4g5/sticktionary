@@ -30,7 +30,7 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
   {
     id: 'food',
     title: 'Food & Drink',
-    description: '72 stickers • 7 packs + Exotic Fruit Bonus + Mega Pile',
+    description: '81 stickers • 8 packs + Exotic Fruit Bonus + Mega Pile',
     emoji: '🍎',
     accentColor: '#FF6B4A',
     packIds: FOOD_PACKS.map((p) => p.id),
@@ -62,7 +62,7 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
   {
     id: 'school-office',
     title: 'School & Tech',
-    description: '27 stickers • 2 packs + Science Lab Bonus + Mega Pile',
+    description: '36 stickers • 3 packs + Science Lab Bonus + Mega Pile',
     emoji: '💻',
     accentColor: '#3B82F6',
     packIds: SCHOOL_PACKS.map((p) => p.id),
@@ -70,7 +70,7 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
   {
     id: 'travel',
     title: 'City & Travel',
-    description: '27 stickers • 2 packs + Travel & Adventure Bonus + Mega Pile',
+    description: '54 stickers • 4 packs + 2 Bonus Packs + Mega Pile',
     emoji: '✈️',
     accentColor: '#0EA5E9',
     packIds: TRAVEL_PACKS.map((p) => p.id),
@@ -78,7 +78,7 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
   {
     id: 'hobbies',
     title: 'Hobbies, Sports & Music',
-    description: '27 stickers • 2 packs + Rare Instruments Bonus + Mega Pile',
+    description: '36 stickers • 3 packs + Rare Instruments Bonus + Mega Pile',
     emoji: '🎸',
     accentColor: '#8B5CF6',
     packIds: HOBBIES_PACKS.map((p) => p.id),
@@ -94,7 +94,7 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
   {
     id: 'garden-space',
     title: 'Nature, Space & Dinosaurs',
-    description: '27 stickers • Garden, Space & Dinosaurs + Mega Pile',
+    description: '45 stickers • Garden, Camping, Space, Dinos & Fantasy + Mega Pile',
     emoji: '🦕',
     accentColor: '#10B981',
     packIds: GARDEN_SPACE_PACKS.map((p) => p.id),
@@ -110,7 +110,7 @@ export const VOCAB_CATEGORIES: VocabCategory[] = [
   {
     id: 'people',
     title: 'People, Jobs & Feelings',
-    description: '18 stickers • Jobs & Uniforms + Emotions & Feelings + Mega Pile',
+    description: '27 stickers • Jobs, Emotions & Visual Adjectives + Mega Pile',
     emoji: '🧑‍⚕️',
     accentColor: '#F59E0B',
     packIds: PEOPLE_PACKS.map((p) => p.id),

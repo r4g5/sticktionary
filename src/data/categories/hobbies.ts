@@ -1,12 +1,14 @@
 import { buildWord, type ManifestMap } from '@/data/build-word';
 import type { VocabPack, VocabWord } from '@/types/vocab';
 import musicArtManifestRaw from '../../../assets/stickers/indie-vinyl/music-and-art/manifest.json';
+import partyManifestRaw from '../../../assets/stickers/indie-vinyl/party-and-celebrations/manifest.json';
 import rareInstrumentsManifestRaw from '../../../assets/stickers/indie-vinyl/rare-instruments/manifest.json';
 import sportsGearManifestRaw from '../../../assets/stickers/indie-vinyl/sports-gear/manifest.json';
 
 const sportsManifest = sportsGearManifestRaw as ManifestMap;
 const musicArtManifest = musicArtManifestRaw as ManifestMap;
 const rareManifest = rareInstrumentsManifestRaw as ManifestMap;
+const partyManifest = partyManifestRaw as ManifestMap;
 
 const SPORTS_GEAR_WORDS: VocabWord[] = [
   buildWord(sportsManifest, 'basketball', 'Basketball', '/ˈbɑː.skɪt.bɔːl/', 'He bounced the orange basketball across the court.', require('../../../assets/stickers/indie-vinyl/sports-gear/basketball.webp')),
@@ -44,6 +46,18 @@ const RARE_INSTRUMENTS_WORDS: VocabWord[] = [
   buildWord(rareManifest, 'ukulele', 'Ukulele', '/ˌjuː.kəˈleɪ.li/', 'He learned three cheerful beach songs on a small ukulele.', require('../../../assets/stickers/indie-vinyl/rare-instruments/ukulele.webp')),
 ];
 
+const PARTY_CELEBRATIONS_WORDS: VocabWord[] = [
+  buildWord(partyManifest, 'balloon', 'Balloon', '/bəˈluːn/', 'A bright red balloon floated up to the ceiling.', require('../../../assets/stickers/indie-vinyl/party-and-celebrations/balloon.webp')),
+  buildWord(partyManifest, 'giftbox', 'Gift Box', '/ɡɪft bɒks/', 'She wrapped the gift box with shiny paper.', require('../../../assets/stickers/indie-vinyl/party-and-celebrations/giftbox.webp')),
+  buildWord(partyManifest, 'fireworks', 'Fireworks', '/ˈfaɪə.wɜːks/', 'Colorful fireworks lit up the midnight sky.', require('../../../assets/stickers/indie-vinyl/party-and-celebrations/fireworks.webp')),
+  buildWord(partyManifest, 'partyhat', 'Party Hat', '/ˈpɑː.ti hæt/', 'Everyone wore a silly striped party hat.', require('../../../assets/stickers/indie-vinyl/party-and-celebrations/partyhat.webp')),
+  buildWord(partyManifest, 'confetti', 'Confetti', '/kənˈfet.i/', 'Golden confetti rained down when they won.', require('../../../assets/stickers/indie-vinyl/party-and-celebrations/confetti.webp')),
+  buildWord(partyManifest, 'sparkler', 'Sparkler', '/ˈspɑː.klər/', 'She waved a glowing sparkler in the dark.', require('../../../assets/stickers/indie-vinyl/party-and-celebrations/sparkler.webp')),
+  buildWord(partyManifest, 'streamer', 'Streamer', '/ˈstriː.mər/', 'We hung colorful paper streamers across the room.', require('../../../assets/stickers/indie-vinyl/party-and-celebrations/streamer.webp')),
+  buildWord(partyManifest, 'ribbon', 'Ribbon', '/ˈrɪb.ən/', 'He tied a neat satin ribbon around the present.', require('../../../assets/stickers/indie-vinyl/party-and-celebrations/ribbon.webp')),
+  buildWord(partyManifest, 'pinata', 'Piñata', '/pɪnˈjɑː.tə/', 'Candy spilled out when the piñata broke open.', require('../../../assets/stickers/indie-vinyl/party-and-celebrations/pinata.webp')),
+];
+
 export const HOBBIES_PACKS: VocabPack[] = [
   {
     id: 'sports-gear',
@@ -77,10 +91,20 @@ export const HOBBIES_PACKS: VocabPack[] = [
     words: RARE_INSTRUMENTS_WORDS,
   },
   {
+    id: 'party-and-celebrations',
+    categoryId: 'hobbies',
+    title: 'Party & Celebrations',
+    subtitle: '9 festive birthday & holiday stickers',
+    level: 'A1',
+    accentColor: '#F43F5E',
+    availableNow: true,
+    words: PARTY_CELEBRATIONS_WORDS,
+  },
+  {
     id: 'hobbies-mega-pile',
     categoryId: 'hobbies',
     title: 'Hobbies & Music Mega Pile',
-    subtitle: 'Boss Challenge • All 27 sports, art & music stickers!',
+    subtitle: 'Boss Challenge • All 36 sports, party & music stickers!',
     level: 'B1',
     accentColor: '#9333EA',
     availableNow: true,
@@ -88,6 +112,7 @@ export const HOBBIES_PACKS: VocabPack[] = [
     words: [
       ...SPORTS_GEAR_WORDS,
       ...MUSIC_ART_WORDS,
+      ...PARTY_CELEBRATIONS_WORDS,
       ...RARE_INSTRUMENTS_WORDS,
     ],
   },
