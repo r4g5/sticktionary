@@ -15,7 +15,7 @@ export const ART_STYLES: ArtStyleMeta[] = [
     name: 'Cute Kawaii',
     tagline: 'Pastel charm, warm brown outlines & blushing kawaii faces',
     accentColor: '#F472B6',
-    badgeText: 'Food & Drink Live (72)',
+    badgeText: 'Food + Animals Live (135)',
     unlockStars: 0,
     availableNow: true,
   },

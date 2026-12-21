@@ -91,6 +91,83 @@ const CUTE_KAWAII_SKINS: Record<string, StickerImageAsset> = {
   coconut: require('../../assets/stickers/cute-kawaii/exotic-fruit/coconut.webp'),
   fig: require('../../assets/stickers/cute-kawaii/exotic-fruit/fig.webp'),
   lychee: require('../../assets/stickers/cute-kawaii/exotic-fruit/lychee.webp'),
+
+  // Supermarket & Pantry
+  yogurt: require('../../assets/stickers/cute-kawaii/supermarket-and-pantry/yogurt.webp'),
+  soda: require('../../assets/stickers/cute-kawaii/supermarket-and-pantry/soda.webp'),
+  peanutbutter: require('../../assets/stickers/cute-kawaii/supermarket-and-pantry/peanutbutter.webp'),
+  jam: require('../../assets/stickers/cute-kawaii/supermarket-and-pantry/jam.webp'),
+  butter: require('../../assets/stickers/cute-kawaii/supermarket-and-pantry/butter.webp'),
+  oliveoil: require('../../assets/stickers/cute-kawaii/supermarket-and-pantry/oliveoil.webp'),
+  cereal: require('../../assets/stickers/cute-kawaii/supermarket-and-pantry/cereal.webp'),
+  flour: require('../../assets/stickers/cute-kawaii/supermarket-and-pantry/flour.webp'),
+  ketchup: require('../../assets/stickers/cute-kawaii/supermarket-and-pantry/ketchup.webp'),
+
+  // Pets & Farm
+  dog: require('../../assets/stickers/cute-kawaii/pets-and-farm/dog.webp'),
+  cat: require('../../assets/stickers/cute-kawaii/pets-and-farm/cat.webp'),
+  rabbit: require('../../assets/stickers/cute-kawaii/pets-and-farm/rabbit.webp'),
+  goldfish: require('../../assets/stickers/cute-kawaii/pets-and-farm/goldfish.webp'),
+  parrot: require('../../assets/stickers/cute-kawaii/pets-and-farm/parrot.webp'),
+  cow: require('../../assets/stickers/cute-kawaii/pets-and-farm/cow.webp'),
+  pig: require('../../assets/stickers/cute-kawaii/pets-and-farm/pig.webp'),
+  chicken: require('../../assets/stickers/cute-kawaii/pets-and-farm/chicken.webp'),
+  horse: require('../../assets/stickers/cute-kawaii/pets-and-farm/horse.webp'),
+
+  // Wild & Forest
+  fox: require('../../assets/stickers/cute-kawaii/wild-and-forest/fox.webp'),
+  bear: require('../../assets/stickers/cute-kawaii/wild-and-forest/bear.webp'),
+  owl: require('../../assets/stickers/cute-kawaii/wild-and-forest/owl.webp'),
+  deer: require('../../assets/stickers/cute-kawaii/wild-and-forest/deer.webp'),
+  squirrel: require('../../assets/stickers/cute-kawaii/wild-and-forest/squirrel.webp'),
+  wolf: require('../../assets/stickers/cute-kawaii/wild-and-forest/wolf.webp'),
+  hedgehog: require('../../assets/stickers/cute-kawaii/wild-and-forest/hedgehog.webp'),
+  raccoon: require('../../assets/stickers/cute-kawaii/wild-and-forest/raccoon.webp'),
+  frog: require('../../assets/stickers/cute-kawaii/wild-and-forest/frog.webp'),
+
+  // Safari & Zoo
+  lion: require('../../assets/stickers/cute-kawaii/safari-and-zoo/lion.webp'),
+  elephant: require('../../assets/stickers/cute-kawaii/safari-and-zoo/elephant.webp'),
+  giraffe: require('../../assets/stickers/cute-kawaii/safari-and-zoo/giraffe.webp'),
+  zebra: require('../../assets/stickers/cute-kawaii/safari-and-zoo/zebra.webp'),
+  monkey: require('../../assets/stickers/cute-kawaii/safari-and-zoo/monkey.webp'),
+  tiger: require('../../assets/stickers/cute-kawaii/safari-and-zoo/tiger.webp'),
+  penguin: require('../../assets/stickers/cute-kawaii/safari-and-zoo/penguin.webp'),
+  kangaroo: require('../../assets/stickers/cute-kawaii/safari-and-zoo/kangaroo.webp'),
+  panda: require('../../assets/stickers/cute-kawaii/safari-and-zoo/panda.webp'),
+
+  // Ocean & Bugs
+  whale: require('../../assets/stickers/cute-kawaii/ocean-and-bugs/whale.webp'),
+  octopus: require('../../assets/stickers/cute-kawaii/ocean-and-bugs/octopus.webp'),
+  shark: require('../../assets/stickers/cute-kawaii/ocean-and-bugs/shark.webp'),
+  turtle: require('../../assets/stickers/cute-kawaii/ocean-and-bugs/turtle.webp'),
+  crab: require('../../assets/stickers/cute-kawaii/ocean-and-bugs/crab.webp'),
+  butterfly: require('../../assets/stickers/cute-kawaii/ocean-and-bugs/butterfly.webp'),
+  bee: require('../../assets/stickers/cute-kawaii/ocean-and-bugs/bee.webp'),
+  ladybug: require('../../assets/stickers/cute-kawaii/ocean-and-bugs/ladybug.webp'),
+  snail: require('../../assets/stickers/cute-kawaii/ocean-and-bugs/snail.webp'),
+
+  // Weather & Sky
+  sun: require('../../assets/stickers/cute-kawaii/weather-and-sky/sun.webp'),
+  rainbow: require('../../assets/stickers/cute-kawaii/weather-and-sky/rainbow.webp'),
+  cloud: require('../../assets/stickers/cute-kawaii/weather-and-sky/cloud.webp'),
+  lightning: require('../../assets/stickers/cute-kawaii/weather-and-sky/lightning.webp'),
+  snowflake: require('../../assets/stickers/cute-kawaii/weather-and-sky/snowflake.webp'),
+  tornado: require('../../assets/stickers/cute-kawaii/weather-and-sky/tornado.webp'),
+  moon: require('../../assets/stickers/cute-kawaii/weather-and-sky/moon.webp'),
+  volcano: require('../../assets/stickers/cute-kawaii/weather-and-sky/volcano.webp'),
+  comet: require('../../assets/stickers/cute-kawaii/weather-and-sky/comet.webp'),
+
+  // Exotic Wildlife
+  flamingo: require('../../assets/stickers/cute-kawaii/exotic-wildlife/flamingo.webp'),
+  chameleon: require('../../assets/stickers/cute-kawaii/exotic-wildlife/chameleon.webp'),
+  toucan: require('../../assets/stickers/cute-kawaii/exotic-wildlife/toucan.webp'),
+  platypus: require('../../assets/stickers/cute-kawaii/exotic-wildlife/platypus.webp'),
+  sloth: require('../../assets/stickers/cute-kawaii/exotic-wildlife/sloth.webp'),
+  peacock: require('../../assets/stickers/cute-kawaii/exotic-wildlife/peacock.webp'),
+  jellyfish: require('../../assets/stickers/cute-kawaii/exotic-wildlife/jellyfish.webp'),
+  seahorse: require('../../assets/stickers/cute-kawaii/exotic-wildlife/seahorse.webp'),
+  axolotl: require('../../assets/stickers/cute-kawaii/exotic-wildlife/axolotl.webp'),
 };
 
 /**
