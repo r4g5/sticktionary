@@ -168,6 +168,39 @@ const CUTE_KAWAII_SKINS: Record<string, StickerImageAsset> = {
   jellyfish: require('../../assets/stickers/cute-kawaii/exotic-wildlife/jellyfish.webp'),
   seahorse: require('../../assets/stickers/cute-kawaii/exotic-wildlife/seahorse.webp'),
   axolotl: require('../../assets/stickers/cute-kawaii/exotic-wildlife/axolotl.webp'),
+
+  // Everyday Wear
+  shirt: require('../../assets/stickers/cute-kawaii/everyday-wear/shirt.webp'),
+  jeans: require('../../assets/stickers/cute-kawaii/everyday-wear/jeans.webp'),
+  dress: require('../../assets/stickers/cute-kawaii/everyday-wear/dress.webp'),
+  jacket: require('../../assets/stickers/cute-kawaii/everyday-wear/jacket.webp'),
+  sweater: require('../../assets/stickers/cute-kawaii/everyday-wear/sweater.webp'),
+  shorts: require('../../assets/stickers/cute-kawaii/everyday-wear/shorts.webp'),
+  skirt: require('../../assets/stickers/cute-kawaii/everyday-wear/skirt.webp'),
+  socks: require('../../assets/stickers/cute-kawaii/everyday-wear/socks.webp'),
+  sneakers: require('../../assets/stickers/cute-kawaii/everyday-wear/sneakers.webp'),
+
+  // Accessories & Cold Gear
+  hat: require('../../assets/stickers/cute-kawaii/weather-and-accessories/hat.webp'),
+  scarf: require('../../assets/stickers/cute-kawaii/weather-and-accessories/scarf.webp'),
+  gloves: require('../../assets/stickers/cute-kawaii/weather-and-accessories/gloves.webp'),
+  boots: require('../../assets/stickers/cute-kawaii/weather-and-accessories/boots.webp'),
+  sunglasses: require('../../assets/stickers/cute-kawaii/weather-and-accessories/sunglasses.webp'),
+  watch: require('../../assets/stickers/cute-kawaii/weather-and-accessories/watch.webp'),
+  umbrella: require('../../assets/stickers/cute-kawaii/weather-and-accessories/umbrella.webp'),
+  belt: require('../../assets/stickers/cute-kawaii/weather-and-accessories/belt.webp'),
+  backpack: require('../../assets/stickers/cute-kawaii/weather-and-accessories/backpack.webp'),
+
+  // Parts of Clothing
+  zipper: require('../../assets/stickers/cute-kawaii/parts-of-clothing/zipper.webp'),
+  button: require('../../assets/stickers/cute-kawaii/parts-of-clothing/button.webp'),
+  collar: require('../../assets/stickers/cute-kawaii/parts-of-clothing/collar.webp'),
+  pocket: require('../../assets/stickers/cute-kawaii/parts-of-clothing/pocket.webp'),
+  sleeve: require('../../assets/stickers/cute-kawaii/parts-of-clothing/sleeve.webp'),
+  shoelace: require('../../assets/stickers/cute-kawaii/parts-of-clothing/shoelace.webp'),
+  buckle: require('../../assets/stickers/cute-kawaii/parts-of-clothing/buckle.webp'),
+  hood: require('../../assets/stickers/cute-kawaii/parts-of-clothing/hood.webp'),
+  heel: require('../../assets/stickers/cute-kawaii/parts-of-clothing/heel.webp'),
 };
 
 /**

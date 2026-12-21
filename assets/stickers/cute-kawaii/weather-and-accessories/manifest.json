@@ -1,0 +1,56 @@
+{
+  "hat": {
+    "width": 286,
+    "height": 236,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000070000001f800000fff00003fff80007fffe000fffff001fffff801fffff803fffffc03fffffc03fffffc07fffffe07fffffe07fffffe07fffffe07fffffe07fffffe07fffffe0ffffffe0ffffffe1ffffffe1ffffffe3ffffffc7ffffff07fffffe07fffffc07f3fffc07e07ff803801ff0000007e0000000000"
+  },
+  "scarf": {
+    "width": 248,
+    "height": 286,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000007ffe0003ffffc00ffffff01ffffff83ffffff83ffffffc3ffffffc3ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc3ffffffc1ffffff80ffffff00ffffff81ffffff81ffffffc1ffffffc3fff7ffc3fff7ffe3fff7ffe3fff7ffe7ffe3ffc7ffe3ff03ffe3f800ffe080001fc000000000000"
+  },
+  "gloves": {
+    "width": 292,
+    "height": 217,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000003a001c007f00fe00ff81ff01ff81ff81ff81ff83ff81ffc3ff81ffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc3ffffffc1ffffff81ffffff81ffffff81ffffff80ffffff00ffffff00ffffff007ffffe007ffffe007ffffe007ffffe007fe7fe003fc3fc003e007c000000000"
+  },
+  "boots": {
+    "width": 278,
+    "height": 241,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000001ff0fe007fffff80ffffffc0ffffffe1ffffffe1ffffffe1ffffffe1ffffffe0ffffffe0ffffffe0ffffffe07fffffc07fffffc07fffffc07fffffc0ffffffc0ffffffc1ffffffc3ffffffc3ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc7ffffff83ffffff01ff9ffe003c07f8000000000"
+  },
+  "sunglasses": {
+    "width": 304,
+    "height": 139,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000080000103fe007fc7ff81ffe7ffc3ffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc1ffffff81ffe7ff83ffe7ffc3ffe7ffc3ffe7ffc3ffc3ffc3ffc3ffc3ff81ffc3ff81ffc3ff00ffc0800001000000000"
+  },
+  "watch": {
+    "width": 220,
+    "height": 274,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000fff80003fffc0007fffe000fffff001fffff003fffff807fffffc0ffffffc0ffffffe1ffffffe3ffffffe3ffffffc7ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffe1ffffffc1ffffff80ffffff80ffffff80ffffff007fffff001ffffe001ffffe000ffffc0007fff80003fff0000000000"
+  },
+  "umbrella": {
+    "width": 289,
+    "height": 282,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000180000003c000001ff800007ffe0001ffff8003ffffc007ffffe00ffffff01ffffff81ffffff83ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe71fbdf8e00c3c3000003c0000003c0000003c0000003c0000003c0000003c000001fc000001fc000001fc000001fc000001fc000000f800000000000"
+  },
+  "belt": {
+    "width": 276,
+    "height": 199,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000001ff80000ffff0003ffffc00ffffff01ffffff83ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc1ffffff80ffffff003ffffe001ffff80007fff00003ff000001fe00000000000"
+  },
+  "backpack": {
+    "width": 268,
+    "height": 280,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000007e00000fff70001ffffc003ffffe003fffff003fffff003fffff807fffff80ffffff80ffffff81ffffff81ffffffc1ffffffc1ffffffc1ffffffc3ffffffc3ffffffe7ffffffe7ffffffc7ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffff03fffffe03fffffc01fffffc00fffff0001fffc0000000000"
+  }
+}
