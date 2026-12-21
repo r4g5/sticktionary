@@ -1,0 +1,56 @@
+{
+  "car": {
+    "width": 311,
+    "height": 225,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000007fc00001fff00003fff80007fffc0007fffc000ffffe000ffffe001fffff003fffff003fffff003fffff003fffff807fffff80ffffffc1ffffffc3ffffffe3ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc7ffffffc7ffffffc7ffffff83ffffc701ffff8001f1ff0000401f0000000e00000000000"
+  },
+  "bus": {
+    "width": 299,
+    "height": 233,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000007fff8003fffff007fffff80ffffff81ffffffc1ffffffc1ffffffc3ffffffe3ffffffe3ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffe3ffffffe3ffffffe3ffffffe3ffffffe3ffffffe7ffffffe7ffffffc7ffffff83ffffff81ffff8f00ffff8000781f8000000f00000000000"
+  },
+  "bicycle": {
+    "width": 271,
+    "height": 247,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000003c0000007e3f00007e7f80003fff8000ffff8003fff70003ffe0f003ffc7f803ffc7f803ffc7ff03ffe7ff83ffe3ffc3fff3ffc1fffbffe0ffffffe1ffffffe1ffffffe3ffffffe7ffffffe7ffffffe7ffffffe7ffffffc7ffffffc7ffcfffc7ffcfff87ff8fff03ff833e03ff000001ff000000fc0000000000000"
+  },
+  "train": {
+    "width": 274,
+    "height": 297,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000003c000001ff800003ffc00007ffc0000fffc0000fffc0000fff00000ffffe000fffffc01fffffe01fffffe01fffffe01fffffc07fffffc0ffffffc1ffffffc3ffffffc3ffffffc3ffffffc3ffffffe3ffffffe3ffffffe3ffffffe7ffffffe7ffffffc7ffffff87ffffff87ffffff03ffffe001ff9c00000000000"
+  },
+  "airplane": {
+    "width": 312,
+    "height": 210,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000000070000000f8000000f8000001f8001feff8007ffff83efffff83ffffff87ffffff07ffffff83ffffffc3ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7fffffe07fffffc03fffffc03fffffe03ffffff01ffffff81ffffff81ffffff80ffffff807fffff803fffff003f8fe0001c0fc000000700000000000"
+  },
+  "boat": {
+    "width": 255,
+    "height": 293,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000001e0000003f8000003ff800003ff800007ff00000ffc00003ff800007ffc0000fffe0001ffff0001ffff8003ffffc007ffffc007ffffe00ffffff00ffffff01ffffff81ffffffc7ffffffc7ffffff87ffffffe7ffffffe7ffffffe3ffffffe3ffffffc1ffffffc1ffffff80ffffff007ffffc001fffe0000000000"
+  },
+  "taxi": {
+    "width": 309,
+    "height": 239,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000003f0000007f8000007f800001fff00007fff8000ffffc000ffffe001ffffe001ffffe003fffff007fffff007fffff807fffffc1ffffffc3ffffffe3ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc7ffffff87ffffff83ffffcf01ffff0000f3ff0000603f0000001e00000000000"
+  },
+  "motorcycle": {
+    "width": 263,
+    "height": 268,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000e0000001f0078001f00f8001ff8fc000ffffc001ffff8003ffff0003ffff8003ffff80003ffffc007fe7ff007fefff00ffffff00ffffff80ffffffc1ffffffe1ffefffe1ffefffe3ffefffe7ffffffe7ffffffe7ffffffc7ffffff87ffffff87ffffff87ff7cff07fe003e07fe000003fc000001f80000000000000"
+  },
+  "helicopter": {
+    "width": 286,
+    "height": 254,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000001f800f801ff6ffc01fffffc01fffff801fffff007fffff807fffffdc7ffffffc7ffffffe07fffffe0ffffffe0ffffffe1ffffffc1ffffffc1ffffffc3ffffffc3ffffffc3fffff183ffffe003ffffe001ffffe001ffffc000ffffc001fffff003fffff803fffff003fffff001f1ffc00001fe000000f800000000000"
+  }
+}

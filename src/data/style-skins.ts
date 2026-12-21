@@ -278,6 +278,39 @@ const CUTE_KAWAII_SKINS: Record<string, StickerImageAsset> = {
   prism: require('../../assets/stickers/cute-kawaii/science-lab/prism.webp'),
   fossil: require('../../assets/stickers/cute-kawaii/science-lab/fossil.webp'),
   dna: require('../../assets/stickers/cute-kawaii/science-lab/dna.webp'),
+
+  // Vehicles
+  car: require('../../assets/stickers/cute-kawaii/vehicles/car.webp'),
+  bus: require('../../assets/stickers/cute-kawaii/vehicles/bus.webp'),
+  bicycle: require('../../assets/stickers/cute-kawaii/vehicles/bicycle.webp'),
+  train: require('../../assets/stickers/cute-kawaii/vehicles/train.webp'),
+  airplane: require('../../assets/stickers/cute-kawaii/vehicles/airplane.webp'),
+  boat: require('../../assets/stickers/cute-kawaii/vehicles/boat.webp'),
+  taxi: require('../../assets/stickers/cute-kawaii/vehicles/taxi.webp'),
+  motorcycle: require('../../assets/stickers/cute-kawaii/vehicles/motorcycle.webp'),
+  helicopter: require('../../assets/stickers/cute-kawaii/vehicles/helicopter.webp'),
+
+  // Around Town
+  bridge: require('../../assets/stickers/cute-kawaii/around-town/bridge.webp'),
+  fountain: require('../../assets/stickers/cute-kawaii/around-town/fountain.webp'),
+  bench: require('../../assets/stickers/cute-kawaii/around-town/bench.webp'),
+  mailbox: require('../../assets/stickers/cute-kawaii/around-town/mailbox.webp'),
+  lighthouse: require('../../assets/stickers/cute-kawaii/around-town/lighthouse.webp'),
+  tent: require('../../assets/stickers/cute-kawaii/around-town/tent.webp'),
+  castle: require('../../assets/stickers/cute-kawaii/around-town/castle.webp'),
+  skyscraper: require('../../assets/stickers/cute-kawaii/around-town/skyscraper.webp'),
+  signpost: require('../../assets/stickers/cute-kawaii/around-town/signpost.webp'),
+
+  // Shopping & Money
+  coin: require('../../assets/stickers/cute-kawaii/shopping-and-money/coin.webp'),
+  wallet: require('../../assets/stickers/cute-kawaii/shopping-and-money/wallet.webp'),
+  creditcard: require('../../assets/stickers/cute-kawaii/shopping-and-money/creditcard.webp'),
+  receipt: require('../../assets/stickers/cute-kawaii/shopping-and-money/receipt.webp'),
+  shoppingcart: require('../../assets/stickers/cute-kawaii/shopping-and-money/shoppingcart.webp'),
+  pricetag: require('../../assets/stickers/cute-kawaii/shopping-and-money/pricetag.webp'),
+  cashregister: require('../../assets/stickers/cute-kawaii/shopping-and-money/cashregister.webp'),
+  piggybank: require('../../assets/stickers/cute-kawaii/shopping-and-money/piggybank.webp'),
+  coupon: require('../../assets/stickers/cute-kawaii/shopping-and-money/coupon.webp'),
 };
 
 /**
