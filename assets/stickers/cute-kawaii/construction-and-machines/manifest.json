@@ -1,0 +1,56 @@
+{
+  "crane": {
+    "width": 280,
+    "height": 282,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000380000007e000000ffc00003fff00007fffe001fffff807ffffff07ffffff87ffffffc7ffffffe7ffffffe7ffffffe7fffc1f03fff81f01dff81f001ff01f000ff01f000ff01f000ff01f000ff01f000ff01f000ff01f000ff01e000ff004000ff000000ff000001ff800003ff800003ffc00003ff800000000000"
+  },
+  "excavator": {
+    "width": 292,
+    "height": 266,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000003c0000003e0000007f0000007f800000ffc00000ffe00000fff00000fffffc01ffffff01ffffff01ffffff01ffffff03ffffff07ffffff87ffffffc3ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc3ffffffe007ffffe00fffffe00fffffe007ffffe007ffffc003e7ff000003f8000000000"
+  },
+  "bulldozer": {
+    "width": 285,
+    "height": 245,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000003ffc00007fff0000ffff0000ffff00007fff00007fff0007ffff0007ffff0007ffff0007ffff0007ffff8007ffffc00fffffc00fffffc01fffffc1ffffffc1ffffffc1ffffffc1ffffffe3ffffffe3ffffffe3ffffffe3ffffffe3ffffffe7ffffffc7ffffff87fffffc03ffffe0003ff8000001e000000000000"
+  },
+  "forklift": {
+    "width": 281,
+    "height": 235,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000001cc3f8003fffff003fffff803fffff803fffff803fffff803fffff803fffff803fffff803fffff803fffff803fffff807fffffc07fffffe0ffffffe0ffffffe0ffffffe0ffffffe0ffffffe0ffffffe0ffffffe0ffffffe0ffffffe0ffffffe3ffffffe7ffffffe7fffff7c7ffffc0007fdfc0003e0f80000000000"
+  },
+  "hardhat": {
+    "width": 283,
+    "height": 232,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000003f800000ffe00001fff00007fff8000ffffc001ffffe001ffffe003fffff007fffff007fffff807fffff80ffffff80ffffffc0ffffffc0ffffffc0ffffffc1ffffffc1ffffffe1ffffffe3ffffffe3ffffffe7ffffffe7ffffffe7ffffffc7ffffff07fffffc03fffff000ffffc0003fff000003fc00000000000"
+  },
+  "trafficcone": {
+    "width": 240,
+    "height": 272,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000007e000000ff000001ff000001ff800001ff800003ffc00003ffc00003ffc00007ffe00007ffe00007ffe0000ffff0000ffff0000ffff0001ffff8001ffff8003ffff8003ffffc003ffffc00ffffff03ffffffc7ffffffe7ffffffe7ffffffe7ffffffe1ffffff807ffffe001ffff80003ffc00000ff00000000000"
+  },
+  "cementmixer": {
+    "width": 282,
+    "height": 246,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000001ff80000fffc0001fffc0007fffc0007fffc000ffffc03fffffe0ffffffe1ffffffe1ffffffe1ffffffc7ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc7ffffffc7ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc7ffffffc7ffffff81ffff8f81ffff0000707f0000003e00000000000"
+  },
+  "dumptruck": {
+    "width": 291,
+    "height": 233,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000003ff000003fff80003fffc0003fffff807fffffc0ffffffc0ffffffe1ffffffe1ffffffe3ffffffe3ffffffe7ffffffc7ffffffc3ffffff83ffffff87ffffff87ffffffc7ffffffc7ffffffc7ffffffc7ffffff87ffffff87ffffff87ffffff87ffffff83ffffbf01ffff8e00f87f0000207f0000003e00000000000"
+  },
+  "wheelbarrow": {
+    "width": 282,
+    "height": 243,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000001c0000007c000000fc1e0000fc3e000ff87e00fffffe07fffffc3ffffff07fffffe07fffffe07fffffc07fffffc03fffffc01fffff801fffff800fffff800fffff0007ffff0007fffe0007fffe0007fffe000ffffe001ffffe001ffffe003fff7e001ff83c000ff818000ff8000007f0000003e0000000000000"
+  }
+}

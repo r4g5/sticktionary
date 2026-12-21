@@ -1,0 +1,56 @@
+{
+  "basketball": {
+    "width": 256,
+    "height": 256,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000001ff800007ffe0001ffff8003ffffc007ffffe00ffffff01ffffff81ffffff83ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc1ffffff81ffffff80ffffff007ffffe003ffffc001ffff80007ffe00001ff80000000000"
+  },
+  "football": {
+    "width": 256,
+    "height": 256,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000001ff800007ffe0001ffff8003ffffc007ffffe00ffffff01ffffff81ffffff83ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc1ffffff81ffffff80ffffff007ffffe003ffffc001ffff80007ffe00001ff80000000000"
+  },
+  "tennis": {
+    "width": 214,
+    "height": 287,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000003ff00001fffc0003ffff000fffff801fffffc01fffffc03fffffe07fffffe07fffffe07fffffe07fffffe07fffffe07fffffc07fffffc07fffff807fffff003ffffe003ffffc003ffff8003fffe0003fffc0007ffff000fffffc00ff3ffc01ff7ffe03fe7ffe07fc3ffe07f83ffc03f81ff801f007f0000000000"
+  },
+  "skateboard": {
+    "width": 290,
+    "height": 224,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000001f0000007f800000ffc00001ffe00003ffe0000fffe0001fffe0007fffe000ffffe003ffffe007ffffe01fffffc03fffff81ffffff83ffffffc7ffffffc7ffffffc7ffffffc7ffffcf87ffff0f87fffe0303fff80001fff80000fff80000fff80000fff800003bf8000001f8000001f0000000f000000000000"
+  },
+  "helmet": {
+    "width": 262,
+    "height": 271,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000ffc00007fff0001ffffc003ffffe007fffff00ffffff80ffffffc1ffffffc1ffffffc3ffffffe3ffffffe3ffffffe7ffffffe7ffffffe7ffffffe7ffffffe1ffffffe07fffffe07fffffc07fffffc03fffff803fffff001ffffe001ffffc000ffff0000fffe00007ffc00003ff800001ff0000003e00000000000"
+  },
+  "trophy": {
+    "width": 278,
+    "height": 269,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000007ffe0001ffff8003ffffc01ffffff83ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc1ffffff80ffffff007ffffe003ffffc003ffffc001ffff80001ff800000ff0000007e000000ff000003ffc00007ffe00007ffe00007ffe00007ffe00007ffe00001ff80000000000"
+  },
+  "dumbbell": {
+    "width": 292,
+    "height": 172,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000001c0038003e007c007f00fe00ff00ff01ff00ff81ff00ff81ff81ff83ff81ffc3ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc3ffffffc3ff81ffc1ff81ff81ff00ff81ff00ff80ff00ff007f00fe003e007c001c0038000000000"
+  },
+  "surfboard": {
+    "width": 154,
+    "height": 283,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000ff000003ffc0000ffff0001ffff8003ffffc007ffffe00ffffff01ffffff81ffffff83ffffffc3ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc3ffffffc3ffffffc1ffffff81ffffff80ffffff00ffffff007ffffe007ffffe003ffffc001ffff8000ffff0000000000"
+  },
+  "whistle": {
+    "width": 288,
+    "height": 194,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000000e0000039f00000fff80001fff80003fffc0007fffe0007ffff000fffff801fffff801fffffc03fffffc07fffffc0ffffffe0ffffffe1ffffffe3ffffffe3ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ff8fffc1ff013fc07e001f803e001f000c000e000000000"
+  }
+}

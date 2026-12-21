@@ -311,6 +311,83 @@ const CUTE_KAWAII_SKINS: Record<string, StickerImageAsset> = {
   cashregister: require('../../assets/stickers/cute-kawaii/shopping-and-money/cashregister.webp'),
   piggybank: require('../../assets/stickers/cute-kawaii/shopping-and-money/piggybank.webp'),
   coupon: require('../../assets/stickers/cute-kawaii/shopping-and-money/coupon.webp'),
+
+  // Beach & Summer
+  seashell: require('../../assets/stickers/cute-kawaii/beach-and-summer/seashell.webp'),
+  sandcastle: require('../../assets/stickers/cute-kawaii/beach-and-summer/sandcastle.webp'),
+  beachball: require('../../assets/stickers/cute-kawaii/beach-and-summer/beachball.webp'),
+  flipflops: require('../../assets/stickers/cute-kawaii/beach-and-summer/flipflops.webp'),
+  sunscreen: require('../../assets/stickers/cute-kawaii/beach-and-summer/sunscreen.webp'),
+  beachumbrella: require('../../assets/stickers/cute-kawaii/beach-and-summer/beachumbrella.webp'),
+  palmtree: require('../../assets/stickers/cute-kawaii/beach-and-summer/palmtree.webp'),
+  starfish: require('../../assets/stickers/cute-kawaii/beach-and-summer/starfish.webp'),
+  lifebuoy: require('../../assets/stickers/cute-kawaii/beach-and-summer/lifebuoy.webp'),
+
+  // Travel & Adventure
+  suitcase: require('../../assets/stickers/cute-kawaii/airport-and-adventure/suitcase.webp'),
+  passport: require('../../assets/stickers/cute-kawaii/airport-and-adventure/passport.webp'),
+  map: require('../../assets/stickers/cute-kawaii/airport-and-adventure/map.webp'),
+  binoculars: require('../../assets/stickers/cute-kawaii/airport-and-adventure/binoculars.webp'),
+  ticket: require('../../assets/stickers/cute-kawaii/airport-and-adventure/ticket.webp'),
+  anchor: require('../../assets/stickers/cute-kawaii/airport-and-adventure/anchor.webp'),
+  snorkel: require('../../assets/stickers/cute-kawaii/airport-and-adventure/snorkel.webp'),
+  lantern: require('../../assets/stickers/cute-kawaii/airport-and-adventure/lantern.webp'),
+  hammock: require('../../assets/stickers/cute-kawaii/airport-and-adventure/hammock.webp'),
+
+  // Construction & Machines
+  crane: require('../../assets/stickers/cute-kawaii/construction-and-machines/crane.webp'),
+  excavator: require('../../assets/stickers/cute-kawaii/construction-and-machines/excavator.webp'),
+  bulldozer: require('../../assets/stickers/cute-kawaii/construction-and-machines/bulldozer.webp'),
+  forklift: require('../../assets/stickers/cute-kawaii/construction-and-machines/forklift.webp'),
+  hardhat: require('../../assets/stickers/cute-kawaii/construction-and-machines/hardhat.webp'),
+  trafficcone: require('../../assets/stickers/cute-kawaii/construction-and-machines/trafficcone.webp'),
+  cementmixer: require('../../assets/stickers/cute-kawaii/construction-and-machines/cementmixer.webp'),
+  dumptruck: require('../../assets/stickers/cute-kawaii/construction-and-machines/dumptruck.webp'),
+  wheelbarrow: require('../../assets/stickers/cute-kawaii/construction-and-machines/wheelbarrow.webp'),
+
+  // Sports Gear
+  basketball: require('../../assets/stickers/cute-kawaii/sports-gear/basketball.webp'),
+  football: require('../../assets/stickers/cute-kawaii/sports-gear/football.webp'),
+  tennis: require('../../assets/stickers/cute-kawaii/sports-gear/tennis.webp'),
+  skateboard: require('../../assets/stickers/cute-kawaii/sports-gear/skateboard.webp'),
+  helmet: require('../../assets/stickers/cute-kawaii/sports-gear/helmet.webp'),
+  trophy: require('../../assets/stickers/cute-kawaii/sports-gear/trophy.webp'),
+  dumbbell: require('../../assets/stickers/cute-kawaii/sports-gear/dumbbell.webp'),
+  surfboard: require('../../assets/stickers/cute-kawaii/sports-gear/surfboard.webp'),
+  whistle: require('../../assets/stickers/cute-kawaii/sports-gear/whistle.webp'),
+
+  // Music & Art
+  guitar: require('../../assets/stickers/cute-kawaii/music-and-art/guitar.webp'),
+  piano: require('../../assets/stickers/cute-kawaii/music-and-art/piano.webp'),
+  drum: require('../../assets/stickers/cute-kawaii/music-and-art/drum.webp'),
+  violin: require('../../assets/stickers/cute-kawaii/music-and-art/violin.webp'),
+  microphone: require('../../assets/stickers/cute-kawaii/music-and-art/microphone.webp'),
+  palette: require('../../assets/stickers/cute-kawaii/music-and-art/palette.webp'),
+  paintbrush: require('../../assets/stickers/cute-kawaii/music-and-art/paintbrush.webp'),
+  easel: require('../../assets/stickers/cute-kawaii/music-and-art/easel.webp'),
+  trumpet: require('../../assets/stickers/cute-kawaii/music-and-art/trumpet.webp'),
+
+  // Party & Celebrations
+  balloon: require('../../assets/stickers/cute-kawaii/party-and-celebrations/balloon.webp'),
+  giftbox: require('../../assets/stickers/cute-kawaii/party-and-celebrations/giftbox.webp'),
+  fireworks: require('../../assets/stickers/cute-kawaii/party-and-celebrations/fireworks.webp'),
+  partyhat: require('../../assets/stickers/cute-kawaii/party-and-celebrations/partyhat.webp'),
+  confetti: require('../../assets/stickers/cute-kawaii/party-and-celebrations/confetti.webp'),
+  sparkler: require('../../assets/stickers/cute-kawaii/party-and-celebrations/sparkler.webp'),
+  streamer: require('../../assets/stickers/cute-kawaii/party-and-celebrations/streamer.webp'),
+  ribbon: require('../../assets/stickers/cute-kawaii/party-and-celebrations/ribbon.webp'),
+  pinata: require('../../assets/stickers/cute-kawaii/party-and-celebrations/pinata.webp'),
+
+  // Rare Instruments
+  accordion: require('../../assets/stickers/cute-kawaii/rare-instruments/accordion.webp'),
+  harp: require('../../assets/stickers/cute-kawaii/rare-instruments/harp.webp'),
+  banjo: require('../../assets/stickers/cute-kawaii/rare-instruments/banjo.webp'),
+  saxophone: require('../../assets/stickers/cute-kawaii/rare-instruments/saxophone.webp'),
+  xylophone: require('../../assets/stickers/cute-kawaii/rare-instruments/xylophone.webp'),
+  tambourine: require('../../assets/stickers/cute-kawaii/rare-instruments/tambourine.webp'),
+  bagpipes: require('../../assets/stickers/cute-kawaii/rare-instruments/bagpipes.webp'),
+  cello: require('../../assets/stickers/cute-kawaii/rare-instruments/cello.webp'),
+  ukulele: require('../../assets/stickers/cute-kawaii/rare-instruments/ukulele.webp'),
 };
 
 /**
