@@ -1,0 +1,56 @@
+{
+  "trex": {
+    "width": 284,
+    "height": 301,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000001fe000007ff80001fffc0001fffe0003ffff0007ffffc007ffffc007ffffe007ffffe007ffffe007ffffe007ffffe007ffffc003ffffc003ffff8003ffff0307fffc078ffffe07ffffff07ffffff07fffffe03fffffc03fffff801fffff800fffff8007ffff8000ffffc000ffffc0007fbf80003f0e0000000000"
+  },
+  "triceratops": {
+    "width": 279,
+    "height": 307,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000003c0000007e00003ffff8003ffffc003ffffc007ffffc01ffffff03ffffffc7ffffffc7ffffffc3ffffffc3ffffff83ffffff87ffffffc7ffffffe7ffffffe3ffffffc1ffffff807ffffe007ffff8003ffffcc00fffffe00fffffe07fffffe07fffffe0ffffffc0ffffff807fffff007ffffc001ffff8000000000"
+  },
+  "stegosaurus": {
+    "width": 313,
+    "height": 254,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000001c0000003e0000003e000007fff00007fff0000ffff8000ffff8000ffff8003ffffc00fffffe01fffffe01fffffe03fffffe03fffffe03ffffff87ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc3ffffff81ffffff007ffffc001ffff8003ffff8001ffff8001ffdf00000f800000000000"
+  },
+  "pterodactyl": {
+    "width": 314,
+    "height": 258,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000f0000001fc000001fe000000ffc00000ffe000007ff000007ff8003e7ff803ff7ffc07fffffc07fffffc07fffffc07fffffc01ffffff00ffffff80ffffff807fffffc07fffffc03fffffe00fffffe03fffffe07fffffe07fffffe07fffffe03fff18000ffe00000ffe00000ffc000007f80000023800000000000"
+  },
+  "mammoth": {
+    "width": 311,
+    "height": 298,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000f4000007fe000007ff00000fff80007fffd000fffffc01fffffe03fffffe03ffffff07ffffff07ffffff87ffffff87ffffff83ffffff81fffffe01fffffe00fffffe007fffff007fffff00ffffff00ffffffe0ffffffe0ffffffe0ffffffe00fffff000ffffe000ffffe000ffffe000ffffe0003bf38000000000"
+  },
+  "sabertooth": {
+    "width": 268,
+    "height": 290,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000001f0007803fffffe03fffffe07ffffff07ffffff07ffffff03ffffff03fffffe03fffffc03fffffc03fffffc07fffffe07fffffe07fffffe07fffffe07fffffe03fffffc01fffffbc0fffff3e03fffffe03fffffe03fffffe03fffffe03fffffe03fffffc03fffff803fffff003ffffc003ffffc000f7ff0000000000"
+  },
+  "amber": {
+    "width": 248,
+    "height": 277,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000ff000003ffc00007fff0001ffff8003ffffc007ffffe00ffffff00ffffff81ffffff81ffffff83ffffffc3ffffffc3ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc1ffffff81ffffff80ffffff007ffffe003ffffc000ffff00001ff80000000000"
+  },
+  "footprint": {
+    "width": 271,
+    "height": 277,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000007f800001ffe00007fff8001ffffc003ffffe007fffff00ffffff80ffffffc1ffffffc1ffffffc1ffffffc3ffffffc3ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc1ffffff81ffffff80ffffff007ffffe003ffffc0007ffe000007f80000000000"
+  },
+  "skeleton": {
+    "width": 271,
+    "height": 251,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000007ff80001fffc0003fffe0007ffff0007ffff800fffffc03fffffe07fffffe1ffffffe1ffffffe3ffffffe3ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc3ffffffc3ffffffc07fffff807fffff007ffffe00fffffe00fffffc007ffff8007fff80003ff800000fc000000000000"
+  }
+}

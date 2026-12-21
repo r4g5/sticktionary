@@ -388,6 +388,61 @@ const CUTE_KAWAII_SKINS: Record<string, StickerImageAsset> = {
   bagpipes: require('../../assets/stickers/cute-kawaii/rare-instruments/bagpipes.webp'),
   cello: require('../../assets/stickers/cute-kawaii/rare-instruments/cello.webp'),
   ukulele: require('../../assets/stickers/cute-kawaii/rare-instruments/ukulele.webp'),
+
+  // Garden & Flowers
+  sunflower: require('../../assets/stickers/cute-kawaii/garden-and-plants/sunflower.webp'),
+  rose: require('../../assets/stickers/cute-kawaii/garden-and-plants/rose.webp'),
+  cactus: require('../../assets/stickers/cute-kawaii/garden-and-plants/cactus.webp'),
+  tulip: require('../../assets/stickers/cute-kawaii/garden-and-plants/tulip.webp'),
+  daisy: require('../../assets/stickers/cute-kawaii/garden-and-plants/daisy.webp'),
+  acorn: require('../../assets/stickers/cute-kawaii/garden-and-plants/acorn.webp'),
+  leaf: require('../../assets/stickers/cute-kawaii/garden-and-plants/leaf.webp'),
+  pinecone: require('../../assets/stickers/cute-kawaii/garden-and-plants/pinecone.webp'),
+  clover: require('../../assets/stickers/cute-kawaii/garden-and-plants/clover.webp'),
+
+  // Camping & Outdoors
+  campfire: require('../../assets/stickers/cute-kawaii/camping-and-outdoors/campfire.webp'),
+  sleepingbag: require('../../assets/stickers/cute-kawaii/camping-and-outdoors/sleepingbag.webp'),
+  firewood: require('../../assets/stickers/cute-kawaii/camping-and-outdoors/firewood.webp'),
+  cooler: require('../../assets/stickers/cute-kawaii/camping-and-outdoors/cooler.webp'),
+  thermos: require('../../assets/stickers/cute-kawaii/camping-and-outdoors/thermos.webp'),
+  pocketknife: require('../../assets/stickers/cute-kawaii/camping-and-outdoors/pocketknife.webp'),
+  marshmallow: require('../../assets/stickers/cute-kawaii/camping-and-outdoors/marshmallow.webp'),
+  hikingboots: require('../../assets/stickers/cute-kawaii/camping-and-outdoors/hikingboots.webp'),
+  canteen: require('../../assets/stickers/cute-kawaii/camping-and-outdoors/canteen.webp'),
+
+  // Space & Cosmos
+  rocket: require('../../assets/stickers/cute-kawaii/space-and-cosmos/rocket.webp'),
+  astronaut: require('../../assets/stickers/cute-kawaii/space-and-cosmos/astronaut.webp'),
+  satellite: require('../../assets/stickers/cute-kawaii/space-and-cosmos/satellite.webp'),
+  planet: require('../../assets/stickers/cute-kawaii/space-and-cosmos/planet.webp'),
+  asteroid: require('../../assets/stickers/cute-kawaii/space-and-cosmos/asteroid.webp'),
+  ufo: require('../../assets/stickers/cute-kawaii/space-and-cosmos/ufo.webp'),
+  rover: require('../../assets/stickers/cute-kawaii/space-and-cosmos/rover.webp'),
+  nebula: require('../../assets/stickers/cute-kawaii/space-and-cosmos/nebula.webp'),
+  eclipse: require('../../assets/stickers/cute-kawaii/space-and-cosmos/eclipse.webp'),
+
+  // Dinosaurs & Prehistoric
+  trex: require('../../assets/stickers/cute-kawaii/dinosaurs-and-prehistoric/trex.webp'),
+  triceratops: require('../../assets/stickers/cute-kawaii/dinosaurs-and-prehistoric/triceratops.webp'),
+  stegosaurus: require('../../assets/stickers/cute-kawaii/dinosaurs-and-prehistoric/stegosaurus.webp'),
+  pterodactyl: require('../../assets/stickers/cute-kawaii/dinosaurs-and-prehistoric/pterodactyl.webp'),
+  mammoth: require('../../assets/stickers/cute-kawaii/dinosaurs-and-prehistoric/mammoth.webp'),
+  sabertooth: require('../../assets/stickers/cute-kawaii/dinosaurs-and-prehistoric/sabertooth.webp'),
+  amber: require('../../assets/stickers/cute-kawaii/dinosaurs-and-prehistoric/amber.webp'),
+  footprint: require('../../assets/stickers/cute-kawaii/dinosaurs-and-prehistoric/footprint.webp'),
+  skeleton: require('../../assets/stickers/cute-kawaii/dinosaurs-and-prehistoric/skeleton.webp'),
+
+  // Fantasy & Fairy Tales
+  dragon: require('../../assets/stickers/cute-kawaii/fantasy-and-fairy-tales/dragon.webp'),
+  unicorn: require('../../assets/stickers/cute-kawaii/fantasy-and-fairy-tales/unicorn.webp'),
+  crown: require('../../assets/stickers/cute-kawaii/fantasy-and-fairy-tales/crown.webp'),
+  sword: require('../../assets/stickers/cute-kawaii/fantasy-and-fairy-tales/sword.webp'),
+  shield: require('../../assets/stickers/cute-kawaii/fantasy-and-fairy-tales/shield.webp'),
+  potion: require('../../assets/stickers/cute-kawaii/fantasy-and-fairy-tales/potion.webp'),
+  treasurechest: require('../../assets/stickers/cute-kawaii/fantasy-and-fairy-tales/treasurechest.webp'),
+  magicwand: require('../../assets/stickers/cute-kawaii/fantasy-and-fairy-tales/magicwand.webp'),
+  knight: require('../../assets/stickers/cute-kawaii/fantasy-and-fairy-tales/knight.webp'),
 };
 
 /**
