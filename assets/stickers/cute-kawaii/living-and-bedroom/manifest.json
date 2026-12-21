@@ -1,0 +1,56 @@
+{
+  "sofa": {
+    "width": 312,
+    "height": 213,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000007ffe0001ffff8003ffffc007ffffe007ffffe00ffffff00ffffff00ffffff00ffffff00ffffff81ffffff83ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc1ffffff81ffffff80e0000700e00007000000000"
+  },
+  "bed": {
+    "width": 302,
+    "height": 276,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000073f00000fffcc000ffffe000ffffe000ffffe000ffffe000ffffe000ffffe000ffffe001ffffe007ffffe00fffffe03fffffe0ffffffe1ffffffe3ffffffe3ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc7fffffc03fffff803ffffe003ffffc001c7ff0000007e0000003e0000001e00000000000"
+  },
+  "lamp": {
+    "width": 197,
+    "height": 276,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000ffff0001ffff8003ffffc007ffffe007ffffe007ffffe00ffffff00ffffff01ffffff81ffffff83ffffffc3ffffffc7ffffffe7ffffffe7ffffffe3ffffffc0ffffff0003fff80003fffc0003fffc0007fffc0007fff00007ffe00007ffe0001ffff8003ffffc003ffffc003ffffc001ffff80007ffe0000000000"
+  },
+  "chair": {
+    "width": 228,
+    "height": 289,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000001fffc001ffffe003ffffe007ffffe007fffff007fffff007ffffe007ffffe003ffffc003ffffc001ffffc001ffffe000fffff000fffffe00ffffff80ffffffe1ffffffe0ffffffe0ffffffe0ffffffe0ffffffc1ffffffc1ffffefe1fbffefe1fbf7c7e1fbf007e0f3f007e003f003c003f0000001e000000000000"
+  },
+  "pillow": {
+    "width": 269,
+    "height": 250,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000007c0000007fff8000fffff380ffffffe0ffffffe0ffffffe0ffffffe0ffffffe0ffffffe1ffffffc1ffffffc1ffffffc1ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffff83ffffff87ffffff87ffffff87ffffff07ffffff07ffffff03ffffff0007ffff0000ffff0000001e000000000"
+  },
+  "clock": {
+    "width": 229,
+    "height": 293,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000003ffc0000ffff0001ffff8007fffff01ffffff81ffffff83ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc1ffffff83ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc3ffffffc1ffffff80ffffff007ffffe007ffffe007ffffe007ffffe007c3c3e000000000"
+  },
+  "rug": {
+    "width": 306,
+    "height": 178,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000ff800007fff0001ffff8003ffffe007fffff00ffffff01ffffff83ffffffc3ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc3ffffffc3ffffffc1ffffff81ffffff80ffffff007ffffe001ffff8000ffff00000ff00000000000"
+  },
+  "bookshelf": {
+    "width": 245,
+    "height": 279,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000007fffffe1ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc7ffffff07c0001e000000000"
+  },
+  "candle": {
+    "width": 227,
+    "height": 278,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000003c0000003e0000007e0000007f000000ff000000ff000007ffe0001ffff8003ffffe007ffffe007ffffe007ffffe007ffffe007ffffe007ffffe007ffffe007ffffe007ffffe007ffffe007ffffe00ffffff03ffffffc7ffffffe7ffffffe7ffffffe3ffffffc1ffffff807ffffe003ffffc0007ffe0000000000"
+  }
+}

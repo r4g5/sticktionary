@@ -1,0 +1,56 @@
+{
+  "hammer": {
+    "width": 268,
+    "height": 265,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000001fe000007ff80000fffe0000ffff0000ffff80007fffc0003fffe00003ffe00003ffe00007fffc0007fffe000ffffe001ffffe003ffffe007ffbfe00ffe3fc01ffe1f803ffc0f007ff80000fff00001ffe00001ffe00003ffc00007ff800007ff000007ff000007fe000007fc000003f8000001f00000000000000"
+  },
+  "wrench": {
+    "width": 271,
+    "height": 272,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000007c000001fe000003fe000003fc000007f9e00007f1e00007ffe00007ffe0000fffe0001fffe0003fffc0007fffc000ffff8001fffe0003ffe00007ffc0001fff8000ffff0001fffe0003fffc0007fff80007fff00007ffe00007ffe00007cfe000079fe000003fc000007fc000007f8000003e0000000000000"
+  },
+  "screwdriver": {
+    "width": 254,
+    "height": 268,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000003f000000ff800001ffc00003ffe00007ffe0000fffe0001fffe0003fffe0003fffe0003fffc0007fff80007fff0003fffe0007fffc0007fff80007fff00007ffc00003ff000007ff00000ffe00001ffc00003f8000007f000001fe000003fc000003f8000007f8000007f0000007e0000003800000000000000"
+  },
+  "saw": {
+    "width": 267,
+    "height": 264,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000000e0000001f0000007f800000ffc00001ffe00003ffe00007ffe0000fffc0003fffc0007fff8000ffff0001fffe0007fffc001ffff8003ffff8007ffff000ffffe001ffffc003ffff8007ffff0007ffff0007fffe0003fffc0001fff80001fff00000ffe000007f8000007f0000007e0000003c0000000000000"
+  },
+  "ladder": {
+    "width": 256,
+    "height": 275,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000007ff00001ffff8001ffffc001ffffc001ffffc001ffff8001ffffc003ffffc003ffffc003ffffe007ffffe007ffffe007fffff007fffff00ffffff00ffffff00ffffff81ffffff81ffffff81ffffffc3ffffffc3ffffffc3ffffffc3ffffffe7ffffc7e7e3ff87e7e1fc03e7c1fc018001f8000000f000000000000"
+  },
+  "flashlight": {
+    "width": 267,
+    "height": 236,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000001e0000007f800000ff800001ffc00003ffe0001fffe0003fffe0007fffe000ffffe003ffffe03fffffe07fffffc0ffffff81ffffff03fffffc07fffff807fffff007ffffe007ffffc007ffff8007fffe0007fffe0007fffc0003fffc0003fff80001fff80000fff000007fe000003fc000001f0000000000000"
+  },
+  "padlock": {
+    "width": 202,
+    "height": 268,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000001ff800007ffe0001ffff8003ffffc003ffffc007ffffe007f81fe00ff00ff00ff00ff00ff00ff00ffffff03ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc1ffffff803ffffc000000000"
+  },
+  "drill": {
+    "width": 281,
+    "height": 267,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000003ffe0001ffff8007ffffc03fffffe07fffffe3ffffffe7ffffffe7ffffffe7ffffffe0ffffffe07fffffe01fffffc001ffff80007ffe00001ff800001ffc00001ffc000007fc000007fc000003fc00001ffe00003ffe00007fff00007fff0000ffff0000ffff0000ffff00007fff00007ffe00001ff8000000000"
+  },
+  "paintroller": {
+    "width": 230,
+    "height": 267,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000ffffe001fffffe03ffffff83ffffff87ffffffc7ffffffc7ffffffc7ffffffe7ffffffe7ffffffe3ffffffe1ffffffe0ffffffe000ffffe0003fffc0007fff8000fffc0001ff000003fc000003fe000003fc000003fc000003fc000003fc000007fc000007fc000007fc000007fc000003f8000001f000000000000"
+  }
+}

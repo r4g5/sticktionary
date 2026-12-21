@@ -1,0 +1,56 @@
+{
+  "toothbrush": {
+    "width": 249,
+    "height": 287,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000000f0000001f8000001fe000007ff00001fff80001fffc0003fffe0003fffe0003fffe0007fffe0007fffe0003fffc0003fff80003fff00007ffe0000fff80003fff0000fff80001ffe00007ffc0000fffc0001fff80003fff00003ffe00007ffe00007ffc00007ff800007ff000003fc000001f80000000000000"
+  },
+  "soap": {
+    "width": 258,
+    "height": 219,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000e0000001f0000001f03e0003f1ff801fffffc03fffffe03ffffff07ffffff87ffffff87ffffff87ffffffc7ffffffc7ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffe3ffffffe3ffffffe3ffffffe1ffffffe1ffffffc0ffffff80fffffc007fff3c003ffc00000fe000000000000"
+  },
+  "towel": {
+    "width": 258,
+    "height": 222,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000001ff000007fffc000fffff803fffffc0ffffffc1ffffffe3ffffffe3ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc7ffffff83ffffff03fffffc00fffff80007fff000001fc0000000000"
+  },
+  "comb": {
+    "width": 263,
+    "height": 256,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000001f8000003fc000007ff00000fff80001fffc0003fffc0007fffe000ffffe000ffffe001ffffe003ffffc003ffff8007ffff0007fffe0007fffc000ffffc001ffff8001ffff0003fffe000ffffe001ffffc003ffdf8003ff870007ff000007ff000007fe000007fe000007fc000003f8000001f00000000000000"
+  },
+  "mirror": {
+    "width": 187,
+    "height": 290,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000003ffc0000ffff0003ffffc007ffffe00ffffff01ffffff83ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc1ffffff80ffffff007ffffe003ffffc000ffff00001ffc00001ff800001ff800001ffc00003ffc00003ffc00003ffc00001ff800000ff00000000000"
+  },
+  "bathtub": {
+    "width": 285,
+    "height": 254,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000070000000f8000000f804000ff80e000ff39fe01ff7fff01ffffff00ffffff00fffffe01ffffff83ffffffc7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc3ffffff81ffffff81ffffff81ffffff81ffffff80ffffff00ffffff007ffffe007ffffe003ffffc003ffffc003e007c001c0038000000000"
+  },
+  "shampoo": {
+    "width": 166,
+    "height": 283,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000003fffc0007ffff8007ffffc007ffff8003ffff0007ffe0000ffff0000ffff0003ffffc00ffffff01ffffff83ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc3ffffffc1ffffff803ffffc000000000"
+  },
+  "sponge": {
+    "width": 246,
+    "height": 248,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000001f0000003f8000003f807ffe3f80ffffff81ffffffc1ffffffe1ffffffe3ffffffe3ffffffc7ffffff83ffffff83ffffff83ffffffc3ffffffc7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc1ffffffc1ffffffc1ffffffe1ffffffe3ffffffc7ffffffc7ffffff87ffffff87c7ffff01807e20000000000"
+  },
+  "hairdryer": {
+    "width": 266,
+    "height": 239,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000001e0018001f83ff803fffffe03ffffff87ffffff87ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc181ffffc0007fff80001fff00001ffc00001ff000001ff000001ff000001ff000003fe000003fe000003fe000003fe000003fc000001fc000000f80000000000"
+  }
+}

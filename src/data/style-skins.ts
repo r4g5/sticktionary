@@ -201,6 +201,83 @@ const CUTE_KAWAII_SKINS: Record<string, StickerImageAsset> = {
   buckle: require('../../assets/stickers/cute-kawaii/parts-of-clothing/buckle.webp'),
   hood: require('../../assets/stickers/cute-kawaii/parts-of-clothing/hood.webp'),
   heel: require('../../assets/stickers/cute-kawaii/parts-of-clothing/heel.webp'),
+
+  // Living & Bedroom
+  sofa: require('../../assets/stickers/cute-kawaii/living-and-bedroom/sofa.webp'),
+  bed: require('../../assets/stickers/cute-kawaii/living-and-bedroom/bed.webp'),
+  lamp: require('../../assets/stickers/cute-kawaii/living-and-bedroom/lamp.webp'),
+  chair: require('../../assets/stickers/cute-kawaii/living-and-bedroom/chair.webp'),
+  pillow: require('../../assets/stickers/cute-kawaii/living-and-bedroom/pillow.webp'),
+  clock: require('../../assets/stickers/cute-kawaii/living-and-bedroom/clock.webp'),
+  rug: require('../../assets/stickers/cute-kawaii/living-and-bedroom/rug.webp'),
+  bookshelf: require('../../assets/stickers/cute-kawaii/living-and-bedroom/bookshelf.webp'),
+  candle: require('../../assets/stickers/cute-kawaii/living-and-bedroom/candle.webp'),
+
+  // Bathroom & Self-Care
+  toothbrush: require('../../assets/stickers/cute-kawaii/bathroom-and-care/toothbrush.webp'),
+  soap: require('../../assets/stickers/cute-kawaii/bathroom-and-care/soap.webp'),
+  towel: require('../../assets/stickers/cute-kawaii/bathroom-and-care/towel.webp'),
+  comb: require('../../assets/stickers/cute-kawaii/bathroom-and-care/comb.webp'),
+  mirror: require('../../assets/stickers/cute-kawaii/bathroom-and-care/mirror.webp'),
+  bathtub: require('../../assets/stickers/cute-kawaii/bathroom-and-care/bathtub.webp'),
+  shampoo: require('../../assets/stickers/cute-kawaii/bathroom-and-care/shampoo.webp'),
+  sponge: require('../../assets/stickers/cute-kawaii/bathroom-and-care/sponge.webp'),
+  hairdryer: require('../../assets/stickers/cute-kawaii/bathroom-and-care/hairdryer.webp'),
+
+  // Tools & DIY
+  hammer: require('../../assets/stickers/cute-kawaii/tools-and-diy/hammer.webp'),
+  wrench: require('../../assets/stickers/cute-kawaii/tools-and-diy/wrench.webp'),
+  screwdriver: require('../../assets/stickers/cute-kawaii/tools-and-diy/screwdriver.webp'),
+  saw: require('../../assets/stickers/cute-kawaii/tools-and-diy/saw.webp'),
+  ladder: require('../../assets/stickers/cute-kawaii/tools-and-diy/ladder.webp'),
+  flashlight: require('../../assets/stickers/cute-kawaii/tools-and-diy/flashlight.webp'),
+  padlock: require('../../assets/stickers/cute-kawaii/tools-and-diy/padlock.webp'),
+  drill: require('../../assets/stickers/cute-kawaii/tools-and-diy/drill.webp'),
+  paintroller: require('../../assets/stickers/cute-kawaii/tools-and-diy/paintroller.webp'),
+
+  // Desk & Classroom
+  pencil: require('../../assets/stickers/cute-kawaii/desk-and-school/pencil.webp'),
+  notebook: require('../../assets/stickers/cute-kawaii/desk-and-school/notebook.webp'),
+  scissors: require('../../assets/stickers/cute-kawaii/desk-and-school/scissors.webp'),
+  ruler: require('../../assets/stickers/cute-kawaii/desk-and-school/ruler.webp'),
+  eraser: require('../../assets/stickers/cute-kawaii/desk-and-school/eraser.webp'),
+  globe: require('../../assets/stickers/cute-kawaii/desk-and-school/globe.webp'),
+  calculator: require('../../assets/stickers/cute-kawaii/desk-and-school/calculator.webp'),
+  stapler: require('../../assets/stickers/cute-kawaii/desk-and-school/stapler.webp'),
+  crayon: require('../../assets/stickers/cute-kawaii/desk-and-school/crayon.webp'),
+
+  // Gadgets & Tech
+  laptop: require('../../assets/stickers/cute-kawaii/gadgets-and-tech/laptop.webp'),
+  smartphone: require('../../assets/stickers/cute-kawaii/gadgets-and-tech/smartphone.webp'),
+  headphones: require('../../assets/stickers/cute-kawaii/gadgets-and-tech/headphones.webp'),
+  camera: require('../../assets/stickers/cute-kawaii/gadgets-and-tech/camera.webp'),
+  keyboard: require('../../assets/stickers/cute-kawaii/gadgets-and-tech/keyboard.webp'),
+  mouse: require('../../assets/stickers/cute-kawaii/gadgets-and-tech/mouse.webp'),
+  battery: require('../../assets/stickers/cute-kawaii/gadgets-and-tech/battery.webp'),
+  charger: require('../../assets/stickers/cute-kawaii/gadgets-and-tech/charger.webp'),
+  printer: require('../../assets/stickers/cute-kawaii/gadgets-and-tech/printer.webp'),
+
+  // Shapes & Patterns
+  circle: require('../../assets/stickers/cute-kawaii/shapes-and-patterns/circle.webp'),
+  triangle: require('../../assets/stickers/cute-kawaii/shapes-and-patterns/triangle.webp'),
+  square: require('../../assets/stickers/cute-kawaii/shapes-and-patterns/square.webp'),
+  diamond: require('../../assets/stickers/cute-kawaii/shapes-and-patterns/diamond.webp'),
+  hexagon: require('../../assets/stickers/cute-kawaii/shapes-and-patterns/hexagon.webp'),
+  spiral: require('../../assets/stickers/cute-kawaii/shapes-and-patterns/spiral.webp'),
+  stripes: require('../../assets/stickers/cute-kawaii/shapes-and-patterns/stripes.webp'),
+  checkered: require('../../assets/stickers/cute-kawaii/shapes-and-patterns/checkered.webp'),
+  zigzag: require('../../assets/stickers/cute-kawaii/shapes-and-patterns/zigzag.webp'),
+
+  // Science Lab
+  microscope: require('../../assets/stickers/cute-kawaii/science-lab/microscope.webp'),
+  telescope: require('../../assets/stickers/cute-kawaii/science-lab/telescope.webp'),
+  magnet: require('../../assets/stickers/cute-kawaii/science-lab/magnet.webp'),
+  beaker: require('../../assets/stickers/cute-kawaii/science-lab/beaker.webp'),
+  thermometer: require('../../assets/stickers/cute-kawaii/science-lab/thermometer.webp'),
+  compass: require('../../assets/stickers/cute-kawaii/science-lab/compass.webp'),
+  prism: require('../../assets/stickers/cute-kawaii/science-lab/prism.webp'),
+  fossil: require('../../assets/stickers/cute-kawaii/science-lab/fossil.webp'),
+  dna: require('../../assets/stickers/cute-kawaii/science-lab/dna.webp'),
 };
 
 /**
