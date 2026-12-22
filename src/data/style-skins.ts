@@ -443,6 +443,94 @@ const CUTE_KAWAII_SKINS: Record<string, StickerImageAsset> = {
   treasurechest: require('../../assets/stickers/cute-kawaii/fantasy-and-fairy-tales/treasurechest.webp'),
   magicwand: require('../../assets/stickers/cute-kawaii/fantasy-and-fairy-tales/magicwand.webp'),
   knight: require('../../assets/stickers/cute-kawaii/fantasy-and-fairy-tales/knight.webp'),
+
+  // Everyday Actions
+  run: require('../../assets/stickers/cute-kawaii/everyday-actions/run.webp'),
+  jump: require('../../assets/stickers/cute-kawaii/everyday-actions/jump.webp'),
+  swim: require('../../assets/stickers/cute-kawaii/everyday-actions/swim.webp'),
+  cook: require('../../assets/stickers/cute-kawaii/everyday-actions/cook.webp'),
+  read: require('../../assets/stickers/cute-kawaii/everyday-actions/read.webp'),
+  sleep: require('../../assets/stickers/cute-kawaii/everyday-actions/sleep.webp'),
+  paint: require('../../assets/stickers/cute-kawaii/everyday-actions/paint.webp'),
+  sing: require('../../assets/stickers/cute-kawaii/everyday-actions/sing.webp'),
+  dance: require('../../assets/stickers/cute-kawaii/everyday-actions/dance.webp'),
+
+  // Daily Routine Verbs
+  brush: require('../../assets/stickers/cute-kawaii/daily-routine-verbs/brush.webp'),
+  wash: require('../../assets/stickers/cute-kawaii/daily-routine-verbs/wash.webp'),
+  eat: require('../../assets/stickers/cute-kawaii/daily-routine-verbs/eat.webp'),
+  drink: require('../../assets/stickers/cute-kawaii/daily-routine-verbs/drink.webp'),
+  write: require('../../assets/stickers/cute-kawaii/daily-routine-verbs/write.webp'),
+  draw: require('../../assets/stickers/cute-kawaii/daily-routine-verbs/draw.webp'),
+  laugh: require('../../assets/stickers/cute-kawaii/daily-routine-verbs/laugh.webp'),
+  cry: require('../../assets/stickers/cute-kawaii/daily-routine-verbs/cry.webp'),
+  wave: require('../../assets/stickers/cute-kawaii/daily-routine-verbs/wave.webp'),
+
+  // Active Verbs (Outdoor)
+  climb: require('../../assets/stickers/cute-kawaii/outdoor-actions/climb.webp'),
+  ski: require('../../assets/stickers/cute-kawaii/outdoor-actions/ski.webp'),
+  surf: require('../../assets/stickers/cute-kawaii/outdoor-actions/surf.webp'),
+  juggle: require('../../assets/stickers/cute-kawaii/outdoor-actions/juggle.webp'),
+  kayak: require('../../assets/stickers/cute-kawaii/outdoor-actions/kayak.webp'),
+  hike: require('../../assets/stickers/cute-kawaii/outdoor-actions/hike.webp'),
+  skate: require('../../assets/stickers/cute-kawaii/outdoor-actions/skate.webp'),
+  knit: require('../../assets/stickers/cute-kawaii/outdoor-actions/knit.webp'),
+  garden: require('../../assets/stickers/cute-kawaii/outdoor-actions/garden.webp'),
+
+  // Jobs & Uniforms
+  chef: require('../../assets/stickers/cute-kawaii/jobs-and-uniforms/chef.webp'),
+  doctor: require('../../assets/stickers/cute-kawaii/jobs-and-uniforms/doctor.webp'),
+  firefighter: require('../../assets/stickers/cute-kawaii/jobs-and-uniforms/firefighter.webp'),
+  pilot: require('../../assets/stickers/cute-kawaii/jobs-and-uniforms/pilot.webp'),
+  detective: require('../../assets/stickers/cute-kawaii/jobs-and-uniforms/detective.webp'),
+  farmer: require('../../assets/stickers/cute-kawaii/jobs-and-uniforms/farmer.webp'),
+  teacher: require('../../assets/stickers/cute-kawaii/jobs-and-uniforms/teacher.webp'),
+  police: require('../../assets/stickers/cute-kawaii/jobs-and-uniforms/police.webp'),
+  mechanic: require('../../assets/stickers/cute-kawaii/jobs-and-uniforms/mechanic.webp'),
+
+  // Emotions & Feelings
+  happy: require('../../assets/stickers/cute-kawaii/emotions-and-feelings/happy.webp'),
+  sad: require('../../assets/stickers/cute-kawaii/emotions-and-feelings/sad.webp'),
+  angry: require('../../assets/stickers/cute-kawaii/emotions-and-feelings/angry.webp'),
+  surprised: require('../../assets/stickers/cute-kawaii/emotions-and-feelings/surprised.webp'),
+  scared: require('../../assets/stickers/cute-kawaii/emotions-and-feelings/scared.webp'),
+  sleepy: require('../../assets/stickers/cute-kawaii/emotions-and-feelings/sleepy.webp'),
+  proud: require('../../assets/stickers/cute-kawaii/emotions-and-feelings/proud.webp'),
+  confused: require('../../assets/stickers/cute-kawaii/emotions-and-feelings/confused.webp'),
+  excited: require('../../assets/stickers/cute-kawaii/emotions-and-feelings/excited.webp'),
+
+  // Visual Adjectives
+  hot: require('../../assets/stickers/cute-kawaii/visual-adjectives/hot.webp'),
+  cold: require('../../assets/stickers/cute-kawaii/visual-adjectives/cold.webp'),
+  heavy: require('../../assets/stickers/cute-kawaii/visual-adjectives/heavy.webp'),
+  empty: require('../../assets/stickers/cute-kawaii/visual-adjectives/empty.webp'),
+  full: require('../../assets/stickers/cute-kawaii/visual-adjectives/full.webp'),
+  wet: require('../../assets/stickers/cute-kawaii/visual-adjectives/wet.webp'),
+  broken: require('../../assets/stickers/cute-kawaii/visual-adjectives/broken.webp'),
+  dirty: require('../../assets/stickers/cute-kawaii/visual-adjectives/dirty.webp'),
+  sharp: require('../../assets/stickers/cute-kawaii/visual-adjectives/sharp.webp'),
+
+  // Body & Face
+  eye: require('../../assets/stickers/cute-kawaii/body-and-face/eye.webp'),
+  ear: require('../../assets/stickers/cute-kawaii/body-and-face/ear.webp'),
+  nose: require('../../assets/stickers/cute-kawaii/body-and-face/nose.webp'),
+  hand: require('../../assets/stickers/cute-kawaii/body-and-face/hand.webp'),
+  foot: require('../../assets/stickers/cute-kawaii/body-and-face/foot.webp'),
+  tooth: require('../../assets/stickers/cute-kawaii/body-and-face/tooth.webp'),
+  heart: require('../../assets/stickers/cute-kawaii/body-and-face/heart.webp'),
+  brain: require('../../assets/stickers/cute-kawaii/body-and-face/brain.webp'),
+  bone: require('../../assets/stickers/cute-kawaii/body-and-face/bone.webp'),
+
+  // Doctor & First Aid
+  stethoscope: require('../../assets/stickers/cute-kawaii/health-and-medical/stethoscope.webp'),
+  bandage: require('../../assets/stickers/cute-kawaii/health-and-medical/bandage.webp'),
+  syringe: require('../../assets/stickers/cute-kawaii/health-and-medical/syringe.webp'),
+  firstaid: require('../../assets/stickers/cute-kawaii/health-and-medical/firstaid.webp'),
+  crutch: require('../../assets/stickers/cute-kawaii/health-and-medical/crutch.webp'),
+  wheelchair: require('../../assets/stickers/cute-kawaii/health-and-medical/wheelchair.webp'),
+  capsule: require('../../assets/stickers/cute-kawaii/health-and-medical/capsule.webp'),
+  ambulance: require('../../assets/stickers/cute-kawaii/health-and-medical/ambulance.webp'),
+  mask: require('../../assets/stickers/cute-kawaii/health-and-medical/mask.webp'),
 };
 
 /**

@@ -1,0 +1,56 @@
+{
+  "eye": {
+    "width": 282,
+    "height": 204,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000003000000ff000003ff90000ffff8001ffff8003ffff8007ffff900ffffff80ffffff81ffffff81ffffff81ffffffe3ffffffe3ffffffe3ffffffe3ffffffc7ffffffc7ffffff87ffffff07ffffff07ffffff07ffffff03ffffff01fffffe00fffffc007ffffc003ffff0001fffe00007ff800000fe00000000000"
+  },
+  "ear": {
+    "width": 187,
+    "height": 272,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000003ffc0000ffff0003ffffc007ffffe01ffffff01ffffff83ffffffc3ffffffc7ffffffc7ffffffe7ffffffe7ffffffe7ffffffe3ffffffe3ffffffe3ffffffc3ffffffc3ffffff83ffffff83ffffff03fffffe07fffffc07fffff807fffff007ffffc003ffff8003ffff0001fffe0000fffc00003ff000000000000"
+  },
+  "nose": {
+    "width": 225,
+    "height": 257,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000ff000001ff800003ffc00007ffe00007ffe0000ffff0000ffff0000ffff0000ffff8001ffff8001ffff8001ffff8003ffffc003ffffc003ffffc007ffffe00ffffff01ffffff83ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc1ffffff807ffffe00007f00000000000"
+  },
+  "hand": {
+    "width": 258,
+    "height": 291,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000f8000000fc00003ffff0003ffff8007ffff8007ffff801fffff807fffff807fffff807fffff807fffff007fffff107ffffffc3ffffffe3ffffffe1ffffffe1ffffffe0ffffffc0ffffff80ffffff00fffffe00fffffe007ffffc007ffffc003ffff8001ffff0001fffe0001fffe0001fffe00007ff80000000000"
+  },
+  "foot": {
+    "width": 187,
+    "height": 292,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000ff700001fffe0003ffffe007fffff007fffffe07ffffff07ffffff83ffffffc3ffffffe3ffffffe7ffffffe7ffffffc3ffffff83ffffffc3ffffff81ffffff80ffffff80ffffff00ffffff00fffffe00fffffc01fffffc01fffff801fffff801fffff001fffff000ffffe0007fffc0003fff80000ffc00000000000"
+  },
+  "tooth": {
+    "width": 247,
+    "height": 271,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000003f83fc00ffffff01ffffff83ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc3ffffffc3ffffffc1ffffff81ffffff81ffffff00ffffff00ffffff00ffffff00ffffff00fffffe007fe7fe007fe7fe003fe7fc003fc7fc001fc3f8000f81f0000000000"
+  },
+  "heart": {
+    "width": 269,
+    "height": 237,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000001f81f8007fe3fe00ffffff01ffffff83ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffe3ffffffc3ffffffc1ffffff81ffffff80ffffff007ffffe007ffffe003ffffc001ffff8000ffff00007ffe00001ff800000ff0000003c00000000000"
+  },
+  "brain": {
+    "width": 282,
+    "height": 253,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000001ff800007fff0001ffff8003ffffc007ffffe00ffffff01ffffff81ffffff83ffffffc3ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc1ffffffc1ffffff807fffff000ffffe0007fffe0001fffc00000ff800000fc0000007c000000780000000000"
+  },
+  "bone": {
+    "width": 264,
+    "height": 262,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000001f8000003fc000007fe000007fe000007ff800007ffc0000fffe0000fffe0001fffe0003fffe0007fffe000ffffe001ffffc003ffff8007fffe003fffe001ffffc003ffff8007ffff0007fffe0007fffc0007fff80007fff00007fff00003ffe00001ffe000007fe000007fe000003fc000001f8000000000000"
+  }
+}

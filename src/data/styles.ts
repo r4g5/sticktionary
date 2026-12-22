@@ -15,7 +15,7 @@ export const ART_STYLES: ArtStyleMeta[] = [
     name: 'Cute Kawaii',
     tagline: 'Pastel charm, warm brown outlines & blushing kawaii faces',
     accentColor: '#F472B6',
-    badgeText: '360 Stickers Live',
+    badgeText: 'All 432 Live ✨',
     unlockStars: 0,
     availableNow: true,
   },
