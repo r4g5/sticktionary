@@ -24,9 +24,9 @@ export const ART_STYLES: ArtStyleMeta[] = [
     name: 'Anime Cel',
     tagline: 'Crisp anime linework & punchy highlights',
     accentColor: '#6366F1',
-    badgeText: '12 Stars or Pro',
-    unlockStars: 12,
-    availableNow: false,
+    badgeText: 'Fruit & Veg Preview (18)',
+    unlockStars: 0,
+    availableNow: true,
   },
   {
     id: 'illustrated',

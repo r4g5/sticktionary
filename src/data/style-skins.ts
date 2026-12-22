@@ -533,13 +533,37 @@ const CUTE_KAWAII_SKINS: Record<string, StickerImageAsset> = {
   mask: require('../../assets/stickers/cute-kawaii/health-and-medical/mask.webp'),
 };
 
+const ANIME_CEL_SKINS: Record<string, StickerImageAsset> = {
+  // Fruit & Veg (Part 1)
+  apple: require('../../assets/stickers/anime-cel/fruit-and-veg/apple.webp'),
+  banana: require('../../assets/stickers/anime-cel/fruit-and-veg/banana.webp'),
+  carrot: require('../../assets/stickers/anime-cel/fruit-and-veg/carrot.webp'),
+  broccoli: require('../../assets/stickers/anime-cel/fruit-and-veg/broccoli.webp'),
+  strawberry: require('../../assets/stickers/anime-cel/fruit-and-veg/strawberry.webp'),
+  avocado: require('../../assets/stickers/anime-cel/fruit-and-veg/avocado.webp'),
+  grapes: require('../../assets/stickers/anime-cel/fruit-and-veg/grapes.webp'),
+  corn: require('../../assets/stickers/anime-cel/fruit-and-veg/corn.webp'),
+  watermelon: require('../../assets/stickers/anime-cel/fruit-and-veg/watermelon.webp'),
+
+  // Fruit & Veg (Part 2)
+  orange: require('../../assets/stickers/anime-cel/fruit-and-veg-2/orange.webp'),
+  lemon: require('../../assets/stickers/anime-cel/fruit-and-veg-2/lemon.webp'),
+  tomato: require('../../assets/stickers/anime-cel/fruit-and-veg-2/tomato.webp'),
+  potato: require('../../assets/stickers/anime-cel/fruit-and-veg-2/potato.webp'),
+  onion: require('../../assets/stickers/anime-cel/fruit-and-veg-2/onion.webp'),
+  pepper: require('../../assets/stickers/anime-cel/fruit-and-veg-2/pepper.webp'),
+  cucumber: require('../../assets/stickers/anime-cel/fruit-and-veg-2/cucumber.webp'),
+  mushroom: require('../../assets/stickers/anime-cel/fruit-and-veg-2/mushroom.webp'),
+  pear: require('../../assets/stickers/anime-cel/fruit-and-veg-2/pear.webp'),
+};
+
 /**
  * Per-style sticker image overrides (`wordId -> require('...webp')`).
  * Any word not yet skinned in a secondary style gracefully falls back to `indie-vinyl`.
  */
 const STYLE_IMAGE_OVERRIDES: Partial<Record<ArtStyleId, Record<string, StickerImageAsset>>> = {
   'cute-kawaii': CUTE_KAWAII_SKINS,
-  'anime-cel': {},
+  'anime-cel': ANIME_CEL_SKINS,
   illustrated: {},
 };
 
