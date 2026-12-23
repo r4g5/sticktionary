@@ -72,14 +72,19 @@ export function computeNextSRSState(
   return cardToState(result[rating].card);
 }
 
-export function todayDateKey(): string {
-  const d = new Date();
+/** YYYY-MM-DD in the device's time zone */
+function localDateKey(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+export function todayDateKey(): string {
+  return localDateKey(new Date());
 }
 
 export function isCardDue(card: CardSRSState | undefined): boolean {
   if (!card) return false;
-  return card.due.slice(0, 10) <= todayDateKey();
+  // `due` is stored in UTC, so convert before comparing calendar days
+  return localDateKey(new Date(card.due)) <= todayDateKey();
 }
 
 export function getDueWordIds(
