@@ -139,7 +139,10 @@ export default function PlayPileScreen() {
               ? 2
               : 1;
 
-      const newPile = generateStickerPile(pack.words, w, h, { copiesPerWord: copies });
+      const newPile = generateStickerPile(pack.words, w, h, {
+        copiesPerWord: copies,
+        style: useProgressStore.getState().activeStyle,
+      });
 
       const compressFactor =
         targetMode === 'rummage' ? 0.56 : targetMode === 'classic' ? 0.78 : 1.0;
@@ -386,7 +389,7 @@ export default function PlayPileScreen() {
             pack.words,
             boardSize.width,
             boardSize.height,
-            { copiesPerWord: pack.words.length >= 16 ? 1 : 2 },
+            { copiesPerWord: pack.words.length >= 16 ? 1 : 2, style: useProgressStore.getState().activeStyle },
           );
           setStickers(freshPile);
           const nextWord = pack.words[Math.floor(Math.random() * pack.words.length)];

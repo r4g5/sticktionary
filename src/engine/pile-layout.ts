@@ -1,4 +1,5 @@
-import type { PlacedSticker, VocabWord } from '@/types/vocab';
+import { resolveStickerWord } from '@/data/style-skins';
+import type { ArtStyleId, PlacedSticker, VocabWord } from '@/types/vocab';
 
 const EDGE_SAFE_PAD = 10;
 
@@ -39,6 +40,36 @@ export function clampPileToBoard(
   });
 }
 
+/** Sizes a sticker box to the art's aspect ratio with the given longest side. */
+function fitToAspect(word: VocabWord, maxDim: number) {
+  const aspect = word.width / word.height;
+  return {
+    renderWidth: aspect >= 1 ? maxDim : maxDim * aspect,
+    renderHeight: aspect >= 1 ? maxDim / aspect : maxDim,
+  };
+}
+
+/**
+ * Re-fits a live pile to another art style, keeping positions and collected state.
+ * `words` must be the original (unstyled) words the pile was built from.
+ */
+export function restylePile(
+  pile: PlacedSticker[],
+  words: VocabWord[],
+  style: ArtStyleId,
+  boardWidth: number,
+  boardHeight: number,
+): PlacedSticker[] {
+  const byId = new Map(words.map((w) => [w.id, w]));
+  const restyled = pile.map((s) => {
+    const base = byId.get(s.wordId);
+    if (!base) return s;
+    const word = resolveStickerWord(base, style);
+    return { ...s, word, ...fitToAspect(word, Math.max(s.renderWidth, s.renderHeight)) };
+  });
+  return clampPileToBoard(restyled, boardWidth, boardHeight);
+}
+
 /**
  * Generates an organic, overlapping sticker pile strictly inside (boardWidth x boardHeight).
  * Uses jittered golden-angle spiral + minimum center-distance enforcement + per-sticker
@@ -48,13 +79,15 @@ export function generateStickerPile(
   words: VocabWord[],
   boardWidth: number,
   boardHeight: number,
-  options?: {
+  options: {
+    /** Art style the pile will be drawn in; sets each sticker's shape and tap mask */
+    style: ArtStyleId;
     /** Extra distractor copies mixed into the pile (1 = 1 of each word, 2 = 2 of each word, etc.) */
     copiesPerWord?: number;
     seed?: number;
   },
 ): PlacedSticker[] {
-  const copiesPerWord = options?.copiesPerWord ?? 2;
+  const copiesPerWord = options.copiesPerWord ?? 2;
   const safeW = boardWidth > 0 ? boardWidth : 300;
   const safeH = boardHeight > 0 ? boardHeight : 360;
 
@@ -62,7 +95,7 @@ export function generateStickerPile(
   const deck: { word: VocabWord; copyIndex: number }[] = [];
   for (let c = 0; c < copiesPerWord; c++) {
     for (const word of words) {
-      deck.push({ word, copyIndex: c });
+      deck.push({ word: resolveStickerWord(word, options.style), copyIndex: c });
     }
   }
 
@@ -89,9 +122,7 @@ export function generateStickerPile(
   deck.forEach(({ word, copyIndex }, idx) => {
     const scaleFactor = 0.88 + Math.random() * 0.18;
     const targetMax = idealMaxDim * scaleFactor;
-    const aspect = word.width / word.height;
-    const renderWidth = aspect >= 1 ? targetMax : targetMax * aspect;
-    const renderHeight = aspect >= 1 ? targetMax / aspect : targetMax;
+    const { renderWidth, renderHeight } = fitToAspect(word, targetMax);
     const rotation = (Math.random() - 0.5) * 56; // -28° to +28°
 
     const { hx, hy } = rotatedHalfExtents(renderWidth, renderHeight, rotation);

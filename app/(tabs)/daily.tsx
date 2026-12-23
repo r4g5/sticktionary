@@ -20,7 +20,7 @@ import { getAllLiveWords } from '@/data/packs';
 import { resolveStickerImage } from '@/data/style-skins';
 import { buildDailyShareText } from '@/engine/daily-quests';
 import { findTopHitSticker } from '@/engine/hitmask';
-import { clampPileToBoard, generateStickerPile } from '@/engine/pile-layout';
+import { clampPileToBoard, generateStickerPile, restylePile } from '@/engine/pile-layout';
 import { playCombo, playMiss, playPeel, playWin } from '@/services/sounds';
 import {
   hapticError,
@@ -105,7 +105,10 @@ export default function DailyPileScreen() {
         praiseTimerRef.current = null;
       }
       collectedIdsRef.current.clear();
-      const pile = generateStickerPile(dailyWords, w, h, { copiesPerWord: 1 });
+      const pile = generateStickerPile(dailyWords, w, h, {
+        copiesPerWord: 1,
+        style: useProgressStore.getState().activeStyle,
+      });
       const first = dailyWords[Math.floor(Math.random() * dailyWords.length)];
       setStickers(pile);
       setTarget(first);
@@ -123,6 +126,13 @@ export default function DailyPileScreen() {
     },
     [dailyWords],
   );
+
+  // The Styles tab can change the art while a pile is live on this tab
+  useEffect(() => {
+    setStickers((prev) =>
+      restylePile(prev, dailyWords, activeStyle, boardSize.width, boardSize.height),
+    );
+  }, [activeStyle]);
 
   useEffect(() => {
     return () => {
@@ -174,6 +184,7 @@ export default function DailyPileScreen() {
       collectedIdsRef.current.clear();
       const fresh = generateStickerPile(dailyWords, boardSize.width, boardSize.height, {
         copiesPerWord: 1,
+        style: useProgressStore.getState().activeStyle,
       });
       setStickers(fresh);
       const next = dailyWords[Math.floor(Math.random() * dailyWords.length)];
@@ -223,6 +234,7 @@ export default function DailyPileScreen() {
         collectedIdsRef.current.clear();
         const fresh = generateStickerPile(dailyWords, boardSize.width, boardSize.height, {
           copiesPerWord: 1,
+          style: useProgressStore.getState().activeStyle,
         });
         setStickers(fresh);
         const next = dailyWords[Math.floor(Math.random() * dailyWords.length)];

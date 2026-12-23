@@ -5,8 +5,8 @@ const decodedMaskCache = new Map<string, Uint8Array>();
 /**
  * Decodes a hex-encoded 1-bit alpha mask into a Uint8Array of 0/1 values.
  */
-function getDecodedMask(wordId: string, hex: string, size: number): Uint8Array {
-  const cached = decodedMaskCache.get(wordId);
+function getDecodedMask(hex: string, size: number): Uint8Array {
+  const cached = decodedMaskCache.get(hex);
   if (cached) return cached;
 
   const totalBits = size * size;
@@ -21,7 +21,7 @@ function getDecodedMask(wordId: string, hex: string, size: number): Uint8Array {
     }
   }
 
-  decodedMaskCache.set(wordId, bits);
+  decodedMaskCache.set(hex, bits);
   return bits;
 }
 
@@ -59,7 +59,7 @@ export function hitTestSticker(
   if (u < 0 || u > 1 || v < 0 || v > 1) return false;
 
   const size = sticker.word.hitmaskSize;
-  const mask = getDecodedMask(sticker.wordId, sticker.word.hitmaskHex, size);
+  const mask = getDecodedMask(sticker.word.hitmaskHex, size);
   const gx = Math.min(size - 1, Math.max(0, Math.floor(u * size)));
   const gy = Math.min(size - 1, Math.max(0, Math.floor(v * size)));
 

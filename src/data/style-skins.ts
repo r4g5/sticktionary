@@ -1,4 +1,5 @@
 import type { ImageSource } from 'expo-image';
+import { STYLE_MANIFESTS } from '@/data/style-manifests';
 import type { ArtStyleId, VocabWord } from '@/types/vocab';
 
 export type StickerImageAsset = ImageSource | number;
@@ -578,6 +579,18 @@ export function resolveStickerImage(
 ): StickerImageAsset {
   if (activeStyle === 'indie-vinyl') return word.image;
   return STYLE_IMAGE_OVERRIDES[activeStyle]?.[word.id] ?? word.image;
+}
+
+/**
+ * Returns the word with the dimensions and tap mask of the art it is drawn with
+ * in the given style. `image` is left alone, so `resolveStickerImage` still works.
+ */
+export function resolveStickerWord(word: VocabWord, activeStyle: ArtStyleId): VocabWord {
+  const skinned = STYLE_IMAGE_OVERRIDES[activeStyle]?.[word.id];
+  const metrics = STYLE_MANIFESTS[activeStyle]?.[word.id];
+  if (!skinned || !metrics) return word;
+  const { width, height, hitmaskSize, hitmaskHex } = metrics;
+  return { ...word, width, height, hitmaskSize, hitmaskHex };
 }
 
 /**

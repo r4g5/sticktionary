@@ -1,0 +1,110 @@
+import type { ManifestMap } from '@/data/build-word';
+import type { ArtStyleId } from '@/types/vocab';
+import cuteKawaiiAirportAndAdventure from '../../assets/stickers/cute-kawaii/airport-and-adventure/manifest.json';
+import cuteKawaiiAroundTown from '../../assets/stickers/cute-kawaii/around-town/manifest.json';
+import cuteKawaiiBathroomAndCare from '../../assets/stickers/cute-kawaii/bathroom-and-care/manifest.json';
+import cuteKawaiiBeachAndSummer from '../../assets/stickers/cute-kawaii/beach-and-summer/manifest.json';
+import cuteKawaiiBodyAndFace from '../../assets/stickers/cute-kawaii/body-and-face/manifest.json';
+import cuteKawaiiCafeAndBakery from '../../assets/stickers/cute-kawaii/cafe-and-bakery/manifest.json';
+import cuteKawaiiCampingAndOutdoors from '../../assets/stickers/cute-kawaii/camping-and-outdoors/manifest.json';
+import cuteKawaiiConstructionAndMachines from '../../assets/stickers/cute-kawaii/construction-and-machines/manifest.json';
+import cuteKawaiiDailyRoutineVerbs from '../../assets/stickers/cute-kawaii/daily-routine-verbs/manifest.json';
+import cuteKawaiiDeskAndSchool from '../../assets/stickers/cute-kawaii/desk-and-school/manifest.json';
+import cuteKawaiiDessertsAndSweets from '../../assets/stickers/cute-kawaii/desserts-and-sweets/manifest.json';
+import cuteKawaiiDinosaursAndPrehistoric from '../../assets/stickers/cute-kawaii/dinosaurs-and-prehistoric/manifest.json';
+import cuteKawaiiEmotionsAndFeelings from '../../assets/stickers/cute-kawaii/emotions-and-feelings/manifest.json';
+import cuteKawaiiEverydayActions from '../../assets/stickers/cute-kawaii/everyday-actions/manifest.json';
+import cuteKawaiiEverydayWear from '../../assets/stickers/cute-kawaii/everyday-wear/manifest.json';
+import cuteKawaiiExoticFruit from '../../assets/stickers/cute-kawaii/exotic-fruit/manifest.json';
+import cuteKawaiiExoticWildlife from '../../assets/stickers/cute-kawaii/exotic-wildlife/manifest.json';
+import cuteKawaiiFantasyAndFairyTales from '../../assets/stickers/cute-kawaii/fantasy-and-fairy-tales/manifest.json';
+import cuteKawaiiFruitAndVeg2 from '../../assets/stickers/cute-kawaii/fruit-and-veg-2/manifest.json';
+import cuteKawaiiFruitAndVeg3 from '../../assets/stickers/cute-kawaii/fruit-and-veg-3/manifest.json';
+import cuteKawaiiFruitAndVeg from '../../assets/stickers/cute-kawaii/fruit-and-veg/manifest.json';
+import cuteKawaiiGadgetsAndTech from '../../assets/stickers/cute-kawaii/gadgets-and-tech/manifest.json';
+import cuteKawaiiGardenAndPlants from '../../assets/stickers/cute-kawaii/garden-and-plants/manifest.json';
+import cuteKawaiiHealthAndMedical from '../../assets/stickers/cute-kawaii/health-and-medical/manifest.json';
+import cuteKawaiiJobsAndUniforms from '../../assets/stickers/cute-kawaii/jobs-and-uniforms/manifest.json';
+import cuteKawaiiKitchenGear from '../../assets/stickers/cute-kawaii/kitchen-gear/manifest.json';
+import cuteKawaiiLivingAndBedroom from '../../assets/stickers/cute-kawaii/living-and-bedroom/manifest.json';
+import cuteKawaiiMealsAndStreetFood from '../../assets/stickers/cute-kawaii/meals-and-street-food/manifest.json';
+import cuteKawaiiMusicAndArt from '../../assets/stickers/cute-kawaii/music-and-art/manifest.json';
+import cuteKawaiiOceanAndBugs from '../../assets/stickers/cute-kawaii/ocean-and-bugs/manifest.json';
+import cuteKawaiiOutdoorActions from '../../assets/stickers/cute-kawaii/outdoor-actions/manifest.json';
+import cuteKawaiiPartsOfClothing from '../../assets/stickers/cute-kawaii/parts-of-clothing/manifest.json';
+import cuteKawaiiPartyAndCelebrations from '../../assets/stickers/cute-kawaii/party-and-celebrations/manifest.json';
+import cuteKawaiiPetsAndFarm from '../../assets/stickers/cute-kawaii/pets-and-farm/manifest.json';
+import cuteKawaiiRareInstruments from '../../assets/stickers/cute-kawaii/rare-instruments/manifest.json';
+import cuteKawaiiSafariAndZoo from '../../assets/stickers/cute-kawaii/safari-and-zoo/manifest.json';
+import cuteKawaiiScienceLab from '../../assets/stickers/cute-kawaii/science-lab/manifest.json';
+import cuteKawaiiShapesAndPatterns from '../../assets/stickers/cute-kawaii/shapes-and-patterns/manifest.json';
+import cuteKawaiiShoppingAndMoney from '../../assets/stickers/cute-kawaii/shopping-and-money/manifest.json';
+import cuteKawaiiSpaceAndCosmos from '../../assets/stickers/cute-kawaii/space-and-cosmos/manifest.json';
+import cuteKawaiiSportsGear from '../../assets/stickers/cute-kawaii/sports-gear/manifest.json';
+import cuteKawaiiSupermarketAndPantry from '../../assets/stickers/cute-kawaii/supermarket-and-pantry/manifest.json';
+import cuteKawaiiToolsAndDiy from '../../assets/stickers/cute-kawaii/tools-and-diy/manifest.json';
+import cuteKawaiiVehicles from '../../assets/stickers/cute-kawaii/vehicles/manifest.json';
+import cuteKawaiiVisualAdjectives from '../../assets/stickers/cute-kawaii/visual-adjectives/manifest.json';
+import cuteKawaiiWeatherAndAccessories from '../../assets/stickers/cute-kawaii/weather-and-accessories/manifest.json';
+import cuteKawaiiWeatherAndSky from '../../assets/stickers/cute-kawaii/weather-and-sky/manifest.json';
+import cuteKawaiiWildAndForest from '../../assets/stickers/cute-kawaii/wild-and-forest/manifest.json';
+import animeCelFruitAndVeg2 from '../../assets/stickers/anime-cel/fruit-and-veg-2/manifest.json';
+import animeCelFruitAndVeg from '../../assets/stickers/anime-cel/fruit-and-veg/manifest.json';
+
+/** Dimensions and tap masks of each alternate style, keyed by word id. Add new packs here and in style-skins.ts. */
+export const STYLE_MANIFESTS: Partial<Record<ArtStyleId, ManifestMap>> = {
+  'cute-kawaii': {
+    ...cuteKawaiiAirportAndAdventure,
+    ...cuteKawaiiAroundTown,
+    ...cuteKawaiiBathroomAndCare,
+    ...cuteKawaiiBeachAndSummer,
+    ...cuteKawaiiBodyAndFace,
+    ...cuteKawaiiCafeAndBakery,
+    ...cuteKawaiiCampingAndOutdoors,
+    ...cuteKawaiiConstructionAndMachines,
+    ...cuteKawaiiDailyRoutineVerbs,
+    ...cuteKawaiiDeskAndSchool,
+    ...cuteKawaiiDessertsAndSweets,
+    ...cuteKawaiiDinosaursAndPrehistoric,
+    ...cuteKawaiiEmotionsAndFeelings,
+    ...cuteKawaiiEverydayActions,
+    ...cuteKawaiiEverydayWear,
+    ...cuteKawaiiExoticFruit,
+    ...cuteKawaiiExoticWildlife,
+    ...cuteKawaiiFantasyAndFairyTales,
+    ...cuteKawaiiFruitAndVeg2,
+    ...cuteKawaiiFruitAndVeg3,
+    ...cuteKawaiiFruitAndVeg,
+    ...cuteKawaiiGadgetsAndTech,
+    ...cuteKawaiiGardenAndPlants,
+    ...cuteKawaiiHealthAndMedical,
+    ...cuteKawaiiJobsAndUniforms,
+    ...cuteKawaiiKitchenGear,
+    ...cuteKawaiiLivingAndBedroom,
+    ...cuteKawaiiMealsAndStreetFood,
+    ...cuteKawaiiMusicAndArt,
+    ...cuteKawaiiOceanAndBugs,
+    ...cuteKawaiiOutdoorActions,
+    ...cuteKawaiiPartsOfClothing,
+    ...cuteKawaiiPartyAndCelebrations,
+    ...cuteKawaiiPetsAndFarm,
+    ...cuteKawaiiRareInstruments,
+    ...cuteKawaiiSafariAndZoo,
+    ...cuteKawaiiScienceLab,
+    ...cuteKawaiiShapesAndPatterns,
+    ...cuteKawaiiShoppingAndMoney,
+    ...cuteKawaiiSpaceAndCosmos,
+    ...cuteKawaiiSportsGear,
+    ...cuteKawaiiSupermarketAndPantry,
+    ...cuteKawaiiToolsAndDiy,
+    ...cuteKawaiiVehicles,
+    ...cuteKawaiiVisualAdjectives,
+    ...cuteKawaiiWeatherAndAccessories,
+    ...cuteKawaiiWeatherAndSky,
+    ...cuteKawaiiWildAndForest,
+  },
+  'anime-cel': {
+    ...animeCelFruitAndVeg2,
+    ...animeCelFruitAndVeg,
+  },
+};
