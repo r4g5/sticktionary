@@ -437,11 +437,23 @@ export default function SettingsScreen() {
           <View style={{ height: 1, backgroundColor: COLORS.paper }} />
 
           <Pressable
-            onPress={() => Linking.openURL('https://lingevo.com/')}
+            onPress={() => Linking.openURL('https://lingevo.com/legal/sticktionary/privacy/')}
             style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
           >
             <Text style={{ fontSize: 14, fontWeight: '700', color: COLORS.ink }}>
-              Lingevo Privacy & Terms
+              Privacy Policy
+            </Text>
+            <Ionicons name="open-outline" size={18} color={COLORS.inkMuted} />
+          </Pressable>
+
+          <View style={{ height: 1, backgroundColor: COLORS.paper }} />
+
+          <Pressable
+            onPress={() => Linking.openURL('https://lingevo.com/legal/sticktionary/terms/')}
+            style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
+          >
+            <Text style={{ fontSize: 14, fontWeight: '700', color: COLORS.ink }}>
+              Terms of Service
             </Text>
             <Ionicons name="open-outline" size={18} color={COLORS.inkMuted} />
           </Pressable>
