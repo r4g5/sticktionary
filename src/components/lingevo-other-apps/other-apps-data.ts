@@ -191,9 +191,8 @@ export const OTHER_APPS: OtherApp[] = [
     blurb: 'Watch short clips from real creators, tap the words you do not know, then answer a few quick questions. Saved words come back just before you forget them.',
     chip: 'No account needed',
     icon: require('./icons/clipstar.png'),
-    // Live on Google Play (2026-12-06). Android only for the foreseeable future (Paul), so there is no appStoreId and
-    // iOS builds simply do not show it. If an iOS version ever ships, set appStoreId (numeric id, without "id").
-    appStoreId: null,
+    // Live on Google Play (2026-12-06) and released on the App Store (2026-12-24).
+    appStoreId: '6833158039',
     playPackage: 'com.lingevo.clipstar',
     status: 'live',
     recommend: ['shadow-talk', 'vocab-magic', 'readology'],
