@@ -556,6 +556,83 @@ const ANIME_CEL_SKINS: Record<string, StickerImageAsset> = {
   cucumber: require('../../assets/stickers/anime-cel/fruit-and-veg-2/cucumber.webp'),
   mushroom: require('../../assets/stickers/anime-cel/fruit-and-veg-2/mushroom.webp'),
   pear: require('../../assets/stickers/anime-cel/fruit-and-veg-2/pear.webp'),
+
+  // Fruit & Veg (Part 3)
+  cherry: require('../../assets/stickers/anime-cel/fruit-and-veg-3/cherry.webp'),
+  peach: require('../../assets/stickers/anime-cel/fruit-and-veg-3/peach.webp'),
+  pumpkin: require('../../assets/stickers/anime-cel/fruit-and-veg-3/pumpkin.webp'),
+  eggplant: require('../../assets/stickers/anime-cel/fruit-and-veg-3/eggplant.webp'),
+  garlic: require('../../assets/stickers/anime-cel/fruit-and-veg-3/garlic.webp'),
+  lettuce: require('../../assets/stickers/anime-cel/fruit-and-veg-3/lettuce.webp'),
+  radish: require('../../assets/stickers/anime-cel/fruit-and-veg-3/radish.webp'),
+  pea: require('../../assets/stickers/anime-cel/fruit-and-veg-3/pea.webp'),
+  celery: require('../../assets/stickers/anime-cel/fruit-and-veg-3/celery.webp'),
+
+  // Café & Bakery
+  coffee: require('../../assets/stickers/anime-cel/cafe-and-bakery/coffee.webp'),
+  tea: require('../../assets/stickers/anime-cel/cafe-and-bakery/tea.webp'),
+  croissant: require('../../assets/stickers/anime-cel/cafe-and-bakery/croissant.webp'),
+  donut: require('../../assets/stickers/anime-cel/cafe-and-bakery/donut.webp'),
+  cupcake: require('../../assets/stickers/anime-cel/cafe-and-bakery/cupcake.webp'),
+  milk: require('../../assets/stickers/anime-cel/cafe-and-bakery/milk.webp'),
+  juice: require('../../assets/stickers/anime-cel/cafe-and-bakery/juice.webp'),
+  bread: require('../../assets/stickers/anime-cel/cafe-and-bakery/bread.webp'),
+  cheese: require('../../assets/stickers/anime-cel/cafe-and-bakery/cheese.webp'),
+
+  // Meals & Street Food
+  pizza: require('../../assets/stickers/anime-cel/meals-and-street-food/pizza.webp'),
+  burger: require('../../assets/stickers/anime-cel/meals-and-street-food/burger.webp'),
+  sushi: require('../../assets/stickers/anime-cel/meals-and-street-food/sushi.webp'),
+  taco: require('../../assets/stickers/anime-cel/meals-and-street-food/taco.webp'),
+  noodles: require('../../assets/stickers/anime-cel/meals-and-street-food/noodles.webp'),
+  salad: require('../../assets/stickers/anime-cel/meals-and-street-food/salad.webp'),
+  sandwich: require('../../assets/stickers/anime-cel/meals-and-street-food/sandwich.webp'),
+  soup: require('../../assets/stickers/anime-cel/meals-and-street-food/soup.webp'),
+  fries: require('../../assets/stickers/anime-cel/meals-and-street-food/fries.webp'),
+
+  // Kitchen Gear
+  fork: require('../../assets/stickers/anime-cel/kitchen-gear/fork.webp'),
+  spoon: require('../../assets/stickers/anime-cel/kitchen-gear/spoon.webp'),
+  knife: require('../../assets/stickers/anime-cel/kitchen-gear/knife.webp'),
+  mug: require('../../assets/stickers/anime-cel/kitchen-gear/mug.webp'),
+  teapot: require('../../assets/stickers/anime-cel/kitchen-gear/teapot.webp'),
+  pan: require('../../assets/stickers/anime-cel/kitchen-gear/pan.webp'),
+  blender: require('../../assets/stickers/anime-cel/kitchen-gear/blender.webp'),
+  kettle: require('../../assets/stickers/anime-cel/kitchen-gear/kettle.webp'),
+  whisk: require('../../assets/stickers/anime-cel/kitchen-gear/whisk.webp'),
+
+  // Desserts & Sweets
+  cake: require('../../assets/stickers/anime-cel/desserts-and-sweets/cake.webp'),
+  icecream: require('../../assets/stickers/anime-cel/desserts-and-sweets/icecream.webp'),
+  cookie: require('../../assets/stickers/anime-cel/desserts-and-sweets/cookie.webp'),
+  pancake: require('../../assets/stickers/anime-cel/desserts-and-sweets/pancake.webp'),
+  waffle: require('../../assets/stickers/anime-cel/desserts-and-sweets/waffle.webp'),
+  chocolate: require('../../assets/stickers/anime-cel/desserts-and-sweets/chocolate.webp'),
+  lollipop: require('../../assets/stickers/anime-cel/desserts-and-sweets/lollipop.webp'),
+  honey: require('../../assets/stickers/anime-cel/desserts-and-sweets/honey.webp'),
+  popcorn: require('../../assets/stickers/anime-cel/desserts-and-sweets/popcorn.webp'),
+
+  // Supermarket & Pantry
+  yogurt: require('../../assets/stickers/anime-cel/supermarket-and-pantry/yogurt.webp'),
+  soda: require('../../assets/stickers/anime-cel/supermarket-and-pantry/soda.webp'),
+  peanutbutter: require('../../assets/stickers/anime-cel/supermarket-and-pantry/peanutbutter.webp'),
+  jam: require('../../assets/stickers/anime-cel/supermarket-and-pantry/jam.webp'),
+  butter: require('../../assets/stickers/anime-cel/supermarket-and-pantry/butter.webp'),
+  oliveoil: require('../../assets/stickers/anime-cel/supermarket-and-pantry/oliveoil.webp'),
+  cereal: require('../../assets/stickers/anime-cel/supermarket-and-pantry/cereal.webp'),
+  flour: require('../../assets/stickers/anime-cel/supermarket-and-pantry/flour.webp'),
+  ketchup: require('../../assets/stickers/anime-cel/supermarket-and-pantry/ketchup.webp'),
+
+  // Exotic Fruit
+  dragonfruit: require('../../assets/stickers/anime-cel/exotic-fruit/dragonfruit.webp'),
+  pomegranate: require('../../assets/stickers/anime-cel/exotic-fruit/pomegranate.webp'),
+  papaya: require('../../assets/stickers/anime-cel/exotic-fruit/papaya.webp'),
+  kiwi: require('../../assets/stickers/anime-cel/exotic-fruit/kiwi.webp'),
+  mango: require('../../assets/stickers/anime-cel/exotic-fruit/mango.webp'),
+  pineapple: require('../../assets/stickers/anime-cel/exotic-fruit/pineapple.webp'),
+  coconut: require('../../assets/stickers/anime-cel/exotic-fruit/coconut.webp'),
+  fig: require('../../assets/stickers/anime-cel/exotic-fruit/fig.webp'),
+  lychee: require('../../assets/stickers/anime-cel/exotic-fruit/lychee.webp'),
 };
 
 /**

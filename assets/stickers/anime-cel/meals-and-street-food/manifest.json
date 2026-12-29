@@ -1,0 +1,56 @@
+{
+  "pizza": {
+    "width": 281,
+    "height": 255,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000fc000001ff800001ffe00003fff80003fffc0003fffe0007ffff8007ffffc00fffffe01fffffe01fffffe03fffffe03fffffe07fffffc07fffff80fffffe00fffff801fffff001ffffe003fffff003fff9f007ffe06007ff800007ff000007ff000007ef000007860000078000000780000003000000000000000"
+  },
+  "burger": {
+    "width": 274,
+    "height": 256,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000001ff80000ffff0001ffff8003ffffe007ffffe00ffffff01ffffff81ffffff81ffffff83ffffffc7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffff81ffffff81ffffff81ffffff81ffffff80ffffff00ffffff007ffffe001ffff80003ffc0000000000"
+  },
+  "sushi": {
+    "width": 311,
+    "height": 213,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000078000000fc000001fe000001ff000001ffc00007ffe0001fffe0001ffff0003ffff001fffff003fffff807fffffe07fffffe0ffffffe3ffffffe7ffffffe7ffffffc7ffffff87ffffff07fffffe03fffff801fffff000ffffe0007fffc0003fff00001ffe00000ffc000007f8000003e0000001c000000000000"
+  },
+  "taco": {
+    "width": 276,
+    "height": 242,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000007000000ffc00003fff8000ffffc001ffffe003fffff003fffff807fffffc0ffffffc0ffffffe1ffffffe1ffffffe3ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc7ffffff07fffffc07fffff007ffffc007ffff0007fffc0007fff00007ffc00003ff000003fc000001f00000000000000"
+  },
+  "noodles": {
+    "width": 293,
+    "height": 268,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000000380000007c000000fe000fe1fe00fffffe03fffffc0ffffff01ffffff03ffffff83ffffffc7ffffffc7ffffffc7ffffffe7ffffffe7ffffffc7ffffffc7ffffffc7ffffffc3ffffffc3ffffff81ffffff81ffffff00ffffff00fffffe007ffffc003ffff8000ffff00007ffc00003ff800001ff00000000000"
+  },
+  "salad": {
+    "width": 293,
+    "height": 250,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000003c0000fefe0001fffe0001ffff2003fffff01ffffff83ffffff83ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc3ffffffc1ffffff81ffffff80ffffff80ffffff007ffffe003ffffc001ffff8000ffff00007ffe00003ffc00000ff00000000000"
+  },
+  "sandwich": {
+    "width": 286,
+    "height": 250,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000000e0000400e0000e3fe0000ffff0000ffffe00ffffff83ffffffc3ffffffe3ffffffe3ffffffe7ffffffe7ffffffe7ffffffe7ffffffc3ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc3ffffffc3ffffff81fffffc00fffff0003fff80001ffe000007f8000003c000000000000"
+  },
+  "soup": {
+    "width": 285,
+    "height": 253,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000000001e0000003e0000003e001ff07e00fffffc03fffffc0ffffff01ffffff03ffffff83ffffffc7ffffffc7ffffffc7ffffffc7ffffffe7ffffffc7ffffffc7ffffffc7ffffffc3ffffff83ffffff81ffffff81ffffff00ffffff00fffffe007ffffc003ffff8000ffff00007ffc00003ff800001ff00000000000"
+  },
+  "fries": {
+    "width": 235,
+    "height": 271,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000031e0000079f78000ffff800fffffe01ffffff01ffffffc3ffffffe7ffffffe7ffffffe3ffffffc3ffffff83ffffff83ffffff81ffffff81ffffff81ffffff81ffffff81ffffff00ffffff00ffffff00ffffff00ffffff00fffffe00fffffe007ffffe007ffffe007ffffe007ffffe003ffffc001f81f8000000000"
+  }
+}

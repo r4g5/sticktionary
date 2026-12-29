@@ -24,7 +24,7 @@ export const ART_STYLES: ArtStyleMeta[] = [
     name: 'Anime Cel',
     tagline: 'Crisp anime linework & punchy highlights',
     accentColor: '#6366F1',
-    badgeText: 'Fruit & Veg Preview (18)',
+    badgeText: 'Food & Drink Live (81)',
     unlockStars: 0,
     availableNow: true,
   },
