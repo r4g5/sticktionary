@@ -1,0 +1,56 @@
+{
+  "dog": {
+    "width": 239,
+    "height": 299,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000e0060001f81f0001ffff0001ffff0003ffff0003ffff0003ffff0003ffff0007ffff0007ffff0007ffffc003ffffe003ffffc001ffffc001ffffe001ffffff81ffffffc1ffffffc1ffffffe1ffffffe1ffffffe0ffffffe0ffffffe0ffffffc0ffffff80fffffc01fffff803fffff801f3ffe00001f000000000000"
+  },
+  "cat": {
+    "width": 223,
+    "height": 301,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000000038000000fc000301fc0007effc0007fffc0007fffe0007fffe0003ffff8003ffffc001ffffe001ffffe003ffffc003fffe0007fffe001fffff003ffffe007ffffe007ffffe00fffffe00fffffc01fffffc01fffff801fffff801fffff803fffff007fffff007fffff807fffffc03fffff800ffe3c0000000000"
+  },
+  "rabbit": {
+    "width": 197,
+    "height": 304,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000f001c001f807e001fc1fe001fc3fe001fe7fe001feffc000ffffc000ffff8000fffe0001fffc0001fffe001bfffe003fffff007fffff007fffff801fffff801fffff001fffff801fffffc01fffffe00fffffe001fffff001fffffc01fffffe03fffffe01fffffe03fffffc07fffff807ffffc001c0ff0000000000"
+  },
+  "goldfish": {
+    "width": 281,
+    "height": 248,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000e0000001e0000003f00e0007f03e0007f87fe007fc7fe00ffeffe01ffeffc03fffffc07fffffc0ffffff81ffffff03ffffff07fffffe07fffffc07fffffc07fffffc07fffffe07fffffe03ffffff01ffffff03ffffff03ffffff87ffffbfc3cffc0f8007fc000007fe000007fe000003be0000019e00000000000"
+  },
+  "parrot": {
+    "width": 281,
+    "height": 272,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000000001c0000007c0e0001fc3fc007fe7fe03ffe7ff0fffc7ff9fffc7ffbfffc7ffbfffc7ffffff87ffffff87fffffe03fffffe01fffffc01fffff803ffffe003ffffe001ffffc001ffffc001ffff8000ffff80007fff80003fffc0001ffff8001fffff80ffffffe0ffffffe0f7f8ff8003c00000038000000000000"
+  },
+  "cow": {
+    "width": 300,
+    "height": 266,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000dcc00000ffc00003ffe00007fff80007fff80007fff80003fffc7e00ffffff00ffffff00ffffff80ffffff80ffffff80ffffff80ffffff807fffff801fffff801fffffc01fffffc01fffffe00fffffe007ffffe007ffffe007f8ff6007f8ef0007f9ef0007f9ef0007f9ef000ff9cf000ff00e00007000000000000"
+  },
+  "pig": {
+    "width": 276,
+    "height": 244,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000007000e0007e03e0007f7fe0007fffe0007fffe3807fffe3e3ffffe3ffffffc3ffffffc3ffffffc1ffffffc1ffffffc1ffffffc1ffffffc3ffffffc3ffffff83ffffff83ffffff03fffffc03fffffc03fffffc07fffffe07fffffe07effffe0787df9f0787cf9f0783cf8f0701cf860000078000000380000000000"
+  },
+  "chicken": {
+    "width": 222,
+    "height": 289,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000fc000001fe000003fe000003fe000003ff000307ff800f87ffc01fc3ffc03fc3ffe07fe1fff1ffe1ffffffe3ffffffe3ffffffe3ffffffc3ffffffc3ffffff83ffffff03fffffe01fffffe00fffffe007ffffc001ffff80007fff00003ffc00003ff00001fef00003fff00007fff00000eff0000007700000000000"
+  },
+  "horse": {
+    "width": 281,
+    "height": 297,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000001b8000003fc000003ff800007ff800007ffc00007fff00003fff00003fff00007fff80007fffffe07ffffff07ffffff83bfffff803fffff803fffff803fffffc03fffffe03fffffc03fffffe07fffffe0ffefffc0f1c7bfc073c7bdc07bc79c803fcf1c003fcf1c001fdf1c0007de3c00078c3c00078000000000000"
+  }
+}

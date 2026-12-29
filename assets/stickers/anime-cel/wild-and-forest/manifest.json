@@ -1,0 +1,56 @@
+{
+  "fox": {
+    "width": 313,
+    "height": 252,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000007c0000007e0000007e0000007f0002003f00070c7f80079c7f8007fc7f8007fc7f8007fc7fe007fc3fff0ffc3ffffffc3ffffffc1ffffffe0ffffffe03fffffe00fffffe00fffff003ffffe003ffffe003ffffc007ffffe00ffffff00f7c7ff80f781ffc0e700fbc0c7003fc007003dc000001c8000001c000000000"
+  },
+  "bear": {
+    "width": 278,
+    "height": 270,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000003bfc00007ffe00007ffe00007fff80007fffff007fffffc07fffffe07ffffff07ffffff87ffffffc7ffffffc3ffffffc1ffffffe0ffffffe0ffffffe0ffffffe0ffffffe0ffffffe0ffffffe0ffffffe0ffffffe07fffffe07fffffe07fffefe07f7fe7e0feffefe1ffffcfe1ffff0fc0fdfc030001f800000000000"
+  },
+  "owl": {
+    "width": 308,
+    "height": 287,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000006000007c700000fe7c0003fe7e000ffe7f001ffe7f803ffe7ffc7ffe3ffe7ffc3ffffffc1ffffff80ffffff00ffffff007ffffe003ffff8003ffff8001ffff0001fffe0001fffc0001fff80001fffc0001fffc0003fffc0007bffe000ffffe000ffffe0003fffe00007ffe00000ffc000003f8000000700000000000"
+  },
+  "deer": {
+    "width": 255,
+    "height": 347,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000fc07c000fe0fc000fe0fe000fe07e000ffe7e0007fefe0003fffc0003fffc0000fff800007ff000001fe000001ff000e0fff007ffffc01fffffc03fffffc03fffffc03fffff801fffff001fffff001ffffe003ff9fc003ff1fc003de1fc0078e0fc0078f0fc007878fc00787cfc00783cfe003800fc0000000000"
+  },
+  "squirrel": {
+    "width": 291,
+    "height": 285,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000001860000038e0fe0039e1ff003fe3ffc03fe7ffc07fefffe07fefffe0ffffffe0ffffffe3ffffffe7ffffffe7ffffffc7ffffffc3fffffe01fffffe03ffffff03ffffff03ffffff03ffffff03ffffff01ffffff00ffffff007ffffe001ffffe000ffffc001ffff8003fffe0003fff80003c7f0000003c00000000000"
+  },
+  "wolf": {
+    "width": 302,
+    "height": 302,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000780000007f8000007fe000007ffc00007ffc00007ff800007ff800003ffc00001ffe00001fff80001ffffc001fffff001fffff800fffffc00fffffc00fffffe007fffff007fffff803fffffc03fffffe03fffffe03fcfffe03fc7bfe03fc79e003fc79e003fdf0e007fdf1e00ff9e1e00ff801e000f8000000000000"
+  },
+  "hedgehog": {
+    "width": 290,
+    "height": 231,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000fa000007ffe0000ffff0001ffff8003ffffe00fffffe00ffffff01ffffff81ffffff81ffffffc3ffffffc3ffffffc3ffffffc7ffffffc7ffffffc7ffffff87ffffff87ffffffc7ffffffc7ffffffe7ffffffe7ffffffe3ffffffe3ffffffc3fffffe01fffff800fffffc003ffffc000f1fb800000f00000000000"
+  },
+  "raccoon": {
+    "width": 303,
+    "height": 233,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000f003c000f807c001ffffc001ffffc1e1ffffc3e1ffffc7e0ffffcfe0ffffdfe0ffffdfe0ffffdfe0ffffffe1ffffffe3ffffffe3ffffffe3ffffffe3ffffffe1ffffffe1ffffffe0ffffffe0ffffffe1ffffffe1ffffffc3ffffffc3ffffffc3ffffff87ffffff87ffffff001ffe00000ffc0000077800000000000"
+  },
+  "frog": {
+    "width": 300,
+    "height": 229,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000038c000007fe000007ff00000fff000007ffc00007fff0000ffff8000ffff80007fffc0003fffc0003fffe0007fffe0007ffffc00fffffe03fbfffe07fdfffe07ffffff07ffffff03f3ffff03f7ffff8107ff3f8007ff1fc003fe0fc0007e0fe000ff0fe000fe0fe000fc0fc0007c07c0007c01c0006000800000000"
+  }
+}

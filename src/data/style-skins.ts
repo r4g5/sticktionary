@@ -633,6 +633,28 @@ const ANIME_CEL_SKINS: Record<string, StickerImageAsset> = {
   coconut: require('../../assets/stickers/anime-cel/exotic-fruit/coconut.webp'),
   fig: require('../../assets/stickers/anime-cel/exotic-fruit/fig.webp'),
   lychee: require('../../assets/stickers/anime-cel/exotic-fruit/lychee.webp'),
+
+  // Pets & Farm
+  dog: require('../../assets/stickers/anime-cel/pets-and-farm/dog.webp'),
+  cat: require('../../assets/stickers/anime-cel/pets-and-farm/cat.webp'),
+  rabbit: require('../../assets/stickers/anime-cel/pets-and-farm/rabbit.webp'),
+  goldfish: require('../../assets/stickers/anime-cel/pets-and-farm/goldfish.webp'),
+  parrot: require('../../assets/stickers/anime-cel/pets-and-farm/parrot.webp'),
+  cow: require('../../assets/stickers/anime-cel/pets-and-farm/cow.webp'),
+  pig: require('../../assets/stickers/anime-cel/pets-and-farm/pig.webp'),
+  chicken: require('../../assets/stickers/anime-cel/pets-and-farm/chicken.webp'),
+  horse: require('../../assets/stickers/anime-cel/pets-and-farm/horse.webp'),
+
+  // Wild & Forest
+  fox: require('../../assets/stickers/anime-cel/wild-and-forest/fox.webp'),
+  bear: require('../../assets/stickers/anime-cel/wild-and-forest/bear.webp'),
+  owl: require('../../assets/stickers/anime-cel/wild-and-forest/owl.webp'),
+  deer: require('../../assets/stickers/anime-cel/wild-and-forest/deer.webp'),
+  squirrel: require('../../assets/stickers/anime-cel/wild-and-forest/squirrel.webp'),
+  wolf: require('../../assets/stickers/anime-cel/wild-and-forest/wolf.webp'),
+  hedgehog: require('../../assets/stickers/anime-cel/wild-and-forest/hedgehog.webp'),
+  raccoon: require('../../assets/stickers/anime-cel/wild-and-forest/raccoon.webp'),
+  frog: require('../../assets/stickers/anime-cel/wild-and-forest/frog.webp'),
 };
 
 /**
