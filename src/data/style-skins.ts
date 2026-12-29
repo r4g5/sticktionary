@@ -666,6 +666,105 @@ const ANIME_CEL_SKINS: Record<string, StickerImageAsset> = {
   penguin: require('../../assets/stickers/anime-cel/safari-and-zoo/penguin.webp'),
   kangaroo: require('../../assets/stickers/anime-cel/safari-and-zoo/kangaroo.webp'),
   panda: require('../../assets/stickers/anime-cel/safari-and-zoo/panda.webp'),
+
+  // Ocean & Bugs
+  whale: require('../../assets/stickers/anime-cel/ocean-and-bugs/whale.webp'),
+  octopus: require('../../assets/stickers/anime-cel/ocean-and-bugs/octopus.webp'),
+  shark: require('../../assets/stickers/anime-cel/ocean-and-bugs/shark.webp'),
+  turtle: require('../../assets/stickers/anime-cel/ocean-and-bugs/turtle.webp'),
+  crab: require('../../assets/stickers/anime-cel/ocean-and-bugs/crab.webp'),
+  butterfly: require('../../assets/stickers/anime-cel/ocean-and-bugs/butterfly.webp'),
+  bee: require('../../assets/stickers/anime-cel/ocean-and-bugs/bee.webp'),
+  ladybug: require('../../assets/stickers/anime-cel/ocean-and-bugs/ladybug.webp'),
+  snail: require('../../assets/stickers/anime-cel/ocean-and-bugs/snail.webp'),
+
+  // Weather & Sky
+  sun: require('../../assets/stickers/anime-cel/weather-and-sky/sun.webp'),
+  rainbow: require('../../assets/stickers/anime-cel/weather-and-sky/rainbow.webp'),
+  cloud: require('../../assets/stickers/anime-cel/weather-and-sky/cloud.webp'),
+  lightning: require('../../assets/stickers/anime-cel/weather-and-sky/lightning.webp'),
+  snowflake: require('../../assets/stickers/anime-cel/weather-and-sky/snowflake.webp'),
+  tornado: require('../../assets/stickers/anime-cel/weather-and-sky/tornado.webp'),
+  moon: require('../../assets/stickers/anime-cel/weather-and-sky/moon.webp'),
+  volcano: require('../../assets/stickers/anime-cel/weather-and-sky/volcano.webp'),
+  comet: require('../../assets/stickers/anime-cel/weather-and-sky/comet.webp'),
+
+  // Exotic Wildlife
+  flamingo: require('../../assets/stickers/anime-cel/exotic-wildlife/flamingo.webp'),
+  chameleon: require('../../assets/stickers/anime-cel/exotic-wildlife/chameleon.webp'),
+  toucan: require('../../assets/stickers/anime-cel/exotic-wildlife/toucan.webp'),
+  platypus: require('../../assets/stickers/anime-cel/exotic-wildlife/platypus.webp'),
+  sloth: require('../../assets/stickers/anime-cel/exotic-wildlife/sloth.webp'),
+  peacock: require('../../assets/stickers/anime-cel/exotic-wildlife/peacock.webp'),
+  jellyfish: require('../../assets/stickers/anime-cel/exotic-wildlife/jellyfish.webp'),
+  seahorse: require('../../assets/stickers/anime-cel/exotic-wildlife/seahorse.webp'),
+  axolotl: require('../../assets/stickers/anime-cel/exotic-wildlife/axolotl.webp'),
+
+  // Everyday Wear
+  shirt: require('../../assets/stickers/anime-cel/everyday-wear/shirt.webp'),
+  jeans: require('../../assets/stickers/anime-cel/everyday-wear/jeans.webp'),
+  dress: require('../../assets/stickers/anime-cel/everyday-wear/dress.webp'),
+  jacket: require('../../assets/stickers/anime-cel/everyday-wear/jacket.webp'),
+  sweater: require('../../assets/stickers/anime-cel/everyday-wear/sweater.webp'),
+  shorts: require('../../assets/stickers/anime-cel/everyday-wear/shorts.webp'),
+  skirt: require('../../assets/stickers/anime-cel/everyday-wear/skirt.webp'),
+  socks: require('../../assets/stickers/anime-cel/everyday-wear/socks.webp'),
+  sneakers: require('../../assets/stickers/anime-cel/everyday-wear/sneakers.webp'),
+
+  // Accessories & Cold Gear
+  hat: require('../../assets/stickers/anime-cel/weather-and-accessories/hat.webp'),
+  scarf: require('../../assets/stickers/anime-cel/weather-and-accessories/scarf.webp'),
+  gloves: require('../../assets/stickers/anime-cel/weather-and-accessories/gloves.webp'),
+  boots: require('../../assets/stickers/anime-cel/weather-and-accessories/boots.webp'),
+  sunglasses: require('../../assets/stickers/anime-cel/weather-and-accessories/sunglasses.webp'),
+  watch: require('../../assets/stickers/anime-cel/weather-and-accessories/watch.webp'),
+  umbrella: require('../../assets/stickers/anime-cel/weather-and-accessories/umbrella.webp'),
+  belt: require('../../assets/stickers/anime-cel/weather-and-accessories/belt.webp'),
+  backpack: require('../../assets/stickers/anime-cel/weather-and-accessories/backpack.webp'),
+
+  // Parts of Clothing
+  zipper: require('../../assets/stickers/anime-cel/parts-of-clothing/zipper.webp'),
+  button: require('../../assets/stickers/anime-cel/parts-of-clothing/button.webp'),
+  collar: require('../../assets/stickers/anime-cel/parts-of-clothing/collar.webp'),
+  pocket: require('../../assets/stickers/anime-cel/parts-of-clothing/pocket.webp'),
+  sleeve: require('../../assets/stickers/anime-cel/parts-of-clothing/sleeve.webp'),
+  shoelace: require('../../assets/stickers/anime-cel/parts-of-clothing/shoelace.webp'),
+  buckle: require('../../assets/stickers/anime-cel/parts-of-clothing/buckle.webp'),
+  hood: require('../../assets/stickers/anime-cel/parts-of-clothing/hood.webp'),
+  heel: require('../../assets/stickers/anime-cel/parts-of-clothing/heel.webp'),
+
+  // Living & Bedroom
+  sofa: require('../../assets/stickers/anime-cel/living-and-bedroom/sofa.webp'),
+  bed: require('../../assets/stickers/anime-cel/living-and-bedroom/bed.webp'),
+  lamp: require('../../assets/stickers/anime-cel/living-and-bedroom/lamp.webp'),
+  chair: require('../../assets/stickers/anime-cel/living-and-bedroom/chair.webp'),
+  pillow: require('../../assets/stickers/anime-cel/living-and-bedroom/pillow.webp'),
+  clock: require('../../assets/stickers/anime-cel/living-and-bedroom/clock.webp'),
+  rug: require('../../assets/stickers/anime-cel/living-and-bedroom/rug.webp'),
+  bookshelf: require('../../assets/stickers/anime-cel/living-and-bedroom/bookshelf.webp'),
+  candle: require('../../assets/stickers/anime-cel/living-and-bedroom/candle.webp'),
+
+  // Bathroom & Self-Care
+  toothbrush: require('../../assets/stickers/anime-cel/bathroom-and-care/toothbrush.webp'),
+  soap: require('../../assets/stickers/anime-cel/bathroom-and-care/soap.webp'),
+  towel: require('../../assets/stickers/anime-cel/bathroom-and-care/towel.webp'),
+  comb: require('../../assets/stickers/anime-cel/bathroom-and-care/comb.webp'),
+  mirror: require('../../assets/stickers/anime-cel/bathroom-and-care/mirror.webp'),
+  bathtub: require('../../assets/stickers/anime-cel/bathroom-and-care/bathtub.webp'),
+  shampoo: require('../../assets/stickers/anime-cel/bathroom-and-care/shampoo.webp'),
+  sponge: require('../../assets/stickers/anime-cel/bathroom-and-care/sponge.webp'),
+  hairdryer: require('../../assets/stickers/anime-cel/bathroom-and-care/hairdryer.webp'),
+
+  // Tools & DIY
+  hammer: require('../../assets/stickers/anime-cel/tools-and-diy/hammer.webp'),
+  wrench: require('../../assets/stickers/anime-cel/tools-and-diy/wrench.webp'),
+  screwdriver: require('../../assets/stickers/anime-cel/tools-and-diy/screwdriver.webp'),
+  saw: require('../../assets/stickers/anime-cel/tools-and-diy/saw.webp'),
+  ladder: require('../../assets/stickers/anime-cel/tools-and-diy/ladder.webp'),
+  flashlight: require('../../assets/stickers/anime-cel/tools-and-diy/flashlight.webp'),
+  padlock: require('../../assets/stickers/anime-cel/tools-and-diy/padlock.webp'),
+  drill: require('../../assets/stickers/anime-cel/tools-and-diy/drill.webp'),
+  paintroller: require('../../assets/stickers/anime-cel/tools-and-diy/paintroller.webp'),
 };
 
 /**

@@ -29,7 +29,7 @@ def remove_magenta_background(img_rgb: np.ndarray) -> np.ndarray:
     b = img_rgb[:, :, 2].astype(np.float32)
 
     magenta_excess = np.minimum(r, b) - g
-    bg_candidate = ((magenta_excess > 18) & (r > 180) & (b > 180)).astype(np.uint8)
+    bg_candidate = ((magenta_excess > 18) & (r > 180) & (b > 130)).astype(np.uint8)
 
     _, labels = cv2.connectedComponents(bg_candidate, connectivity=4)
     border_labels = set(np.unique(np.concatenate([
@@ -37,7 +37,7 @@ def remove_magenta_background(img_rgb: np.ndarray) -> np.ndarray:
     ])))
     # Also include enclosed interior holes containing definite neon #FF00FF magenta
     # (e.g., donut hole, mug handle) while never touching pink frosting or purple grapes.
-    pure_magenta_holes = (magenta_excess > 150) & (r > 210) & (b > 210) & (g < 60)
+    pure_magenta_holes = (magenta_excess > 130) & (r > 210) & (b > 150) & (g < 60)
     hole_labels = set(np.unique(labels[pure_magenta_holes]))
     bg_labels = (border_labels | hole_labels)
     bg_labels.discard(0)

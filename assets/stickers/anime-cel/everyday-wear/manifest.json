@@ -1,0 +1,56 @@
+{
+  "shirt": {
+    "width": 287,
+    "height": 287,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000003ffc0000ffff0003ffffc007ffffe00fffffe00ffffff01ffffff83ffffff83ffffffc7ffffffe7ffffffe7ffffffe3ffffffc1ffffff80ffffff003ffffc001ffff8001ffff8001ffff8001ffff8001ffff8003ffff8003ffffc003ffffc003ffffc003ffffc003ffffc003ffffc003ffffc001ffff8000000000"
+  },
+  "jeans": {
+    "width": 168,
+    "height": 304,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000ffffff01ffffff81ffffff83ffffffc3ffffffc3ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffe7ffe7ffe7ffe7ffe7ffe7ffe7ffe7ffe7ffe7ffe7ffe7ffc3ffe3ffc3ffc3ffc3ffc3ffc3ffc7ffc3ffe3ffc3ffc3ff81ffc00000000"
+  },
+  "dress": {
+    "width": 205,
+    "height": 303,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000001f00f8003f00fc001f81f8001ffff8001ffff8001ffff8003ffffc003ffffc003ffffc003ffffc001ffff8001ffff8001ffff8001ffff8003ffffc003ffffc007ffffe007ffffe00ffffff00ffffff01ffffff81ffffff83ffffffc3ffffffc3ffffffc7ffffffe7ffffffe7ffffffe1ffffff801ffff8000000000"
+  },
+  "jacket": {
+    "width": 281,
+    "height": 276,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000ff000001ff800007ffe0001ffff8003ffffc003ffffe007ffffe007ffffe00ffffff00ffffff00ffffff81ffffff81ffffff81ffffffc3ffffffc3ffffffc3ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7e7ffe7e3c00003c00000000"
+  },
+  "sweater": {
+    "width": 265,
+    "height": 272,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000003ffc0000ffff0003ffff8003ffffc007ffffe007ffffe00ffffff00ffffff00ffffff01ffffff01ffffff81ffffff81ffffff83ffffff83ffffffc3ffffffc3ffffffc3ffffffc7ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ef00f7e3c00003c00000000"
+  },
+  "shorts": {
+    "width": 260,
+    "height": 232,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000007ffffe007ffffe007ffffe00ffffff00ffffff00ffffff00ffffff01ffffff81ffffff81ffffff81ffffff81ffffff81ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc0ffffff001fe7f8000000000"
+  },
+  "skirt": {
+    "width": 255,
+    "height": 227,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000001ffff8001ffff8001ffff8003ffffc003ffffc003ffffc007ffffe007ffffe007ffffe00ffffff00ffffff00ffffff00ffffff01ffffff81ffffff81ffffff81ffffff83ffffffc3ffffffc3ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc0ffffff003ffffc0003ffc0000000000"
+  },
+  "socks": {
+    "width": 183,
+    "height": 242,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000001ff800007ffc00007ffff8007ffffc007ffffc007ffffc003ffffc003ffffc003ffffc003ffff8003ffff8003ffff8007ffff8007ffff800fffffc00fffffc01fffffe03fffffe0ffffffe1ffffffe3ffffffc3ffffff87ffffff07fffffc07fffff803fffff001ffffe00033ffc00001ff800000fe00000000000"
+  },
+  "sneakers": {
+    "width": 272,
+    "height": 214,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000001c000007fc00000ffc18000ffe3c000ffffc001ffffc001ffffc001ffffc003ffffc003ffffc007ffffc00fffffc01fffffc03fffffe07fffffe0ffffffe1ffffffe3ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc7ffffff83fffffe007ffffc0007fff80007fff00003ffc00000ff00000000000"
+  }
+}
