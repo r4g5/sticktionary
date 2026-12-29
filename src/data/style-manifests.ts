@@ -57,6 +57,7 @@ import animeCelFruitAndVeg from '../../assets/stickers/anime-cel/fruit-and-veg/m
 import animeCelKitchenGear from '../../assets/stickers/anime-cel/kitchen-gear/manifest.json';
 import animeCelMealsAndStreetFood from '../../assets/stickers/anime-cel/meals-and-street-food/manifest.json';
 import animeCelPetsAndFarm from '../../assets/stickers/anime-cel/pets-and-farm/manifest.json';
+import animeCelSafariAndZoo from '../../assets/stickers/anime-cel/safari-and-zoo/manifest.json';
 import animeCelSupermarketAndPantry from '../../assets/stickers/anime-cel/supermarket-and-pantry/manifest.json';
 import animeCelWildAndForest from '../../assets/stickers/anime-cel/wild-and-forest/manifest.json';
 
@@ -122,6 +123,7 @@ export const STYLE_MANIFESTS: Partial<Record<ArtStyleId, ManifestMap>> = {
     ...animeCelKitchenGear,
     ...animeCelMealsAndStreetFood,
     ...animeCelPetsAndFarm,
+    ...animeCelSafariAndZoo,
     ...animeCelSupermarketAndPantry,
     ...animeCelWildAndForest,
   },

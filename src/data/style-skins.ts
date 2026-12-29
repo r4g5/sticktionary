@@ -655,6 +655,17 @@ const ANIME_CEL_SKINS: Record<string, StickerImageAsset> = {
   hedgehog: require('../../assets/stickers/anime-cel/wild-and-forest/hedgehog.webp'),
   raccoon: require('../../assets/stickers/anime-cel/wild-and-forest/raccoon.webp'),
   frog: require('../../assets/stickers/anime-cel/wild-and-forest/frog.webp'),
+
+  // Safari & Zoo
+  lion: require('../../assets/stickers/anime-cel/safari-and-zoo/lion.webp'),
+  elephant: require('../../assets/stickers/anime-cel/safari-and-zoo/elephant.webp'),
+  giraffe: require('../../assets/stickers/anime-cel/safari-and-zoo/giraffe.webp'),
+  zebra: require('../../assets/stickers/anime-cel/safari-and-zoo/zebra.webp'),
+  monkey: require('../../assets/stickers/anime-cel/safari-and-zoo/monkey.webp'),
+  tiger: require('../../assets/stickers/anime-cel/safari-and-zoo/tiger.webp'),
+  penguin: require('../../assets/stickers/anime-cel/safari-and-zoo/penguin.webp'),
+  kangaroo: require('../../assets/stickers/anime-cel/safari-and-zoo/kangaroo.webp'),
+  panda: require('../../assets/stickers/anime-cel/safari-and-zoo/panda.webp'),
 };
 
 /**
