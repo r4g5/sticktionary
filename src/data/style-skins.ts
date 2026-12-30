@@ -765,6 +765,105 @@ const ANIME_CEL_SKINS: Record<string, StickerImageAsset> = {
   padlock: require('../../assets/stickers/anime-cel/tools-and-diy/padlock.webp'),
   drill: require('../../assets/stickers/anime-cel/tools-and-diy/drill.webp'),
   paintroller: require('../../assets/stickers/anime-cel/tools-and-diy/paintroller.webp'),
+
+  // Desk & Classroom
+  pencil: require('../../assets/stickers/anime-cel/desk-and-school/pencil.webp'),
+  notebook: require('../../assets/stickers/anime-cel/desk-and-school/notebook.webp'),
+  scissors: require('../../assets/stickers/anime-cel/desk-and-school/scissors.webp'),
+  ruler: require('../../assets/stickers/anime-cel/desk-and-school/ruler.webp'),
+  eraser: require('../../assets/stickers/anime-cel/desk-and-school/eraser.webp'),
+  globe: require('../../assets/stickers/anime-cel/desk-and-school/globe.webp'),
+  calculator: require('../../assets/stickers/anime-cel/desk-and-school/calculator.webp'),
+  stapler: require('../../assets/stickers/anime-cel/desk-and-school/stapler.webp'),
+  crayon: require('../../assets/stickers/anime-cel/desk-and-school/crayon.webp'),
+
+  // Gadgets & Tech
+  laptop: require('../../assets/stickers/anime-cel/gadgets-and-tech/laptop.webp'),
+  smartphone: require('../../assets/stickers/anime-cel/gadgets-and-tech/smartphone.webp'),
+  headphones: require('../../assets/stickers/anime-cel/gadgets-and-tech/headphones.webp'),
+  camera: require('../../assets/stickers/anime-cel/gadgets-and-tech/camera.webp'),
+  keyboard: require('../../assets/stickers/anime-cel/gadgets-and-tech/keyboard.webp'),
+  mouse: require('../../assets/stickers/anime-cel/gadgets-and-tech/mouse.webp'),
+  battery: require('../../assets/stickers/anime-cel/gadgets-and-tech/battery.webp'),
+  charger: require('../../assets/stickers/anime-cel/gadgets-and-tech/charger.webp'),
+  printer: require('../../assets/stickers/anime-cel/gadgets-and-tech/printer.webp'),
+
+  // Shapes & Patterns
+  circle: require('../../assets/stickers/anime-cel/shapes-and-patterns/circle.webp'),
+  triangle: require('../../assets/stickers/anime-cel/shapes-and-patterns/triangle.webp'),
+  square: require('../../assets/stickers/anime-cel/shapes-and-patterns/square.webp'),
+  diamond: require('../../assets/stickers/anime-cel/shapes-and-patterns/diamond.webp'),
+  hexagon: require('../../assets/stickers/anime-cel/shapes-and-patterns/hexagon.webp'),
+  spiral: require('../../assets/stickers/anime-cel/shapes-and-patterns/spiral.webp'),
+  stripes: require('../../assets/stickers/anime-cel/shapes-and-patterns/stripes.webp'),
+  checkered: require('../../assets/stickers/anime-cel/shapes-and-patterns/checkered.webp'),
+  zigzag: require('../../assets/stickers/anime-cel/shapes-and-patterns/zigzag.webp'),
+
+  // Science Lab
+  microscope: require('../../assets/stickers/anime-cel/science-lab/microscope.webp'),
+  telescope: require('../../assets/stickers/anime-cel/science-lab/telescope.webp'),
+  magnet: require('../../assets/stickers/anime-cel/science-lab/magnet.webp'),
+  beaker: require('../../assets/stickers/anime-cel/science-lab/beaker.webp'),
+  thermometer: require('../../assets/stickers/anime-cel/science-lab/thermometer.webp'),
+  compass: require('../../assets/stickers/anime-cel/science-lab/compass.webp'),
+  prism: require('../../assets/stickers/anime-cel/science-lab/prism.webp'),
+  fossil: require('../../assets/stickers/anime-cel/science-lab/fossil.webp'),
+  dna: require('../../assets/stickers/anime-cel/science-lab/dna.webp'),
+
+  // Vehicles
+  car: require('../../assets/stickers/anime-cel/vehicles/car.webp'),
+  bus: require('../../assets/stickers/anime-cel/vehicles/bus.webp'),
+  bicycle: require('../../assets/stickers/anime-cel/vehicles/bicycle.webp'),
+  train: require('../../assets/stickers/anime-cel/vehicles/train.webp'),
+  airplane: require('../../assets/stickers/anime-cel/vehicles/airplane.webp'),
+  boat: require('../../assets/stickers/anime-cel/vehicles/boat.webp'),
+  taxi: require('../../assets/stickers/anime-cel/vehicles/taxi.webp'),
+  motorcycle: require('../../assets/stickers/anime-cel/vehicles/motorcycle.webp'),
+  helicopter: require('../../assets/stickers/anime-cel/vehicles/helicopter.webp'),
+
+  // Around Town
+  bridge: require('../../assets/stickers/anime-cel/around-town/bridge.webp'),
+  fountain: require('../../assets/stickers/anime-cel/around-town/fountain.webp'),
+  bench: require('../../assets/stickers/anime-cel/around-town/bench.webp'),
+  mailbox: require('../../assets/stickers/anime-cel/around-town/mailbox.webp'),
+  lighthouse: require('../../assets/stickers/anime-cel/around-town/lighthouse.webp'),
+  tent: require('../../assets/stickers/anime-cel/around-town/tent.webp'),
+  castle: require('../../assets/stickers/anime-cel/around-town/castle.webp'),
+  skyscraper: require('../../assets/stickers/anime-cel/around-town/skyscraper.webp'),
+  signpost: require('../../assets/stickers/anime-cel/around-town/signpost.webp'),
+
+  // Shopping & Money
+  coin: require('../../assets/stickers/anime-cel/shopping-and-money/coin.webp'),
+  wallet: require('../../assets/stickers/anime-cel/shopping-and-money/wallet.webp'),
+  creditcard: require('../../assets/stickers/anime-cel/shopping-and-money/creditcard.webp'),
+  receipt: require('../../assets/stickers/anime-cel/shopping-and-money/receipt.webp'),
+  shoppingcart: require('../../assets/stickers/anime-cel/shopping-and-money/shoppingcart.webp'),
+  pricetag: require('../../assets/stickers/anime-cel/shopping-and-money/pricetag.webp'),
+  cashregister: require('../../assets/stickers/anime-cel/shopping-and-money/cashregister.webp'),
+  piggybank: require('../../assets/stickers/anime-cel/shopping-and-money/piggybank.webp'),
+  coupon: require('../../assets/stickers/anime-cel/shopping-and-money/coupon.webp'),
+
+  // Beach & Summer
+  seashell: require('../../assets/stickers/anime-cel/beach-and-summer/seashell.webp'),
+  sandcastle: require('../../assets/stickers/anime-cel/beach-and-summer/sandcastle.webp'),
+  beachball: require('../../assets/stickers/anime-cel/beach-and-summer/beachball.webp'),
+  flipflops: require('../../assets/stickers/anime-cel/beach-and-summer/flipflops.webp'),
+  sunscreen: require('../../assets/stickers/anime-cel/beach-and-summer/sunscreen.webp'),
+  beachumbrella: require('../../assets/stickers/anime-cel/beach-and-summer/beachumbrella.webp'),
+  palmtree: require('../../assets/stickers/anime-cel/beach-and-summer/palmtree.webp'),
+  starfish: require('../../assets/stickers/anime-cel/beach-and-summer/starfish.webp'),
+  lifebuoy: require('../../assets/stickers/anime-cel/beach-and-summer/lifebuoy.webp'),
+
+  // Travel & Adventure
+  suitcase: require('../../assets/stickers/anime-cel/airport-and-adventure/suitcase.webp'),
+  passport: require('../../assets/stickers/anime-cel/airport-and-adventure/passport.webp'),
+  map: require('../../assets/stickers/anime-cel/airport-and-adventure/map.webp'),
+  binoculars: require('../../assets/stickers/anime-cel/airport-and-adventure/binoculars.webp'),
+  ticket: require('../../assets/stickers/anime-cel/airport-and-adventure/ticket.webp'),
+  anchor: require('../../assets/stickers/anime-cel/airport-and-adventure/anchor.webp'),
+  snorkel: require('../../assets/stickers/anime-cel/airport-and-adventure/snorkel.webp'),
+  lantern: require('../../assets/stickers/anime-cel/airport-and-adventure/lantern.webp'),
+  hammock: require('../../assets/stickers/anime-cel/airport-and-adventure/hammock.webp'),
 };
 
 /**
