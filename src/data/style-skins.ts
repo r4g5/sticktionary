@@ -864,6 +864,94 @@ const ANIME_CEL_SKINS: Record<string, StickerImageAsset> = {
   snorkel: require('../../assets/stickers/anime-cel/airport-and-adventure/snorkel.webp'),
   lantern: require('../../assets/stickers/anime-cel/airport-and-adventure/lantern.webp'),
   hammock: require('../../assets/stickers/anime-cel/airport-and-adventure/hammock.webp'),
+
+  // Construction & Machines
+  crane: require('../../assets/stickers/anime-cel/construction-and-machines/crane.webp'),
+  excavator: require('../../assets/stickers/anime-cel/construction-and-machines/excavator.webp'),
+  bulldozer: require('../../assets/stickers/anime-cel/construction-and-machines/bulldozer.webp'),
+  forklift: require('../../assets/stickers/anime-cel/construction-and-machines/forklift.webp'),
+  hardhat: require('../../assets/stickers/anime-cel/construction-and-machines/hardhat.webp'),
+  trafficcone: require('../../assets/stickers/anime-cel/construction-and-machines/trafficcone.webp'),
+  cementmixer: require('../../assets/stickers/anime-cel/construction-and-machines/cementmixer.webp'),
+  dumptruck: require('../../assets/stickers/anime-cel/construction-and-machines/dumptruck.webp'),
+  wheelbarrow: require('../../assets/stickers/anime-cel/construction-and-machines/wheelbarrow.webp'),
+
+  // Sports Gear
+  basketball: require('../../assets/stickers/anime-cel/sports-gear/basketball.webp'),
+  football: require('../../assets/stickers/anime-cel/sports-gear/football.webp'),
+  tennis: require('../../assets/stickers/anime-cel/sports-gear/tennis.webp'),
+  skateboard: require('../../assets/stickers/anime-cel/sports-gear/skateboard.webp'),
+  helmet: require('../../assets/stickers/anime-cel/sports-gear/helmet.webp'),
+  trophy: require('../../assets/stickers/anime-cel/sports-gear/trophy.webp'),
+  dumbbell: require('../../assets/stickers/anime-cel/sports-gear/dumbbell.webp'),
+  surfboard: require('../../assets/stickers/anime-cel/sports-gear/surfboard.webp'),
+  whistle: require('../../assets/stickers/anime-cel/sports-gear/whistle.webp'),
+
+  // Music & Art
+  guitar: require('../../assets/stickers/anime-cel/music-and-art/guitar.webp'),
+  piano: require('../../assets/stickers/anime-cel/music-and-art/piano.webp'),
+  drum: require('../../assets/stickers/anime-cel/music-and-art/drum.webp'),
+  violin: require('../../assets/stickers/anime-cel/music-and-art/violin.webp'),
+  microphone: require('../../assets/stickers/anime-cel/music-and-art/microphone.webp'),
+  palette: require('../../assets/stickers/anime-cel/music-and-art/palette.webp'),
+  paintbrush: require('../../assets/stickers/anime-cel/music-and-art/paintbrush.webp'),
+  easel: require('../../assets/stickers/anime-cel/music-and-art/easel.webp'),
+  trumpet: require('../../assets/stickers/anime-cel/music-and-art/trumpet.webp'),
+
+  // Party & Celebrations
+  balloon: require('../../assets/stickers/anime-cel/party-and-celebrations/balloon.webp'),
+  giftbox: require('../../assets/stickers/anime-cel/party-and-celebrations/giftbox.webp'),
+  fireworks: require('../../assets/stickers/anime-cel/party-and-celebrations/fireworks.webp'),
+  partyhat: require('../../assets/stickers/anime-cel/party-and-celebrations/partyhat.webp'),
+  confetti: require('../../assets/stickers/anime-cel/party-and-celebrations/confetti.webp'),
+  sparkler: require('../../assets/stickers/anime-cel/party-and-celebrations/sparkler.webp'),
+  streamer: require('../../assets/stickers/anime-cel/party-and-celebrations/streamer.webp'),
+  ribbon: require('../../assets/stickers/anime-cel/party-and-celebrations/ribbon.webp'),
+  pinata: require('../../assets/stickers/anime-cel/party-and-celebrations/pinata.webp'),
+
+  // Rare Instruments
+  accordion: require('../../assets/stickers/anime-cel/rare-instruments/accordion.webp'),
+  harp: require('../../assets/stickers/anime-cel/rare-instruments/harp.webp'),
+  banjo: require('../../assets/stickers/anime-cel/rare-instruments/banjo.webp'),
+  saxophone: require('../../assets/stickers/anime-cel/rare-instruments/saxophone.webp'),
+  xylophone: require('../../assets/stickers/anime-cel/rare-instruments/xylophone.webp'),
+  tambourine: require('../../assets/stickers/anime-cel/rare-instruments/tambourine.webp'),
+  bagpipes: require('../../assets/stickers/anime-cel/rare-instruments/bagpipes.webp'),
+  cello: require('../../assets/stickers/anime-cel/rare-instruments/cello.webp'),
+  ukulele: require('../../assets/stickers/anime-cel/rare-instruments/ukulele.webp'),
+
+  // Garden & Flowers
+  sunflower: require('../../assets/stickers/anime-cel/garden-and-plants/sunflower.webp'),
+  rose: require('../../assets/stickers/anime-cel/garden-and-plants/rose.webp'),
+  cactus: require('../../assets/stickers/anime-cel/garden-and-plants/cactus.webp'),
+  tulip: require('../../assets/stickers/anime-cel/garden-and-plants/tulip.webp'),
+  daisy: require('../../assets/stickers/anime-cel/garden-and-plants/daisy.webp'),
+  acorn: require('../../assets/stickers/anime-cel/garden-and-plants/acorn.webp'),
+  leaf: require('../../assets/stickers/anime-cel/garden-and-plants/leaf.webp'),
+  pinecone: require('../../assets/stickers/anime-cel/garden-and-plants/pinecone.webp'),
+  clover: require('../../assets/stickers/anime-cel/garden-and-plants/clover.webp'),
+
+  // Camping & Outdoors
+  campfire: require('../../assets/stickers/anime-cel/camping-and-outdoors/campfire.webp'),
+  sleepingbag: require('../../assets/stickers/anime-cel/camping-and-outdoors/sleepingbag.webp'),
+  firewood: require('../../assets/stickers/anime-cel/camping-and-outdoors/firewood.webp'),
+  cooler: require('../../assets/stickers/anime-cel/camping-and-outdoors/cooler.webp'),
+  thermos: require('../../assets/stickers/anime-cel/camping-and-outdoors/thermos.webp'),
+  pocketknife: require('../../assets/stickers/anime-cel/camping-and-outdoors/pocketknife.webp'),
+  marshmallow: require('../../assets/stickers/anime-cel/camping-and-outdoors/marshmallow.webp'),
+  hikingboots: require('../../assets/stickers/anime-cel/camping-and-outdoors/hikingboots.webp'),
+  canteen: require('../../assets/stickers/anime-cel/camping-and-outdoors/canteen.webp'),
+
+  // Space & Cosmos
+  rocket: require('../../assets/stickers/anime-cel/space-and-cosmos/rocket.webp'),
+  astronaut: require('../../assets/stickers/anime-cel/space-and-cosmos/astronaut.webp'),
+  satellite: require('../../assets/stickers/anime-cel/space-and-cosmos/satellite.webp'),
+  planet: require('../../assets/stickers/anime-cel/space-and-cosmos/planet.webp'),
+  asteroid: require('../../assets/stickers/anime-cel/space-and-cosmos/asteroid.webp'),
+  ufo: require('../../assets/stickers/anime-cel/space-and-cosmos/ufo.webp'),
+  rover: require('../../assets/stickers/anime-cel/space-and-cosmos/rover.webp'),
+  nebula: require('../../assets/stickers/anime-cel/space-and-cosmos/nebula.webp'),
+  eclipse: require('../../assets/stickers/anime-cel/space-and-cosmos/eclipse.webp'),
 };
 
 /**

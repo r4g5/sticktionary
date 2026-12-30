@@ -1,0 +1,56 @@
+{
+  "guitar": {
+    "width": 273,
+    "height": 285,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000000003c0000007e000000fe000001fe000001fe000003fc000007f800000fc000001f8000003f00001ffe00003ffc00007ff800007ff00003fff8000ffff8001ffffc003ffffc007ffffc007ffff8007ffff0007fffe0007fffc0007fffc0003fff80001fff80000fff80000fff000003fe000000fc000000000000"
+  },
+  "piano": {
+    "width": 271,
+    "height": 286,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000001fe000003fe000007fe00000ffc00003fff80007fffc000ffffc001ffffc007ffff800fffff003fffffe1ffffffe1ffffffe1ffffffe7ffffffe7ffffffe7ffffffe7ffffff83ffffff807fffff807fffff0079ffe70071fbc70071fbc30073f3c00073f3c00007f3c00001e3c0000003c0000001c0000000000"
+  },
+  "drum": {
+    "width": 248,
+    "height": 224,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000000e0000003e0000007e400001ffe00fffffe07fffffe0ffffffc1ffffff83ffffff87ffffffc7ffffffc7ffffffc7ffffffc7ffffffc7ffffffc7ffffffe7ffffffe7ffffffe7ffffffc7ffffffc7ffffffc7ffffffc7ffffffc7ffffffc3ffffff81ffffff80ffffff007ffffe001ffff80003ff80000000000"
+  },
+  "violin": {
+    "width": 261,
+    "height": 281,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000000e0000007f000000ff000001ff000000ffe00001ffe00001ffe00003e3e0007fc3c001ffc78003ff878003ff8f0007ffdf0007ffde0007fffc000ffffc007ffff800fffff803fffff003fffff007fff9e007fffbe007fffbc007ffffc003ffff8003ffff8001ffff0000ffff00003ffe0000073800000000000"
+  },
+  "microphone": {
+    "width": 140,
+    "height": 267,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000001fff00007fffe000fffff801fffffc01fffffc03fffffc03fffffc03fffffc07fffff807fffff80ffffff80ffffff00ffffff007fffff003ffffe0007fffc0007ffe00007ffc00007ff800003ff000003fe000003fe000003fe00000fff8001fffffc03fffffe07ffffff07ffffff01fffffe003fffe0000000000"
+  },
+  "palette": {
+    "width": 268,
+    "height": 221,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000001ff00000fffc0003ffff0007ffff801fffffc03fffffc07fffffe0ffffffe0ffffffe1ffffffe3ffffffe3ffffffe3ffffffe7ffffffc7ffffff87fffffc07fffff807fffffc07fffffe07fffffe07fffffe07fffffe03fffffe03fffffc01fffff801fffff800ffffe0007fffc0001fff000007f800000000000"
+  },
+  "paintbrush": {
+    "width": 244,
+    "height": 254,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000000000e0000001e0000007e000000fe000001fc000003f8000007f000000fe000001fe000003fc000007f800000ff000001fe000003fc000007f8000007f800000ff000001fe000003fc000007f800000ff000001fe000003fc000007f800000ff000001fe000001fc000007fc000007f8000007e00000000000000"
+  },
+  "easel": {
+    "width": 183,
+    "height": 285,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000f8000000f8000000f800000fffc0000fffc003ffffff07ffffff87ffffff87ffffff87ffffff83ffffffc3ffffffc3ffffffc3ffffffc3ffffffc1ffffffe1ffffffe1ffffffe1ffffff80fffffe007fffbf007f9f9f00ffdfff80ffffff81ffffff81ffff8fc1ffc007c0ef8007c00f8003800f8000000000000"
+  },
+  "trumpet": {
+    "width": 276,
+    "height": 263,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000001c0000003e0000003f0000001f8000003fc000003fe000007fe00000ffe00001ffe00003fce00007f800000ffc00003ffc0000fffe0001fffc0003fffc0007fff80007fff00007ffe0000fffc0001fff80003fff80007fff80007fff8000fbff0001f3fe0007fffc0007ffc000079f0000030c0000000000000"
+  }
+}

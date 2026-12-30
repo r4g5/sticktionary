@@ -53,6 +53,8 @@ import animeCelAroundTown from '../../assets/stickers/anime-cel/around-town/mani
 import animeCelBathroomAndCare from '../../assets/stickers/anime-cel/bathroom-and-care/manifest.json';
 import animeCelBeachAndSummer from '../../assets/stickers/anime-cel/beach-and-summer/manifest.json';
 import animeCelCafeAndBakery from '../../assets/stickers/anime-cel/cafe-and-bakery/manifest.json';
+import animeCelCampingAndOutdoors from '../../assets/stickers/anime-cel/camping-and-outdoors/manifest.json';
+import animeCelConstructionAndMachines from '../../assets/stickers/anime-cel/construction-and-machines/manifest.json';
 import animeCelDeskAndSchool from '../../assets/stickers/anime-cel/desk-and-school/manifest.json';
 import animeCelDessertsAndSweets from '../../assets/stickers/anime-cel/desserts-and-sweets/manifest.json';
 import animeCelEverydayWear from '../../assets/stickers/anime-cel/everyday-wear/manifest.json';
@@ -62,16 +64,22 @@ import animeCelFruitAndVeg2 from '../../assets/stickers/anime-cel/fruit-and-veg-
 import animeCelFruitAndVeg3 from '../../assets/stickers/anime-cel/fruit-and-veg-3/manifest.json';
 import animeCelFruitAndVeg from '../../assets/stickers/anime-cel/fruit-and-veg/manifest.json';
 import animeCelGadgetsAndTech from '../../assets/stickers/anime-cel/gadgets-and-tech/manifest.json';
+import animeCelGardenAndPlants from '../../assets/stickers/anime-cel/garden-and-plants/manifest.json';
 import animeCelKitchenGear from '../../assets/stickers/anime-cel/kitchen-gear/manifest.json';
 import animeCelLivingAndBedroom from '../../assets/stickers/anime-cel/living-and-bedroom/manifest.json';
 import animeCelMealsAndStreetFood from '../../assets/stickers/anime-cel/meals-and-street-food/manifest.json';
+import animeCelMusicAndArt from '../../assets/stickers/anime-cel/music-and-art/manifest.json';
 import animeCelOceanAndBugs from '../../assets/stickers/anime-cel/ocean-and-bugs/manifest.json';
 import animeCelPartsOfClothing from '../../assets/stickers/anime-cel/parts-of-clothing/manifest.json';
+import animeCelPartyAndCelebrations from '../../assets/stickers/anime-cel/party-and-celebrations/manifest.json';
 import animeCelPetsAndFarm from '../../assets/stickers/anime-cel/pets-and-farm/manifest.json';
+import animeCelRareInstruments from '../../assets/stickers/anime-cel/rare-instruments/manifest.json';
 import animeCelSafariAndZoo from '../../assets/stickers/anime-cel/safari-and-zoo/manifest.json';
 import animeCelScienceLab from '../../assets/stickers/anime-cel/science-lab/manifest.json';
 import animeCelShapesAndPatterns from '../../assets/stickers/anime-cel/shapes-and-patterns/manifest.json';
 import animeCelShoppingAndMoney from '../../assets/stickers/anime-cel/shopping-and-money/manifest.json';
+import animeCelSpaceAndCosmos from '../../assets/stickers/anime-cel/space-and-cosmos/manifest.json';
+import animeCelSportsGear from '../../assets/stickers/anime-cel/sports-gear/manifest.json';
 import animeCelSupermarketAndPantry from '../../assets/stickers/anime-cel/supermarket-and-pantry/manifest.json';
 import animeCelToolsAndDiy from '../../assets/stickers/anime-cel/tools-and-diy/manifest.json';
 import animeCelVehicles from '../../assets/stickers/anime-cel/vehicles/manifest.json';
@@ -137,6 +145,8 @@ export const STYLE_MANIFESTS: Partial<Record<ArtStyleId, ManifestMap>> = {
     ...animeCelBathroomAndCare,
     ...animeCelBeachAndSummer,
     ...animeCelCafeAndBakery,
+    ...animeCelCampingAndOutdoors,
+    ...animeCelConstructionAndMachines,
     ...animeCelDeskAndSchool,
     ...animeCelDessertsAndSweets,
     ...animeCelEverydayWear,
@@ -146,16 +156,22 @@ export const STYLE_MANIFESTS: Partial<Record<ArtStyleId, ManifestMap>> = {
     ...animeCelFruitAndVeg3,
     ...animeCelFruitAndVeg,
     ...animeCelGadgetsAndTech,
+    ...animeCelGardenAndPlants,
     ...animeCelKitchenGear,
     ...animeCelLivingAndBedroom,
     ...animeCelMealsAndStreetFood,
+    ...animeCelMusicAndArt,
     ...animeCelOceanAndBugs,
     ...animeCelPartsOfClothing,
+    ...animeCelPartyAndCelebrations,
     ...animeCelPetsAndFarm,
+    ...animeCelRareInstruments,
     ...animeCelSafariAndZoo,
     ...animeCelScienceLab,
     ...animeCelShapesAndPatterns,
     ...animeCelShoppingAndMoney,
+    ...animeCelSpaceAndCosmos,
+    ...animeCelSportsGear,
     ...animeCelSupermarketAndPantry,
     ...animeCelToolsAndDiy,
     ...animeCelVehicles,

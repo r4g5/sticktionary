@@ -1,0 +1,56 @@
+{
+  "campfire": {
+    "width": 273,
+    "height": 284,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000060000001e0000003f0000003f0000007f0000007f0000067fe00007ffe0000ffff0000ffff0000ffff00007ffe0000ffff0000ffff0000ffff8000ffff8001ffff800ffffff01ffffff83ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc3ffffff80fffffe003ffffc0001ffc0000000000"
+  },
+  "sleepingbag": {
+    "width": 291,
+    "height": 229,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000000fc000001fe00000fff00007fff8001ffffc003ffffc01fffffe07fffffe0ffffffe1ffffffe3ffffffe3ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc7ffffffc7ffffff87ffffff07fffffc07fffff007ffffe007ffff8007ffff0003fff00001ffe000007fc000001f0000000000000"
+  },
+  "firewood": {
+    "width": 281,
+    "height": 231,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000000700000f3f80001fffc0001fffe0001ffff0001ffff0007ffff801fffff803fffffc07fffffc1ffffffc1ffffffc3ffffffe3ffffffe3ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc7ffffff87fffffe07fffffc03fffff803ffffe001ffffc0003fff00001ffe000007fc000000f000000000000"
+  },
+  "cooler": {
+    "width": 273,
+    "height": 284,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000003fc0001fffe003ffffe007ffffe00fffffe00fffffe00ffffff83ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffff81ffffff00fffff0003fff80000ffc000003e000000000000"
+  },
+  "thermos": {
+    "width": 122,
+    "height": 294,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000001ffff8007ffffe00ffffff01ffffff81ffffff81ffffff81ffffff81ffffff83ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc3ffffffc1ffffff803ffffc000000000"
+  },
+  "pocketknife": {
+    "width": 274,
+    "height": 264,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000000007800007ffc01fffffe0ffffffe1ffffffe7ffffffe7ffffffe7ffffffe0ff0fffc0000fff80001fff00007fff0000fffe0301fffc07c1fff807c3fff007ffffe003ffffe003ffff8001ffff0000ffff00007ffe00003ffc00001ff800001ff000000fe0000007c0000003c0000003c0000001c000000000000"
+  },
+  "marshmallow": {
+    "width": 256,
+    "height": 271,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000000078e00001ffe00003ffc00003ff800007ffc0000fffe0001fffe0003fffe0003fffe0003fffe0003fffc0001fff80009fff0001dffe0003fffc0003fdf80003f8600007f0000007e000000fc000001f8000003f0000007f000000fe000001fc000003f8000007f0000007e0000007c0000003800000000000000"
+  },
+  "hikingboots": {
+    "width": 296,
+    "height": 250,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000001e0000003f00000fff00000fff80001fffc003ffffc003ffffe007ffffe003ffffc003ffffe003ffffe003ffffe003fffff003fffff803fffffc07ffffff87ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffc3ffffff01fffffc006ffff80007fff00003ffe00000ff00000000000"
+  },
+  "canteen": {
+    "width": 274,
+    "height": 275,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000007f000000ff800000ff800000ff800000ffc00001ffc00003ffe0000ffff8001ffffc003ffff8003ffffe00fffffe00ffffff01ffffff01ffffff01ffffff03ffffff83ffffff83ffffff87ffffff87ffffff87ffffffc7ffffffe7ffffffe7ffffffe3ffffffe0efffffe001ffffe00001ff800000ff000000000"
+  }
+}
