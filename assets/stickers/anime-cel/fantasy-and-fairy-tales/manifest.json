@@ -1,0 +1,56 @@
+{
+  "dragon": {
+    "width": 317,
+    "height": 301,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000cc000001cc000005ff00001fffc0003ffff0007ffdfc00fffffe01fffdff01fffdff83fffdff83ffffffc3ffffffc7ffffffe7ffffffe7ffffffe7ffffffe6ffffffe61fffff661fffff0007ffff0007ffff8003ffff8003ffff8003ffff8003ffff800fffff801fffff001ffff8001effe000007800000000000"
+  },
+  "unicorn": {
+    "width": 276,
+    "height": 298,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000700000007e6000003ff000003ffc00001ffe00003ffe00003fff80007fff80007fff80003fff80001fffc1c01fffc7f01ffffff01ffffff81ffffffc1ffffffc1ffffffc1ffffffc1ffffffc0ffffffe0ffffffe0ffffffe07bcfffc07fc7ffc07fcf7fe03fcf7fe01fff7fc007ff7c0007fef80007c070000000000"
+  },
+  "crown": {
+    "width": 279,
+    "height": 251,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000003c0000007e0000007e0000007e0000007e0000007e0000077ee000ffffff01ffffff83ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc1ffffffc1ffffff81ffffff81ffffff80ffffff00ffffff00ffffff00ffffff00ffffff00ffffff007ffffe000ffff8000000000"
+  },
+  "sword": {
+    "width": 270,
+    "height": 288,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000000003e0000003e0000007e000000fe0000e1fe0001e3f80003f7f00003ffe00003ffc000007f800000ff800001ffe00003fff00007fff0000ffde0001ff9c0003fe000007fc00000ff800001ff000003fe000007fc00000ff800001ff000003fe000003fc000003f8000007f0000007c0000007000000000000000"
+  },
+  "shield": {
+    "width": 240,
+    "height": 293,
+    "hitmaskSize": 32,
+    "hitmaskHex": "000000000003c000000ff000003ffe0003ffffc03ffffffc7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc3ffffffc3ffffffc1ffffff81ffffff80ffffff007ffffe007ffffe003ffffc001ffff80007ffe00003ffc00000ff0000007e00000000000"
+  },
+  "potion": {
+    "width": 200,
+    "height": 291,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000001ff800003ffc00003ffc00007ffe0000ffff0000ffff00007ffe00003ffe00003ffc00003ffc00007ffe0000ffff0003ffffc007ffffe00ffffff81ffffff83ffffffc3ffffffe7ffffffe7ffffffe7ffffffe7ffffffe7ffffffe3ffffffc3ffffffc1ffffff80ffffff007ffffe001ffff80003ffc0000000000"
+  },
+  "treasurechest": {
+    "width": 276,
+    "height": 284,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000007f80003fffc00fffffe01ffffff03fffffe07fffffe07fffffc07fffff807fffff807fffff007fffff807fffffc07ffffff03ffffffe3ffffffe1ffffffe1ffffffe1ffffffe1ffffffe1ffffffe1ffffffe1ffffffe1ffffffe1ffffffe1ffffffe0ffffff007ffff0000fff800007fc000001e000000000000"
+  },
+  "magicwand": {
+    "width": 245,
+    "height": 288,
+    "hitmaskSize": 32,
+    "hitmaskHex": "0000000000001c0000003c000000dfc00001ffcc0001ffdc000dfffe001ffffe001ffffc000ffffe000ffffe0003fffe0001fffc0003fffe0007fff801fffff003ffffe01fffffe03ffffec03ffeec007ef800007df800007ff000007fe000003fc000001f8000003fc000007fc000007ec000007cc000007800000000000000"
+  },
+  "knight": {
+    "width": 177,
+    "height": 304,
+    "hitmaskSize": 32,
+    "hitmaskHex": "00000000000ff800003fffc0003fffc0003fffc001ffffc007fffffe0ffffffe1ffffff83ffffff03fffff803fffff803fffff801fffff001fffff001fffff000ffffe000fffffc01ffffff83ffffffc3ffffffc3ffffffc7ffffffc7ffffffc3ffffff807fffff807ffffe003ffffc007fbfc000ff9fc0007e1fc0000000000"
+  }
+}

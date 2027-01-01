@@ -52,24 +52,33 @@ import animeCelAirportAndAdventure from '../../assets/stickers/anime-cel/airport
 import animeCelAroundTown from '../../assets/stickers/anime-cel/around-town/manifest.json';
 import animeCelBathroomAndCare from '../../assets/stickers/anime-cel/bathroom-and-care/manifest.json';
 import animeCelBeachAndSummer from '../../assets/stickers/anime-cel/beach-and-summer/manifest.json';
+import animeCelBodyAndFace from '../../assets/stickers/anime-cel/body-and-face/manifest.json';
 import animeCelCafeAndBakery from '../../assets/stickers/anime-cel/cafe-and-bakery/manifest.json';
 import animeCelCampingAndOutdoors from '../../assets/stickers/anime-cel/camping-and-outdoors/manifest.json';
 import animeCelConstructionAndMachines from '../../assets/stickers/anime-cel/construction-and-machines/manifest.json';
+import animeCelDailyRoutineVerbs from '../../assets/stickers/anime-cel/daily-routine-verbs/manifest.json';
 import animeCelDeskAndSchool from '../../assets/stickers/anime-cel/desk-and-school/manifest.json';
 import animeCelDessertsAndSweets from '../../assets/stickers/anime-cel/desserts-and-sweets/manifest.json';
+import animeCelDinosaursAndPrehistoric from '../../assets/stickers/anime-cel/dinosaurs-and-prehistoric/manifest.json';
+import animeCelEmotionsAndFeelings from '../../assets/stickers/anime-cel/emotions-and-feelings/manifest.json';
+import animeCelEverydayActions from '../../assets/stickers/anime-cel/everyday-actions/manifest.json';
 import animeCelEverydayWear from '../../assets/stickers/anime-cel/everyday-wear/manifest.json';
 import animeCelExoticFruit from '../../assets/stickers/anime-cel/exotic-fruit/manifest.json';
 import animeCelExoticWildlife from '../../assets/stickers/anime-cel/exotic-wildlife/manifest.json';
+import animeCelFantasyAndFairyTales from '../../assets/stickers/anime-cel/fantasy-and-fairy-tales/manifest.json';
 import animeCelFruitAndVeg2 from '../../assets/stickers/anime-cel/fruit-and-veg-2/manifest.json';
 import animeCelFruitAndVeg3 from '../../assets/stickers/anime-cel/fruit-and-veg-3/manifest.json';
 import animeCelFruitAndVeg from '../../assets/stickers/anime-cel/fruit-and-veg/manifest.json';
 import animeCelGadgetsAndTech from '../../assets/stickers/anime-cel/gadgets-and-tech/manifest.json';
 import animeCelGardenAndPlants from '../../assets/stickers/anime-cel/garden-and-plants/manifest.json';
+import animeCelHealthAndMedical from '../../assets/stickers/anime-cel/health-and-medical/manifest.json';
+import animeCelJobsAndUniforms from '../../assets/stickers/anime-cel/jobs-and-uniforms/manifest.json';
 import animeCelKitchenGear from '../../assets/stickers/anime-cel/kitchen-gear/manifest.json';
 import animeCelLivingAndBedroom from '../../assets/stickers/anime-cel/living-and-bedroom/manifest.json';
 import animeCelMealsAndStreetFood from '../../assets/stickers/anime-cel/meals-and-street-food/manifest.json';
 import animeCelMusicAndArt from '../../assets/stickers/anime-cel/music-and-art/manifest.json';
 import animeCelOceanAndBugs from '../../assets/stickers/anime-cel/ocean-and-bugs/manifest.json';
+import animeCelOutdoorActions from '../../assets/stickers/anime-cel/outdoor-actions/manifest.json';
 import animeCelPartsOfClothing from '../../assets/stickers/anime-cel/parts-of-clothing/manifest.json';
 import animeCelPartyAndCelebrations from '../../assets/stickers/anime-cel/party-and-celebrations/manifest.json';
 import animeCelPetsAndFarm from '../../assets/stickers/anime-cel/pets-and-farm/manifest.json';
@@ -83,6 +92,7 @@ import animeCelSportsGear from '../../assets/stickers/anime-cel/sports-gear/mani
 import animeCelSupermarketAndPantry from '../../assets/stickers/anime-cel/supermarket-and-pantry/manifest.json';
 import animeCelToolsAndDiy from '../../assets/stickers/anime-cel/tools-and-diy/manifest.json';
 import animeCelVehicles from '../../assets/stickers/anime-cel/vehicles/manifest.json';
+import animeCelVisualAdjectives from '../../assets/stickers/anime-cel/visual-adjectives/manifest.json';
 import animeCelWeatherAndAccessories from '../../assets/stickers/anime-cel/weather-and-accessories/manifest.json';
 import animeCelWeatherAndSky from '../../assets/stickers/anime-cel/weather-and-sky/manifest.json';
 import animeCelWildAndForest from '../../assets/stickers/anime-cel/wild-and-forest/manifest.json';
@@ -144,24 +154,33 @@ export const STYLE_MANIFESTS: Partial<Record<ArtStyleId, ManifestMap>> = {
     ...animeCelAroundTown,
     ...animeCelBathroomAndCare,
     ...animeCelBeachAndSummer,
+    ...animeCelBodyAndFace,
     ...animeCelCafeAndBakery,
     ...animeCelCampingAndOutdoors,
     ...animeCelConstructionAndMachines,
+    ...animeCelDailyRoutineVerbs,
     ...animeCelDeskAndSchool,
     ...animeCelDessertsAndSweets,
+    ...animeCelDinosaursAndPrehistoric,
+    ...animeCelEmotionsAndFeelings,
+    ...animeCelEverydayActions,
     ...animeCelEverydayWear,
     ...animeCelExoticFruit,
     ...animeCelExoticWildlife,
+    ...animeCelFantasyAndFairyTales,
     ...animeCelFruitAndVeg2,
     ...animeCelFruitAndVeg3,
     ...animeCelFruitAndVeg,
     ...animeCelGadgetsAndTech,
     ...animeCelGardenAndPlants,
+    ...animeCelHealthAndMedical,
+    ...animeCelJobsAndUniforms,
     ...animeCelKitchenGear,
     ...animeCelLivingAndBedroom,
     ...animeCelMealsAndStreetFood,
     ...animeCelMusicAndArt,
     ...animeCelOceanAndBugs,
+    ...animeCelOutdoorActions,
     ...animeCelPartsOfClothing,
     ...animeCelPartyAndCelebrations,
     ...animeCelPetsAndFarm,
@@ -175,6 +194,7 @@ export const STYLE_MANIFESTS: Partial<Record<ArtStyleId, ManifestMap>> = {
     ...animeCelSupermarketAndPantry,
     ...animeCelToolsAndDiy,
     ...animeCelVehicles,
+    ...animeCelVisualAdjectives,
     ...animeCelWeatherAndAccessories,
     ...animeCelWeatherAndSky,
     ...animeCelWildAndForest,

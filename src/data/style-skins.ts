@@ -952,6 +952,116 @@ const ANIME_CEL_SKINS: Record<string, StickerImageAsset> = {
   rover: require('../../assets/stickers/anime-cel/space-and-cosmos/rover.webp'),
   nebula: require('../../assets/stickers/anime-cel/space-and-cosmos/nebula.webp'),
   eclipse: require('../../assets/stickers/anime-cel/space-and-cosmos/eclipse.webp'),
+
+  // Dinosaurs & Prehistoric
+  trex: require('../../assets/stickers/anime-cel/dinosaurs-and-prehistoric/trex.webp'),
+  triceratops: require('../../assets/stickers/anime-cel/dinosaurs-and-prehistoric/triceratops.webp'),
+  stegosaurus: require('../../assets/stickers/anime-cel/dinosaurs-and-prehistoric/stegosaurus.webp'),
+  pterodactyl: require('../../assets/stickers/anime-cel/dinosaurs-and-prehistoric/pterodactyl.webp'),
+  mammoth: require('../../assets/stickers/anime-cel/dinosaurs-and-prehistoric/mammoth.webp'),
+  sabertooth: require('../../assets/stickers/anime-cel/dinosaurs-and-prehistoric/sabertooth.webp'),
+  amber: require('../../assets/stickers/anime-cel/dinosaurs-and-prehistoric/amber.webp'),
+  footprint: require('../../assets/stickers/anime-cel/dinosaurs-and-prehistoric/footprint.webp'),
+  skeleton: require('../../assets/stickers/anime-cel/dinosaurs-and-prehistoric/skeleton.webp'),
+
+  // Fantasy & Fairy Tales
+  dragon: require('../../assets/stickers/anime-cel/fantasy-and-fairy-tales/dragon.webp'),
+  unicorn: require('../../assets/stickers/anime-cel/fantasy-and-fairy-tales/unicorn.webp'),
+  crown: require('../../assets/stickers/anime-cel/fantasy-and-fairy-tales/crown.webp'),
+  sword: require('../../assets/stickers/anime-cel/fantasy-and-fairy-tales/sword.webp'),
+  shield: require('../../assets/stickers/anime-cel/fantasy-and-fairy-tales/shield.webp'),
+  potion: require('../../assets/stickers/anime-cel/fantasy-and-fairy-tales/potion.webp'),
+  treasurechest: require('../../assets/stickers/anime-cel/fantasy-and-fairy-tales/treasurechest.webp'),
+  magicwand: require('../../assets/stickers/anime-cel/fantasy-and-fairy-tales/magicwand.webp'),
+  knight: require('../../assets/stickers/anime-cel/fantasy-and-fairy-tales/knight.webp'),
+
+  // Everyday Actions
+  run: require('../../assets/stickers/anime-cel/everyday-actions/run.webp'),
+  jump: require('../../assets/stickers/anime-cel/everyday-actions/jump.webp'),
+  swim: require('../../assets/stickers/anime-cel/everyday-actions/swim.webp'),
+  cook: require('../../assets/stickers/anime-cel/everyday-actions/cook.webp'),
+  read: require('../../assets/stickers/anime-cel/everyday-actions/read.webp'),
+  sleep: require('../../assets/stickers/anime-cel/everyday-actions/sleep.webp'),
+  paint: require('../../assets/stickers/anime-cel/everyday-actions/paint.webp'),
+  sing: require('../../assets/stickers/anime-cel/everyday-actions/sing.webp'),
+  dance: require('../../assets/stickers/anime-cel/everyday-actions/dance.webp'),
+
+  // Daily Routine Verbs
+  brush: require('../../assets/stickers/anime-cel/daily-routine-verbs/brush.webp'),
+  wash: require('../../assets/stickers/anime-cel/daily-routine-verbs/wash.webp'),
+  eat: require('../../assets/stickers/anime-cel/daily-routine-verbs/eat.webp'),
+  drink: require('../../assets/stickers/anime-cel/daily-routine-verbs/drink.webp'),
+  write: require('../../assets/stickers/anime-cel/daily-routine-verbs/write.webp'),
+  draw: require('../../assets/stickers/anime-cel/daily-routine-verbs/draw.webp'),
+  laugh: require('../../assets/stickers/anime-cel/daily-routine-verbs/laugh.webp'),
+  cry: require('../../assets/stickers/anime-cel/daily-routine-verbs/cry.webp'),
+  wave: require('../../assets/stickers/anime-cel/daily-routine-verbs/wave.webp'),
+
+  // Active Verbs (Outdoor)
+  climb: require('../../assets/stickers/anime-cel/outdoor-actions/climb.webp'),
+  ski: require('../../assets/stickers/anime-cel/outdoor-actions/ski.webp'),
+  surf: require('../../assets/stickers/anime-cel/outdoor-actions/surf.webp'),
+  juggle: require('../../assets/stickers/anime-cel/outdoor-actions/juggle.webp'),
+  kayak: require('../../assets/stickers/anime-cel/outdoor-actions/kayak.webp'),
+  hike: require('../../assets/stickers/anime-cel/outdoor-actions/hike.webp'),
+  skate: require('../../assets/stickers/anime-cel/outdoor-actions/skate.webp'),
+  knit: require('../../assets/stickers/anime-cel/outdoor-actions/knit.webp'),
+  garden: require('../../assets/stickers/anime-cel/outdoor-actions/garden.webp'),
+
+  // Jobs & Uniforms
+  chef: require('../../assets/stickers/anime-cel/jobs-and-uniforms/chef.webp'),
+  doctor: require('../../assets/stickers/anime-cel/jobs-and-uniforms/doctor.webp'),
+  firefighter: require('../../assets/stickers/anime-cel/jobs-and-uniforms/firefighter.webp'),
+  pilot: require('../../assets/stickers/anime-cel/jobs-and-uniforms/pilot.webp'),
+  detective: require('../../assets/stickers/anime-cel/jobs-and-uniforms/detective.webp'),
+  farmer: require('../../assets/stickers/anime-cel/jobs-and-uniforms/farmer.webp'),
+  teacher: require('../../assets/stickers/anime-cel/jobs-and-uniforms/teacher.webp'),
+  police: require('../../assets/stickers/anime-cel/jobs-and-uniforms/police.webp'),
+  mechanic: require('../../assets/stickers/anime-cel/jobs-and-uniforms/mechanic.webp'),
+
+  // Emotions & Feelings
+  happy: require('../../assets/stickers/anime-cel/emotions-and-feelings/happy.webp'),
+  sad: require('../../assets/stickers/anime-cel/emotions-and-feelings/sad.webp'),
+  angry: require('../../assets/stickers/anime-cel/emotions-and-feelings/angry.webp'),
+  surprised: require('../../assets/stickers/anime-cel/emotions-and-feelings/surprised.webp'),
+  scared: require('../../assets/stickers/anime-cel/emotions-and-feelings/scared.webp'),
+  sleepy: require('../../assets/stickers/anime-cel/emotions-and-feelings/sleepy.webp'),
+  proud: require('../../assets/stickers/anime-cel/emotions-and-feelings/proud.webp'),
+  confused: require('../../assets/stickers/anime-cel/emotions-and-feelings/confused.webp'),
+  excited: require('../../assets/stickers/anime-cel/emotions-and-feelings/excited.webp'),
+
+  // Visual Adjectives
+  hot: require('../../assets/stickers/anime-cel/visual-adjectives/hot.webp'),
+  cold: require('../../assets/stickers/anime-cel/visual-adjectives/cold.webp'),
+  heavy: require('../../assets/stickers/anime-cel/visual-adjectives/heavy.webp'),
+  empty: require('../../assets/stickers/anime-cel/visual-adjectives/empty.webp'),
+  full: require('../../assets/stickers/anime-cel/visual-adjectives/full.webp'),
+  wet: require('../../assets/stickers/anime-cel/visual-adjectives/wet.webp'),
+  broken: require('../../assets/stickers/anime-cel/visual-adjectives/broken.webp'),
+  dirty: require('../../assets/stickers/anime-cel/visual-adjectives/dirty.webp'),
+  sharp: require('../../assets/stickers/anime-cel/visual-adjectives/sharp.webp'),
+
+  // Body & Face
+  eye: require('../../assets/stickers/anime-cel/body-and-face/eye.webp'),
+  ear: require('../../assets/stickers/anime-cel/body-and-face/ear.webp'),
+  nose: require('../../assets/stickers/anime-cel/body-and-face/nose.webp'),
+  hand: require('../../assets/stickers/anime-cel/body-and-face/hand.webp'),
+  foot: require('../../assets/stickers/anime-cel/body-and-face/foot.webp'),
+  tooth: require('../../assets/stickers/anime-cel/body-and-face/tooth.webp'),
+  heart: require('../../assets/stickers/anime-cel/body-and-face/heart.webp'),
+  brain: require('../../assets/stickers/anime-cel/body-and-face/brain.webp'),
+  bone: require('../../assets/stickers/anime-cel/body-and-face/bone.webp'),
+
+  // Doctor & First Aid
+  stethoscope: require('../../assets/stickers/anime-cel/health-and-medical/stethoscope.webp'),
+  bandage: require('../../assets/stickers/anime-cel/health-and-medical/bandage.webp'),
+  syringe: require('../../assets/stickers/anime-cel/health-and-medical/syringe.webp'),
+  firstaid: require('../../assets/stickers/anime-cel/health-and-medical/firstaid.webp'),
+  crutch: require('../../assets/stickers/anime-cel/health-and-medical/crutch.webp'),
+  wheelchair: require('../../assets/stickers/anime-cel/health-and-medical/wheelchair.webp'),
+  capsule: require('../../assets/stickers/anime-cel/health-and-medical/capsule.webp'),
+  ambulance: require('../../assets/stickers/anime-cel/health-and-medical/ambulance.webp'),
+  mask: require('../../assets/stickers/anime-cel/health-and-medical/mask.webp'),
 };
 
 /**

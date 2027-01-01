@@ -24,7 +24,7 @@ export const ART_STYLES: ArtStyleMeta[] = [
     name: 'Anime Cel',
     tagline: 'Crisp anime linework & punchy highlights',
     accentColor: '#6366F1',
-    badgeText: '342 Stickers Live',
+    badgeText: 'All 432 Live ✨',
     unlockStars: 0,
     availableNow: true,
   },
