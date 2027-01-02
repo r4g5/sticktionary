@@ -30,11 +30,11 @@ export const ART_STYLES: ArtStyleMeta[] = [
   },
   {
     id: 'illustrated',
-    name: 'Illustrated',
-    tagline: 'Editorial botanical & realistic object art',
-    accentColor: '#10B981',
-    badgeText: '18 Stars or Pro',
-    unlockStars: 18,
-    availableNow: false,
+    name: 'Ink & Wash',
+    tagline: 'Expressive fountain-pen ink & vibrant watercolor washes',
+    accentColor: '#E11D48',
+    badgeText: '27 Stickers Live',
+    unlockStars: 0,
+    availableNow: true,
   },
 ];

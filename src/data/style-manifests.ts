@@ -96,6 +96,9 @@ import animeCelVisualAdjectives from '../../assets/stickers/anime-cel/visual-adj
 import animeCelWeatherAndAccessories from '../../assets/stickers/anime-cel/weather-and-accessories/manifest.json';
 import animeCelWeatherAndSky from '../../assets/stickers/anime-cel/weather-and-sky/manifest.json';
 import animeCelWildAndForest from '../../assets/stickers/anime-cel/wild-and-forest/manifest.json';
+import inkWashFruitAndVeg2 from '../../assets/stickers/ink-wash/fruit-and-veg-2/manifest.json';
+import inkWashFruitAndVeg3 from '../../assets/stickers/ink-wash/fruit-and-veg-3/manifest.json';
+import inkWashFruitAndVeg from '../../assets/stickers/ink-wash/fruit-and-veg/manifest.json';
 
 /** Dimensions and tap masks of each alternate style, keyed by word id. Add new packs here and in style-skins.ts. */
 export const STYLE_MANIFESTS: Partial<Record<ArtStyleId, ManifestMap>> = {
@@ -198,5 +201,10 @@ export const STYLE_MANIFESTS: Partial<Record<ArtStyleId, ManifestMap>> = {
     ...animeCelWeatherAndAccessories,
     ...animeCelWeatherAndSky,
     ...animeCelWildAndForest,
+  },
+  illustrated: {
+    ...inkWashFruitAndVeg2,
+    ...inkWashFruitAndVeg3,
+    ...inkWashFruitAndVeg,
   },
 };

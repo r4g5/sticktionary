@@ -1064,6 +1064,41 @@ const ANIME_CEL_SKINS: Record<string, StickerImageAsset> = {
   mask: require('../../assets/stickers/anime-cel/health-and-medical/mask.webp'),
 };
 
+const INK_WASH_SKINS: Record<string, StickerImageAsset> = {
+  // Fruit & Veg (Part 1)
+  apple: require('../../assets/stickers/ink-wash/fruit-and-veg/apple.webp'),
+  banana: require('../../assets/stickers/ink-wash/fruit-and-veg/banana.webp'),
+  carrot: require('../../assets/stickers/ink-wash/fruit-and-veg/carrot.webp'),
+  broccoli: require('../../assets/stickers/ink-wash/fruit-and-veg/broccoli.webp'),
+  strawberry: require('../../assets/stickers/ink-wash/fruit-and-veg/strawberry.webp'),
+  avocado: require('../../assets/stickers/ink-wash/fruit-and-veg/avocado.webp'),
+  grapes: require('../../assets/stickers/ink-wash/fruit-and-veg/grapes.webp'),
+  corn: require('../../assets/stickers/ink-wash/fruit-and-veg/corn.webp'),
+  watermelon: require('../../assets/stickers/ink-wash/fruit-and-veg/watermelon.webp'),
+
+  // Fruit & Veg (Part 2)
+  orange: require('../../assets/stickers/ink-wash/fruit-and-veg-2/orange.webp'),
+  lemon: require('../../assets/stickers/ink-wash/fruit-and-veg-2/lemon.webp'),
+  tomato: require('../../assets/stickers/ink-wash/fruit-and-veg-2/tomato.webp'),
+  potato: require('../../assets/stickers/ink-wash/fruit-and-veg-2/potato.webp'),
+  onion: require('../../assets/stickers/ink-wash/fruit-and-veg-2/onion.webp'),
+  pepper: require('../../assets/stickers/ink-wash/fruit-and-veg-2/pepper.webp'),
+  cucumber: require('../../assets/stickers/ink-wash/fruit-and-veg-2/cucumber.webp'),
+  mushroom: require('../../assets/stickers/ink-wash/fruit-and-veg-2/mushroom.webp'),
+  pear: require('../../assets/stickers/ink-wash/fruit-and-veg-2/pear.webp'),
+
+  // Fruit & Veg (Part 3)
+  cherry: require('../../assets/stickers/ink-wash/fruit-and-veg-3/cherry.webp'),
+  peach: require('../../assets/stickers/ink-wash/fruit-and-veg-3/peach.webp'),
+  pumpkin: require('../../assets/stickers/ink-wash/fruit-and-veg-3/pumpkin.webp'),
+  eggplant: require('../../assets/stickers/ink-wash/fruit-and-veg-3/eggplant.webp'),
+  garlic: require('../../assets/stickers/ink-wash/fruit-and-veg-3/garlic.webp'),
+  lettuce: require('../../assets/stickers/ink-wash/fruit-and-veg-3/lettuce.webp'),
+  radish: require('../../assets/stickers/ink-wash/fruit-and-veg-3/radish.webp'),
+  pea: require('../../assets/stickers/ink-wash/fruit-and-veg-3/pea.webp'),
+  celery: require('../../assets/stickers/ink-wash/fruit-and-veg-3/celery.webp'),
+};
+
 /**
  * Per-style sticker image overrides (`wordId -> require('...webp')`).
  * Any word not yet skinned in a secondary style gracefully falls back to `indie-vinyl`.
@@ -1071,7 +1106,7 @@ const ANIME_CEL_SKINS: Record<string, StickerImageAsset> = {
 const STYLE_IMAGE_OVERRIDES: Partial<Record<ArtStyleId, Record<string, StickerImageAsset>>> = {
   'cute-kawaii': CUTE_KAWAII_SKINS,
   'anime-cel': ANIME_CEL_SKINS,
-  illustrated: {},
+  illustrated: INK_WASH_SKINS,
 };
 
 /**
